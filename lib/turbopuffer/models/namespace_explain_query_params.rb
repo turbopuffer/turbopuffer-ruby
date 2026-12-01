@@ -79,6 +79,12 @@ module Turbopuffer
       #   @return [Integer, nil]
       optional :offset, Integer
 
+      # @!attribute order_by
+      #   Alias of `rank_by`. Only one of the two can be set.
+      #
+      #   @return [Object, nil]
+      optional :order_by, Turbopuffer::Internal::Type::Unknown
+
       # @!attribute rank_by
       #   How to rank the documents in the namespace.
       #
@@ -97,7 +103,7 @@ module Turbopuffer
       #   @return [Symbol, Turbopuffer::Models::VectorEncoding, nil]
       optional :vector_encoding, enum: -> { Turbopuffer::VectorEncoding }
 
-      # @!method initialize(namespace: nil, aggregate_by: nil, compute_attributes: nil, consistency: nil, distance_metric: nil, exclude_attributes: nil, filters: nil, group_by: nil, include_attributes: nil, limit: nil, offset: nil, rank_by: nil, top_k: nil, vector_encoding: nil, request_options: {})
+      # @!method initialize(namespace: nil, aggregate_by: nil, compute_attributes: nil, consistency: nil, distance_metric: nil, exclude_attributes: nil, filters: nil, group_by: nil, include_attributes: nil, limit: nil, offset: nil, order_by: nil, rank_by: nil, top_k: nil, vector_encoding: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Turbopuffer::Models::NamespaceExplainQueryParams} for more details.
       #
@@ -122,6 +128,8 @@ module Turbopuffer
       #   @param limit [Integer, Turbopuffer::Models::Limit] Limits the documents returned by a query.
       #
       #   @param offset [Integer] Number of documents to skip before returning results. Supported only in v2 queri
+      #
+      #   @param order_by [Object] Alias of `rank_by`. Only one of the two can be set.
       #
       #   @param rank_by [Object] How to rank the documents in the namespace.
       #

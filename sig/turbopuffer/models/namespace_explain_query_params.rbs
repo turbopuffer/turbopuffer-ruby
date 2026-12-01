@@ -13,6 +13,7 @@ module Turbopuffer
         include_attributes: Turbopuffer::Models::include_attributes,
         limit: Turbopuffer::Models::NamespaceExplainQueryParams::limit,
         offset: Integer,
+        order_by: top,
         rank_by: top,
         top_k: Integer,
         vector_encoding: Turbopuffer::Models::vector_encoding
@@ -75,6 +76,10 @@ module Turbopuffer
 
       def offset=: (Integer) -> Integer
 
+      attr_reader order_by: top?
+
+      def order_by=: (top) -> top
+
       attr_reader rank_by: top?
 
       def rank_by=: (top) -> top
@@ -101,6 +106,7 @@ module Turbopuffer
         ?include_attributes: Turbopuffer::Models::include_attributes,
         ?limit: Turbopuffer::Models::NamespaceExplainQueryParams::limit,
         ?offset: Integer,
+        ?order_by: top,
         ?rank_by: top,
         ?top_k: Integer,
         ?vector_encoding: Turbopuffer::Models::vector_encoding,
@@ -119,6 +125,7 @@ module Turbopuffer
         include_attributes: Turbopuffer::Models::include_attributes,
         limit: Turbopuffer::Models::NamespaceExplainQueryParams::limit,
         offset: Integer,
+        order_by: top,
         rank_by: top,
         top_k: Integer,
         vector_encoding: Turbopuffer::Models::vector_encoding,
