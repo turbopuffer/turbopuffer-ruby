@@ -84,6 +84,7 @@ module Turbopuffer
           include_attributes: Turbopuffer::IncludeAttributes::Variants,
           limit: T.any(Integer, Turbopuffer::Limit::OrHash),
           offset: Integer,
+          order_by: T.anything,
           rank_by: T.anything,
           top_k: Integer,
           vector_encoding: Turbopuffer::VectorEncoding::OrSymbol,
@@ -120,6 +121,8 @@ module Turbopuffer
         # Body param: Number of documents to skip before returning results. Supported only
         # in v2 queries with an explicit `rank_by` and `top_k` or `limit`.
         offset: nil,
+        # Body param: Alias of `rank_by`. Only one of the two can be set.
+        order_by: nil,
         # Body param: How to rank the documents in the namespace.
         rank_by: nil,
         # Body param: The number of results to return.
@@ -232,6 +235,7 @@ module Turbopuffer
           include_attributes: Turbopuffer::IncludeAttributes::Variants,
           limit: T.any(Integer, Turbopuffer::Limit::OrHash),
           offset: Integer,
+          order_by: T.anything,
           rank_by: T.anything,
           rerank_by: Turbopuffer::RerankModelParams::OrHash,
           top_k: Integer,
@@ -269,6 +273,8 @@ module Turbopuffer
         # Body param: Number of documents to skip before returning results. Supported only
         # in v2 queries with an explicit `rank_by` and `top_k` or `limit`.
         offset: nil,
+        # Body param: Alias of `rank_by`. Only one of the two can be set.
+        order_by: nil,
         # Body param: How to rank the documents in the namespace.
         rank_by: nil,
         # Body param: Rerank retrieved candidates with a model.

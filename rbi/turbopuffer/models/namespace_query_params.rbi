@@ -120,6 +120,13 @@ module Turbopuffer
       sig { params(offset: Integer).void }
       attr_writer :offset
 
+      # Alias of `rank_by`. Only one of the two can be set.
+      sig { returns(T.nilable(T.anything)) }
+      attr_reader :order_by
+
+      sig { params(order_by: T.anything).void }
+      attr_writer :order_by
+
       # How to rank the documents in the namespace.
       sig { returns(T.nilable(T.anything)) }
       attr_reader :rank_by
@@ -167,6 +174,7 @@ module Turbopuffer
           include_attributes: Turbopuffer::IncludeAttributes::Variants,
           limit: T.any(Integer, Turbopuffer::Limit::OrHash),
           offset: Integer,
+          order_by: T.anything,
           rank_by: T.anything,
           rerank_by: Turbopuffer::RerankModelParams::OrHash,
           top_k: Integer,
@@ -203,6 +211,8 @@ module Turbopuffer
         # Number of documents to skip before returning results. Supported only in v2
         # queries with an explicit `rank_by` and `top_k` or `limit`.
         offset: nil,
+        # Alias of `rank_by`. Only one of the two can be set.
+        order_by: nil,
         # How to rank the documents in the namespace.
         rank_by: nil,
         # Rerank retrieved candidates with a model.
@@ -233,6 +243,7 @@ module Turbopuffer
             include_attributes: Turbopuffer::IncludeAttributes::Variants,
             limit: T.any(Integer, Turbopuffer::Limit),
             offset: Integer,
+            order_by: T.anything,
             rank_by: T.anything,
             rerank_by: Turbopuffer::RerankModelParams,
             top_k: Integer,
