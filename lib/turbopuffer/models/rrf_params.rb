@@ -3,6 +3,16 @@
 module Turbopuffer
   module Models
     class RrfParams < Turbopuffer::Internal::Type::BaseModel
+      # @!attribute dedupe_by
+      #   Attributes to deduplicate and fuse rows by instead of document `id`. Every
+      #   subquery must include these attributes in `include_attributes`. Each subquery
+      #   contributes at most once per key, keeping the row with the highest
+      #   single-subquery RRF contribution. Rows with a `null` value for any `dedupe_by`
+      #   attribute fall back to deduplicating by their own `id`.
+      #
+      #   @return [Array<String>, nil]
+      optional :dedupe_by, Turbopuffer::Internal::Type::ArrayOf[String]
+
       # @!attribute rank_constant
       #   RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
       #
@@ -17,11 +27,13 @@ module Turbopuffer
       #   @return [Array<Float>, nil]
       optional :weights, Turbopuffer::Internal::Type::ArrayOf[Float]
 
-      # @!method initialize(rank_constant: nil, weights: nil)
+      # @!method initialize(dedupe_by: nil, rank_constant: nil, weights: nil)
       #   Some parameter documentations has been truncated, see
       #   {Turbopuffer::Models::RrfParams} for more details.
       #
       #   Configuration options for RRF.
+      #
+      #   @param dedupe_by [Array<String>] Attributes to deduplicate and fuse rows by instead of document `id`. Every subqu
       #
       #   @param rank_constant [Integer] RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
       #
