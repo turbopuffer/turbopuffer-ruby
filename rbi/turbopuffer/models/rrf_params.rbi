@@ -8,6 +8,17 @@ module Turbopuffer
           T.any(Turbopuffer::RrfParams, Turbopuffer::Internal::AnyHash)
         end
 
+      # Attributes to deduplicate and fuse rows by instead of document `id`. Every
+      # subquery must include these attributes in `include_attributes`. Each subquery
+      # contributes at most once per key, keeping the row with the highest
+      # single-subquery RRF contribution. Rows with a `null` value for any `dedupe_by`
+      # attribute fall back to deduplicating by their own `id`.
+      sig { returns(T.nilable(T::Array[String])) }
+      attr_reader :dedupe_by
+
+      sig { params(dedupe_by: T::Array[String]).void }
+      attr_writer :dedupe_by
+
       # RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
       sig { returns(T.nilable(Integer)) }
       attr_reader :rank_constant
@@ -26,11 +37,19 @@ module Turbopuffer
 
       # Configuration options for RRF.
       sig do
-        params(rank_constant: Integer, weights: T::Array[Float]).returns(
-          T.attached_class
-        )
+        params(
+          dedupe_by: T::Array[String],
+          rank_constant: Integer,
+          weights: T::Array[Float]
+        ).returns(T.attached_class)
       end
       def self.new(
+        # Attributes to deduplicate and fuse rows by instead of document `id`. Every
+        # subquery must include these attributes in `include_attributes`. Each subquery
+        # contributes at most once per key, keeping the row with the highest
+        # single-subquery RRF contribution. Rows with a `null` value for any `dedupe_by`
+        # attribute fall back to deduplicating by their own `id`.
+        dedupe_by: nil,
         # RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
         rank_constant: nil,
         # A positive weight for each subquery, in the same order as `queries`. The number
@@ -41,7 +60,13 @@ module Turbopuffer
       end
 
       sig do
-        override.returns({ rank_constant: Integer, weights: T::Array[Float] })
+        override.returns(
+          {
+            dedupe_by: T::Array[String],
+            rank_constant: Integer,
+            weights: T::Array[Float]
+          }
+        )
       end
       def to_hash
       end
