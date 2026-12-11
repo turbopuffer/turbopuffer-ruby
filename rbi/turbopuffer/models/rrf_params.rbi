@@ -8,16 +8,16 @@ module Turbopuffer
           T.any(Turbopuffer::RrfParams, Turbopuffer::Internal::AnyHash)
         end
 
-      # Attributes to fuse rows by instead of document `id`. Every subquery must include
-      # these attributes in `include_attributes`. Each subquery contributes at most once
-      # per merge key, keeping the row with the highest single-subquery RRF
-      # contribution. Rows with a `null` value for any `merge_by` attribute fall back to
-      # merging by their own `id`.
+      # Attributes to deduplicate and fuse rows by instead of document `id`. Every
+      # subquery must include these attributes in `include_attributes`. Each subquery
+      # contributes at most once per key, keeping the row with the highest
+      # single-subquery RRF contribution. Rows with a `null` value for any `dedupe_by`
+      # attribute fall back to deduplicating by their own `id`.
       sig { returns(T.nilable(T::Array[String])) }
-      attr_reader :merge_by
+      attr_reader :dedupe_by
 
-      sig { params(merge_by: T::Array[String]).void }
-      attr_writer :merge_by
+      sig { params(dedupe_by: T::Array[String]).void }
+      attr_writer :dedupe_by
 
       # RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
       sig { returns(T.nilable(Integer)) }
@@ -38,18 +38,18 @@ module Turbopuffer
       # Configuration options for RRF.
       sig do
         params(
-          merge_by: T::Array[String],
+          dedupe_by: T::Array[String],
           rank_constant: Integer,
           weights: T::Array[Float]
         ).returns(T.attached_class)
       end
       def self.new(
-        # Attributes to fuse rows by instead of document `id`. Every subquery must include
-        # these attributes in `include_attributes`. Each subquery contributes at most once
-        # per merge key, keeping the row with the highest single-subquery RRF
-        # contribution. Rows with a `null` value for any `merge_by` attribute fall back to
-        # merging by their own `id`.
-        merge_by: nil,
+        # Attributes to deduplicate and fuse rows by instead of document `id`. Every
+        # subquery must include these attributes in `include_attributes`. Each subquery
+        # contributes at most once per key, keeping the row with the highest
+        # single-subquery RRF contribution. Rows with a `null` value for any `dedupe_by`
+        # attribute fall back to deduplicating by their own `id`.
+        dedupe_by: nil,
         # RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
         rank_constant: nil,
         # A positive weight for each subquery, in the same order as `queries`. The number
@@ -62,7 +62,7 @@ module Turbopuffer
       sig do
         override.returns(
           {
-            merge_by: T::Array[String],
+            dedupe_by: T::Array[String],
             rank_constant: Integer,
             weights: T::Array[Float]
           }

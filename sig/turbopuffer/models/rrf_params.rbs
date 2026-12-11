@@ -2,15 +2,15 @@ module Turbopuffer
   module Models
     type rrf_params =
       {
-        merge_by: ::Array[String],
+        dedupe_by: ::Array[String],
         rank_constant: Integer,
         weights: ::Array[Float]
       }
 
     class RrfParams < Turbopuffer::Internal::Type::BaseModel
-      attr_reader merge_by: ::Array[String]?
+      attr_reader dedupe_by: ::Array[String]?
 
-      def merge_by=: (::Array[String]) -> ::Array[String]
+      def dedupe_by=: (::Array[String]) -> ::Array[String]
 
       attr_reader rank_constant: Integer?
 
@@ -21,13 +21,13 @@ module Turbopuffer
       def weights=: (::Array[Float]) -> ::Array[Float]
 
       def initialize: (
-        ?merge_by: ::Array[String],
+        ?dedupe_by: ::Array[String],
         ?rank_constant: Integer,
         ?weights: ::Array[Float]
       ) -> void
 
       def to_hash: -> {
-        merge_by: ::Array[String],
+        dedupe_by: ::Array[String],
         rank_constant: Integer,
         weights: ::Array[Float]
       }
