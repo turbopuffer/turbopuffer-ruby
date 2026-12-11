@@ -9,10 +9,11 @@ module Turbopuffer
         end
 
       # Attributes to deduplicate and fuse rows by instead of document `id`. Every
-      # subquery must include these attributes in `include_attributes`. Each subquery
-      # contributes at most once per key, keeping the row with the highest
-      # single-subquery RRF contribution. Rows with a `null` value for any `dedupe_by`
-      # attribute fall back to deduplicating by their own `id`.
+      # subquery must include these attributes (via `include_attributes` or
+      # `exclude_attributes`). Each subquery contributes at most once per key, keeping
+      # the row with the highest single-subquery RRF contribution. Rows with a `null`
+      # value for any `dedupe_by` attribute fall back to deduplicating by their own
+      # `id`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :dedupe_by
 
@@ -45,10 +46,11 @@ module Turbopuffer
       end
       def self.new(
         # Attributes to deduplicate and fuse rows by instead of document `id`. Every
-        # subquery must include these attributes in `include_attributes`. Each subquery
-        # contributes at most once per key, keeping the row with the highest
-        # single-subquery RRF contribution. Rows with a `null` value for any `dedupe_by`
-        # attribute fall back to deduplicating by their own `id`.
+        # subquery must include these attributes (via `include_attributes` or
+        # `exclude_attributes`). Each subquery contributes at most once per key, keeping
+        # the row with the highest single-subquery RRF contribution. Rows with a `null`
+        # value for any `dedupe_by` attribute fall back to deduplicating by their own
+        # `id`.
         dedupe_by: nil,
         # RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
         rank_constant: nil,
