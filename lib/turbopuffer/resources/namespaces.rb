@@ -177,7 +177,7 @@ module Turbopuffer
       # {Turbopuffer::Models::NamespaceListOperationsParams} for more details.
       #
       # List running and recently finished asynchronous operations in a namespace,
-      # oldest start time first. Requires an API key with admin permissions. Poll an
+      # ordered by start time. Requires an API key with admin permissions. Poll an
       # individual operation by token for progress and results.
       #
       # @overload list_operations(namespace: nil, cursor: nil, page_size: nil, request_options: {})
@@ -280,7 +280,7 @@ module Turbopuffer
       #
       # @overload poll_copy_from(token, namespace: nil, request_options: {})
       #
-      # @param token [String] The operation token returned when starting the copy or listing operations.
+      # @param token [String] The operation token returned when starting the copy.
       #
       # @param namespace [String] The name of the namespace.
       #

@@ -16,7 +16,7 @@ module Turbopuffer
       sig { returns(Time) }
       attr_accessor :start_time
 
-      # The last recorded status. Finished operations can have succeeded or failed.
+      # The last recorded status. Finished operations may have succeeded or failed.
       sig { returns(Turbopuffer::OperationSummary::Status::TaggedSymbol) }
       attr_accessor :status
 
@@ -46,7 +46,7 @@ module Turbopuffer
         token:,
         # The time at which the operation started.
         start_time:,
-        # The last recorded status. Finished operations can have succeeded or failed.
+        # The last recorded status. Finished operations may have succeeded or failed.
         status:,
         # The kind of operation, such as copy_from_namespace or recall.
         type:,
@@ -69,7 +69,7 @@ module Turbopuffer
       def to_hash
       end
 
-      # The last recorded status. Finished operations can have succeeded or failed.
+      # The last recorded status. Finished operations may have succeeded or failed.
       module Status
         extend Turbopuffer::Internal::Type::Enum
 

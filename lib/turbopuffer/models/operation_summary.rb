@@ -17,7 +17,7 @@ module Turbopuffer
       required :start_time, Time
 
       # @!attribute status
-      #   The last recorded status. Finished operations can have succeeded or failed.
+      #   The last recorded status. Finished operations may have succeeded or failed.
       #
       #   @return [Symbol, Turbopuffer::Models::OperationSummary::Status]
       required :status, enum: -> { Turbopuffer::OperationSummary::Status }
@@ -41,13 +41,13 @@ module Turbopuffer
       #
       #   @param start_time [Time] The time at which the operation started.
       #
-      #   @param status [Symbol, Turbopuffer::Models::OperationSummary::Status] The last recorded status. Finished operations can have succeeded or failed.
+      #   @param status [Symbol, Turbopuffer::Models::OperationSummary::Status] The last recorded status. Finished operations may have succeeded or failed.
       #
       #   @param type [String] The kind of operation, such as copy_from_namespace or recall.
       #
       #   @param finish_time [Time] The time at which the operation finished. Only present for finished operations.
 
-      # The last recorded status. Finished operations can have succeeded or failed.
+      # The last recorded status. Finished operations may have succeeded or failed.
       #
       # @see Turbopuffer::Models::OperationSummary#status
       module Status

@@ -145,7 +145,7 @@ module Turbopuffer
       end
 
       # List running and recently finished asynchronous operations in a namespace,
-      # oldest start time first. Requires an API key with admin permissions. Poll an
+      # ordered by start time. Requires an API key with admin permissions. Poll an
       # individual operation by token for progress and results.
       sig do
         params(
@@ -231,7 +231,7 @@ module Turbopuffer
         ).returns(Turbopuffer::CopyFromNamespaceOperation::Variants)
       end
       def poll_copy_from(
-        # The operation token returned when starting the copy or listing operations.
+        # The operation token returned when starting the copy.
         token,
         # The name of the namespace.
         namespace: nil,
