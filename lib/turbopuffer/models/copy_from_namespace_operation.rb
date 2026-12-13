@@ -35,7 +35,21 @@ module Turbopuffer
         #   @return [String, nil]
         optional :progress, String
 
-        # @!method initialize(start_time:, progress: nil, status: :running)
+        # @!attribute progress_percent
+        #   Percentage of work completed. May be absent.
+        #
+        #   @return [Integer, nil]
+        optional :progress_percent, Integer
+
+        # @!attribute progress_stages
+        #   Maps each stage name to its percentage of work completed. The server emits
+        #   stages in execution order. Some JSON clients may not preserve this order. May be
+        #   present without progress_percent.
+        #
+        #   @return [Hash{Symbol=>Integer}, nil]
+        optional :progress_stages, Turbopuffer::Internal::Type::HashOf[Integer]
+
+        # @!method initialize(start_time:, progress: nil, progress_percent: nil, progress_stages: nil, status: :running)
         #   Some parameter documentations has been truncated, see
         #   {Turbopuffer::Models::CopyFromNamespaceOperation::Running} for more details.
         #
@@ -44,6 +58,10 @@ module Turbopuffer
         #   @param start_time [Time] The time at which the operation started.
         #
         #   @param progress [String] A freeform description of the operation's progress. May be absent, and its forma
+        #
+        #   @param progress_percent [Integer] Percentage of work completed. May be absent.
+        #
+        #   @param progress_stages [Hash{Symbol=>Integer}] Maps each stage name to its percentage of work completed. The server emits stage
         #
         #   @param status [Symbol, :running]
       end
