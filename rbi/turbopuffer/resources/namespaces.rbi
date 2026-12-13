@@ -144,6 +144,31 @@ module Turbopuffer
       )
       end
 
+      # List running and recently finished asynchronous operations in a namespace,
+      # oldest start time first. Requires an API key with admin permissions. Poll an
+      # individual operation by token for progress and results.
+      sig do
+        params(
+          namespace: String,
+          cursor: String,
+          page_size: Integer,
+          request_options: Turbopuffer::RequestOptions::OrHash
+        ).returns(
+          Turbopuffer::Internal::OperationPage[Turbopuffer::OperationSummary]
+        )
+      end
+      def list_operations(
+        # Path param: The name of the namespace.
+        namespace: nil,
+        # Query param: Pass next_cursor from the previous response to retrieve the next
+        # page.
+        cursor: nil,
+        # Query param: The maximum number of operations to return per page.
+        page_size: nil,
+        request_options: {}
+      )
+      end
+
       # Get metadata about a namespace.
       sig do
         params(
@@ -206,7 +231,7 @@ module Turbopuffer
         ).returns(Turbopuffer::CopyFromNamespaceOperation::Variants)
       end
       def poll_copy_from(
-        # The operation token obtained when starting the copy.
+        # The operation token returned when starting the copy or listing operations.
         token,
         # The name of the namespace.
         namespace: nil,
