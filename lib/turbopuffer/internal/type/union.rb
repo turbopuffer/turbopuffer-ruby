@@ -18,7 +18,7 @@ module Turbopuffer
       #
       # @example
       #   case copy_from_namespace_operation
-      #   in {status: :running, start_time: start_time, progress: progress}
+      #   in {status: :running, start_time: start_time, progress: progress, progress_percent: progress_percent}
       #     puts(start_time)
       #   in {status: :finished, finish_time: finish_time, result: result, start_time: start_time}
       #     puts(finish_time)
