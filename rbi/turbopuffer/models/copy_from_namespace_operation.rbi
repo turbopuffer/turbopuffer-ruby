@@ -38,11 +38,31 @@ module Turbopuffer
         sig { params(progress: String).void }
         attr_writer :progress
 
+        # Percentage of work completed. May be absent.
+        sig { returns(T.nilable(Integer)) }
+        attr_reader :progress_percent
+
+        sig { params(progress_percent: Integer).void }
+        attr_writer :progress_percent
+
+        # Maps each stage name to its percentage of work completed. The server emits
+        # stages in execution order. Some JSON clients may not preserve this order. May be
+        # present without progress_percent.
+        sig { returns(T.nilable(T::Hash[Symbol, Integer])) }
+        attr_reader :progress_stages
+
+        sig { params(progress_stages: T::Hash[Symbol, Integer]).void }
+        attr_writer :progress_stages
+
         # The copy is still in progress.
         sig do
-          params(start_time: Time, progress: String, status: Symbol).returns(
-            T.attached_class
-          )
+          params(
+            start_time: Time,
+            progress: String,
+            progress_percent: Integer,
+            progress_stages: T::Hash[Symbol, Integer],
+            status: Symbol
+          ).returns(T.attached_class)
         end
         def self.new(
           # The time at which the operation started.
@@ -50,13 +70,25 @@ module Turbopuffer
           # A freeform description of the operation's progress. May be absent, and its
           # format may change.
           progress: nil,
+          # Percentage of work completed. May be absent.
+          progress_percent: nil,
+          # Maps each stage name to its percentage of work completed. The server emits
+          # stages in execution order. Some JSON clients may not preserve this order. May be
+          # present without progress_percent.
+          progress_stages: nil,
           status: :running
         )
         end
 
         sig do
           override.returns(
-            { start_time: Time, status: Symbol, progress: String }
+            {
+              start_time: Time,
+              status: Symbol,
+              progress: String,
+              progress_percent: Integer,
+              progress_stages: T::Hash[Symbol, Integer]
+            }
           )
         end
         def to_hash
