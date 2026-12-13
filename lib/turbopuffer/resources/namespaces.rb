@@ -173,6 +173,43 @@ module Turbopuffer
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {Turbopuffer::Models::NamespaceListOperationsParams} for more details.
+      #
+      # List running and recently finished asynchronous operations in a namespace,
+      # oldest start time first. Requires an API key with admin permissions. Poll an
+      # individual operation by token for progress and results.
+      #
+      # @overload list_operations(namespace: nil, cursor: nil, page_size: nil, request_options: {})
+      #
+      # @param namespace [String] Path param: The name of the namespace.
+      #
+      # @param cursor [String] Query param: Pass next_cursor from the previous response to retrieve the next pa
+      #
+      # @param page_size [Integer] Query param: The maximum number of operations to return per page.
+      #
+      # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Turbopuffer::Internal::OperationPage<Turbopuffer::Models::OperationSummary>]
+      #
+      # @see Turbopuffer::Models::NamespaceListOperationsParams
+      def list_operations(params = {})
+        parsed, options = Turbopuffer::NamespaceListOperationsParams.dump_request(params)
+        query = Turbopuffer::Internal::Util.encode_query_params(parsed)
+        namespace =
+          parsed.delete(:namespace) do
+            @client.default_namespace
+          end
+        @client.request(
+          method: :get,
+          path: ["v1/namespaces/%1$s/operations", namespace],
+          query: query,
+          page: Turbopuffer::Internal::OperationPage,
+          model: Turbopuffer::OperationSummary,
+          options: options
+        )
+      end
+
       # Get metadata about a namespace.
       #
       # @overload metadata(namespace: nil, request_options: {})
@@ -243,7 +280,7 @@ module Turbopuffer
       #
       # @overload poll_copy_from(token, namespace: nil, request_options: {})
       #
-      # @param token [String] The operation token obtained when starting the copy.
+      # @param token [String] The operation token returned when starting the copy or listing operations.
       #
       # @param namespace [String] The name of the namespace.
       #
