@@ -169,7 +169,7 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
 
     assert_pattern do
       case response
-      in {status: :running, start_time: Time, progress: String | nil}
+      in {status: :running, start_time: Time, progress: String | nil, progress_percent: Integer | nil}
       in {status: :finished, finish_time: Time, result: Turbopuffer::CopyFromNamespaceOperationResult, start_time: Time}
       end
     end
