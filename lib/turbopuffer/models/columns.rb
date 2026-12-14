@@ -10,7 +10,7 @@ module Turbopuffer
       required :id, -> { Turbopuffer::Internal::Type::ArrayOf[union: Turbopuffer::ID] }
 
       # @!attribute vector
-      #   The vector embeddings of the documents.
+      #   The vector embeddings of the documents, one per document.
       #
       #   @return [Array<Array<Float>, String>, Array<Float>, String, nil]
       optional :vector, union: -> { Turbopuffer::Columns::Vector }
@@ -21,9 +21,9 @@ module Turbopuffer
       #
       #   @param id [Array<String, Integer>] The IDs of the documents.
       #
-      #   @param vector [Array<Array<Float>, String>, Array<Float>, String] The vector embeddings of the documents.
+      #   @param vector [Array<Array<Float>, String>, Array<Float>, String] The vector embeddings of the documents, one per document.
 
-      # The vector embeddings of the documents.
+      # The vector embeddings of the documents, one per document.
       #
       # @see Turbopuffer::Models::Columns#vector
       module Vector

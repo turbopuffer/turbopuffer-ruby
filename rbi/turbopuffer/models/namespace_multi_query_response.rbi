@@ -78,6 +78,8 @@ module Turbopuffer
             )
           end
 
+        # One object per group, sorted by group key. Only present when both `aggregate_by`
+        # and `group_by` are set.
         sig { returns(T.nilable(T::Array[T::Hash[Symbol, T.anything]])) }
         attr_reader :aggregation_groups
 
@@ -86,6 +88,8 @@ module Turbopuffer
         end
         attr_writer :aggregation_groups
 
+        # Maps the label of each aggregation in `aggregate_by` to its computed value. Only
+        # present when `aggregate_by` is set without `group_by`.
         sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
         attr_reader :aggregations
 
@@ -112,7 +116,11 @@ module Turbopuffer
           ).returns(T.attached_class)
         end
         def self.new(
+          # One object per group, sorted by group key. Only present when both `aggregate_by`
+          # and `group_by` are set.
           aggregation_groups: nil,
+          # Maps the label of each aggregation in `aggregate_by` to its computed value. Only
+          # present when `aggregate_by` is set without `group_by`.
           aggregations: nil,
           # The documents that matched the query, ordered by `rank_by`. Only present when
           # `rank_by` is set.
