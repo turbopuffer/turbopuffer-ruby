@@ -30,6 +30,7 @@ module Turbopuffer
         sig { params(success: Turbopuffer::WriteResult::OrHash).void }
         attr_writer :success
 
+        # The copy succeeded.
         sig do
           params(success: Turbopuffer::WriteResult::OrHash).returns(
             T.attached_class
@@ -62,6 +63,7 @@ module Turbopuffer
         sig { params(error: Turbopuffer::OperationError::OrHash).void }
         attr_writer :error
 
+        # The copy failed.
         sig do
           params(error: Turbopuffer::OperationError::OrHash).returns(
             T.attached_class
