@@ -79,7 +79,8 @@ module Turbopuffer
       #   Some parameter documentations has been truncated, see
       #   {Turbopuffer::Models::NamespaceMetadata} for more details.
       #
-      #   Metadata about a namespace.
+      #   Metadata about a namespace: its schema, size, timestamps, index status, and
+      #   configuration.
       #
       #   @param approx_logical_bytes [Integer] The approximate number of logical bytes in the namespace.
       #

@@ -12,7 +12,7 @@ module Turbopuffer
       sig { returns(T::Array[Turbopuffer::ID::Variants]) }
       attr_accessor :id
 
-      # The vector embeddings of the documents.
+      # The vector embeddings of the documents, one per document.
       sig { returns(T.nilable(Turbopuffer::Columns::Vector::Variants)) }
       attr_reader :vector
 
@@ -30,7 +30,7 @@ module Turbopuffer
       def self.new(
         # The IDs of the documents.
         id:,
-        # The vector embeddings of the documents.
+        # The vector embeddings of the documents, one per document.
         vector: nil
       )
       end
@@ -46,7 +46,7 @@ module Turbopuffer
       def to_hash
       end
 
-      # The vector embeddings of the documents.
+      # The vector embeddings of the documents, one per document.
       module Vector
         extend Turbopuffer::Internal::Type::Union
 
