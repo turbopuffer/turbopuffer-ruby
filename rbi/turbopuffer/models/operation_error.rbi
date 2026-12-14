@@ -59,17 +59,32 @@ module Turbopuffer
         sig { returns(Symbol) }
         attr_accessor :status
 
+        # A link to the docs page that explains the error. Only present on some errors.
+        sig { returns(T.nilable(String)) }
+        attr_reader :help_url
+
+        sig { params(help_url: String).void }
+        attr_writer :help_url
+
         # The response to an unsuccessful request.
-        sig { params(error: String, status: Symbol).returns(T.attached_class) }
+        sig do
+          params(error: String, help_url: String, status: Symbol).returns(
+            T.attached_class
+          )
+        end
         def self.new(
           # The error message.
           error:,
+          # A link to the docs page that explains the error. Only present on some errors.
+          help_url: nil,
           # The status of the request.
           status: :error
         )
         end
 
-        sig { override.returns({ error: String, status: Symbol }) }
+        sig do
+          override.returns({ error: String, status: Symbol, help_url: String })
+        end
         def to_hash
         end
       end
