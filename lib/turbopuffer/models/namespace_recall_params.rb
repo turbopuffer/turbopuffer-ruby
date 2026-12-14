@@ -26,7 +26,8 @@ module Turbopuffer
       optional :include_ground_truth, Turbopuffer::Internal::Type::Boolean
 
       # @!attribute num
-      #   The number of searches to run.
+      #   The number of searches to run. Ignored when `rank_by` is set, which runs one
+      #   search.
       #
       #   @return [Integer, nil]
       optional :num, Integer
@@ -54,7 +55,7 @@ module Turbopuffer
       #
       #   @param include_ground_truth [Boolean] Include ground truth data (query vectors and true nearest neighbors) in the resp
       #
-      #   @param num [Integer] The number of searches to run.
+      #   @param num [Integer] The number of searches to run. Ignored when `rank_by` is set, which runs one sea
       #
       #   @param rank_by [Object] The ranking function to evaluate recall for. If provided, `num` must be either n
       #

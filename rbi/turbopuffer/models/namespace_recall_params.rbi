@@ -35,7 +35,8 @@ module Turbopuffer
       sig { params(include_ground_truth: T::Boolean).void }
       attr_writer :include_ground_truth
 
-      # The number of searches to run.
+      # The number of searches to run. Ignored when `rank_by` is set, which runs one
+      # search.
       sig { returns(T.nilable(Integer)) }
       attr_reader :num
 
@@ -75,7 +76,8 @@ module Turbopuffer
         # Include ground truth data (query vectors and true nearest neighbors) in the
         # response.
         include_ground_truth: nil,
-        # The number of searches to run.
+        # The number of searches to run. Ignored when `rank_by` is set, which runs one
+        # search.
         num: nil,
         # The ranking function to evaluate recall for. If provided, `num` must be either
         # null or 1.

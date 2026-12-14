@@ -301,7 +301,8 @@ module Turbopuffer
         # Body param: Include ground truth data (query vectors and true nearest neighbors)
         # in the response.
         include_ground_truth: nil,
-        # Body param: The number of searches to run.
+        # Body param: The number of searches to run. Ignored when `rank_by` is set, which
+        # runs one search.
         num: nil,
         # Body param: The ranking function to evaluate recall for. If provided, `num` must
         # be either null or 1.
