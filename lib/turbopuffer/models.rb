@@ -66,6 +66,8 @@ module Turbopuffer
 
   ContainsAnyTokenFilterParams = Turbopuffer::Models::ContainsAnyTokenFilterParams
 
+  CopyFromNamespaceCancellation = Turbopuffer::Models::CopyFromNamespaceCancellation
+
   CopyFromNamespaceOperation = Turbopuffer::Models::CopyFromNamespaceOperation
 
   CopyFromNamespaceOperationResult = Turbopuffer::Models::CopyFromNamespaceOperationResult
@@ -103,6 +105,8 @@ module Turbopuffer
   Limit = Turbopuffer::Models::Limit
 
   NamespaceBranchFromParams = Turbopuffer::Models::NamespaceBranchFromParams
+
+  NamespaceCancelCopyFromParams = Turbopuffer::Models::NamespaceCancelCopyFromParams
 
   NamespaceCopyFromParams = Turbopuffer::Models::NamespaceCopyFromParams
 

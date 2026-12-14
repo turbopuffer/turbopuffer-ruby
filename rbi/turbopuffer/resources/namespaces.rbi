@@ -20,6 +20,28 @@ module Turbopuffer
       )
       end
 
+      # Request cancellation of an asynchronous copy. Only `copy_from_namespace`
+      # supports cancellation. Requires write access to the destination namespace. Poll
+      # with the same token to check the outcome. A cancelled copy has
+      # `result.error.status_code` set to 410. The copy can still succeed if it finishes
+      # before cancellation takes effect. Cancellation does not undo committed writes or
+      # their charges.
+      sig do
+        params(
+          token: String,
+          namespace: String,
+          request_options: Turbopuffer::RequestOptions::OrHash
+        ).returns(Turbopuffer::CopyFromNamespaceCancellation::Variants)
+      end
+      def cancel_copy_from(
+        # The operation token obtained when starting the copy.
+        token,
+        # The name of the namespace.
+        namespace: nil,
+        request_options: {}
+      )
+      end
+
       # Copy all documents from another namespace into this one.
       sig do
         params(
@@ -328,7 +350,7 @@ module Turbopuffer
 
       # Start copying all documents from another namespace into this one. Returns an
       # operation token without waiting for the copy to finish. Use the token to poll
-      # for progress and the result.
+      # for progress and the result or to request cancellation.
       sig do
         params(
           source_namespace: String,
