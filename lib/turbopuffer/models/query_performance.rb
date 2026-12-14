@@ -4,7 +4,7 @@ module Turbopuffer
   module Models
     class QueryPerformance < Turbopuffer::Internal::Type::BaseModel
       # @!attribute approx_namespace_size
-      #   the approximate number of documents in the namespace.
+      #   The approximate number of documents in the namespace.
       #
       #   @return [Integer]
       required :approx_namespace_size, Integer
@@ -60,7 +60,7 @@ module Turbopuffer
       #
       #   The performance information for a query.
       #
-      #   @param approx_namespace_size [Integer] the approximate number of documents in the namespace.
+      #   @param approx_namespace_size [Integer] The approximate number of documents in the namespace.
       #
       #   @param cache_hit_ratio [Float] The ratio of cache hits to total cache lookups.
       #

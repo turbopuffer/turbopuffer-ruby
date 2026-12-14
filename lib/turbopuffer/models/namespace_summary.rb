@@ -5,7 +5,7 @@ module Turbopuffer
     # @see Turbopuffer::Resources::Client#namespaces
     class NamespaceSummary < Turbopuffer::Internal::Type::BaseModel
       # @!attribute id
-      #   The namespace ID.
+      #   The name of the namespace.
       #
       #   @return [String]
       required :id, String
@@ -13,7 +13,7 @@ module Turbopuffer
       # @!method initialize(id:)
       #   A summary of a namespace.
       #
-      #   @param id [String] The namespace ID.
+      #   @param id [String] The name of the namespace.
     end
   end
 end

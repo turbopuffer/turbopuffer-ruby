@@ -2,7 +2,9 @@
 
 module Turbopuffer
   module Models
-    # The namespace to create an instant, copy-on-write clone of.
+    # Creates an instant, copy-on-write clone of another namespace. The destination
+    # namespace must be empty. After branching, writes to either namespace don't
+    # affect the other.
     module BranchFromNamespaceParams
       extend Turbopuffer::Internal::Type::Union
 

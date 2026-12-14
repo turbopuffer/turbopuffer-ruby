@@ -20,7 +20,9 @@ module Turbopuffer
       sig { params(namespace: String).void }
       attr_writer :namespace
 
-      # The namespace to create an instant, copy-on-write clone of.
+      # Creates an instant, copy-on-write clone of another namespace. The destination
+      # namespace must be empty. After branching, writes to either namespace don't
+      # affect the other.
       sig do
         returns(
           T.nilable(
@@ -44,7 +46,10 @@ module Turbopuffer
       end
       attr_writer :branch_from_namespace
 
-      # The namespace to copy documents from.
+      # Copies all documents from another namespace into this one. The destination
+      # namespace must be empty. Either the name of a namespace in the same organization
+      # and region, or a configuration object to copy from another organization or
+      # region.
       sig do
         returns(
           T.nilable(
@@ -79,14 +84,20 @@ module Turbopuffer
       sig { params(create_namespace: T::Boolean).void }
       attr_writer :create_namespace
 
-      # The filter specifying which documents to delete.
+      # Deletes every document that matches this filter. Uses the same syntax as
+      # `filters` in a query. Applied before any other write operations in the same
+      # request. `delete_condition` doesn't apply to it.
       sig { returns(T.nilable(T.anything)) }
       attr_reader :delete_by_filter
 
       sig { params(delete_by_filter: T.anything).void }
       attr_writer :delete_by_filter
 
-      # Allow partial completion when filter matches too many documents.
+      # If `true`, a `delete_by_filter` that matches more than the maximum number of
+      # documents (see https://turbopuffer.com/docs/limits) deletes up to that maximum,
+      # and sets `rows_remaining` in the response if more documents may match. Repeat
+      # the request to delete the rest. If `false`, such a request fails and deletes
+      # nothing.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :delete_by_filter_allow_partial
 
@@ -101,13 +112,17 @@ module Turbopuffer
       sig { params(delete_condition: T.anything).void }
       attr_writer :delete_condition
 
+      # The IDs of documents to delete.
       sig { returns(T.nilable(T::Array[Turbopuffer::ID::Variants])) }
       attr_reader :deletes
 
       sig { params(deletes: T::Array[Turbopuffer::ID::Variants]).void }
       attr_writer :deletes
 
-      # Disables write throttling (HTTP 429 responses) during high-volume ingestion.
+      # Disables write throttling (HTTP 429 responses) when a namespace's unindexed data
+      # exceeds its limit, such as during initial data loading or bulk updates. While
+      # over the limit, strongly consistent queries fail, so use eventual consistency
+      # instead, which searches only part of the unindexed data.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :disable_backpressure
 
@@ -147,7 +162,9 @@ module Turbopuffer
       end
       attr_writer :encryption
 
-      # Sets the attributes in `patch` on every document that matches `filters`.
+      # Sets the attributes in `patch` on every document that matches `filters`. Applied
+      # after `delete_by_filter` but before any other write operations in the same
+      # request.
       sig do
         returns(T.nilable(Turbopuffer::NamespaceWriteParams::PatchByFilter))
       end
@@ -161,15 +178,20 @@ module Turbopuffer
       end
       attr_writer :patch_by_filter
 
-      # Allow partial completion when filter matches too many documents.
+      # If `true`, a `patch_by_filter` that matches more than the maximum number of
+      # documents (see https://turbopuffer.com/docs/limits) patches up to that maximum,
+      # and sets `rows_remaining` in the response if more documents may match. Repeat
+      # the request to patch the rest. If `false`, such a request fails and patches
+      # nothing.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :patch_by_filter_allow_partial
 
       sig { params(patch_by_filter_allow_partial: T::Boolean).void }
       attr_writer :patch_by_filter_allow_partial
 
-      # A list of documents in columnar format. Each key is a column name, mapped to an
-      # array of values for that column.
+      # Documents to patch, in a columnar format. Like `upsert_columns`, but only the
+      # specified attributes are written. Patches to IDs that don't exist are ignored.
+      # Vector attributes and embedding sources can't be patched.
       sig { returns(T.nilable(Turbopuffer::Columns)) }
       attr_reader :patch_columns
 
@@ -184,6 +206,9 @@ module Turbopuffer
       sig { params(patch_condition: T.anything).void }
       attr_writer :patch_condition
 
+      # Documents to patch, in a row-based format. Like `upsert_rows`, but only the
+      # specified attributes are written. Patches to IDs that don't exist are ignored.
+      # Vector attributes and embedding sources can't be patched.
       sig { returns(T.nilable(T::Array[Turbopuffer::Row])) }
       attr_reader :patch_rows
 
@@ -241,8 +266,9 @@ module Turbopuffer
       sig { params(sharding: Turbopuffer::ShardingConfig::OrHash).void }
       attr_writer :sharding
 
-      # A list of documents in columnar format. Each key is a column name, mapped to an
-      # array of values for that column.
+      # Documents to upsert, in a columnar format. Existing documents with matching IDs
+      # are overwritten entirely. Use `patch_columns` to update only specific
+      # attributes.
       sig { returns(T.nilable(Turbopuffer::Columns)) }
       attr_reader :upsert_columns
 
@@ -257,6 +283,10 @@ module Turbopuffer
       sig { params(upsert_condition: T.anything).void }
       attr_writer :upsert_condition
 
+      # Documents to upsert, in a row-based format. Each row has an `id` and any number
+      # of other attributes. Existing documents with matching IDs are overwritten
+      # entirely. Use `patch_rows` to update only specific attributes. If the namespace
+      # has vector attributes, every document must include all of them.
       sig { returns(T.nilable(T::Array[Turbopuffer::Row])) }
       attr_reader :upsert_rows
 
@@ -313,9 +343,14 @@ module Turbopuffer
       end
       def self.new(
         namespace: nil,
-        # The namespace to create an instant, copy-on-write clone of.
+        # Creates an instant, copy-on-write clone of another namespace. The destination
+        # namespace must be empty. After branching, writes to either namespace don't
+        # affect the other.
         branch_from_namespace: nil,
-        # The namespace to copy documents from.
+        # Copies all documents from another namespace into this one. The destination
+        # namespace must be empty. Either the name of a namespace in the same organization
+        # and region, or a configuration object to copy from another organization or
+        # region.
         copy_from_namespace: nil,
         # If `true`, ensures the namespace is created, even if the request writes no
         # documents. Creating an empty namespace requires the `id` type to be declared in
@@ -323,30 +358,50 @@ module Turbopuffer
         # does not exist. If omitted, a namespace is created by the first request that
         # writes documents.
         create_namespace: nil,
-        # The filter specifying which documents to delete.
+        # Deletes every document that matches this filter. Uses the same syntax as
+        # `filters` in a query. Applied before any other write operations in the same
+        # request. `delete_condition` doesn't apply to it.
         delete_by_filter: nil,
-        # Allow partial completion when filter matches too many documents.
+        # If `true`, a `delete_by_filter` that matches more than the maximum number of
+        # documents (see https://turbopuffer.com/docs/limits) deletes up to that maximum,
+        # and sets `rows_remaining` in the response if more documents may match. Repeat
+        # the request to delete the rest. If `false`, such a request fails and deletes
+        # nothing.
         delete_by_filter_allow_partial: nil,
         # A condition evaluated against the current value of each document targeted by a
         # delete write. Only documents that pass the condition are deleted.
         delete_condition: nil,
+        # The IDs of documents to delete.
         deletes: nil,
-        # Disables write throttling (HTTP 429 responses) during high-volume ingestion.
+        # Disables write throttling (HTTP 429 responses) when a namespace's unindexed data
+        # exceeds its limit, such as during initial data loading or bulk updates. While
+        # over the limit, strongly consistent queries fail, so use eventual consistency
+        # instead, which searches only part of the unindexed data.
         disable_backpressure: nil,
         # A function used to calculate vector similarity.
         distance_metric: nil,
         # The encryption configuration for a namespace.
         encryption: nil,
-        # Sets the attributes in `patch` on every document that matches `filters`.
+        # Sets the attributes in `patch` on every document that matches `filters`. Applied
+        # after `delete_by_filter` but before any other write operations in the same
+        # request.
         patch_by_filter: nil,
-        # Allow partial completion when filter matches too many documents.
+        # If `true`, a `patch_by_filter` that matches more than the maximum number of
+        # documents (see https://turbopuffer.com/docs/limits) patches up to that maximum,
+        # and sets `rows_remaining` in the response if more documents may match. Repeat
+        # the request to patch the rest. If `false`, such a request fails and patches
+        # nothing.
         patch_by_filter_allow_partial: nil,
-        # A list of documents in columnar format. Each key is a column name, mapped to an
-        # array of values for that column.
+        # Documents to patch, in a columnar format. Like `upsert_columns`, but only the
+        # specified attributes are written. Patches to IDs that don't exist are ignored.
+        # Vector attributes and embedding sources can't be patched.
         patch_columns: nil,
         # A condition evaluated against the current value of each document targeted by a
         # patch write. Only documents that pass the condition are patched.
         patch_condition: nil,
+        # Documents to patch, in a row-based format. Like `upsert_rows`, but only the
+        # specified attributes are written. Patches to IDs that don't exist are ignored.
+        # Vector attributes and embedding sources can't be patched.
         patch_rows: nil,
         # If true, return the IDs of affected rows (deleted, patched, upserted) in the
         # response. For filtered and conditional writes, only IDs for writes that
@@ -359,12 +414,17 @@ module Turbopuffer
         # single machine. Sharding can only be configured on a namespace's inaugural
         # write, and cannot be added to or changed on an existing namespace.
         sharding: nil,
-        # A list of documents in columnar format. Each key is a column name, mapped to an
-        # array of values for that column.
+        # Documents to upsert, in a columnar format. Existing documents with matching IDs
+        # are overwritten entirely. Use `patch_columns` to update only specific
+        # attributes.
         upsert_columns: nil,
         # A condition evaluated against the current value of each document targeted by an
         # upsert write. Only documents that pass the condition are upserted.
         upsert_condition: nil,
+        # Documents to upsert, in a row-based format. Each row has an `id` and any number
+        # of other attributes. Existing documents with matching IDs are overwritten
+        # entirely. Use `patch_rows` to update only specific attributes. If the namespace
+        # has vector attributes, every document must include all of them.
         upsert_rows: nil,
         request_options: {}
       )
@@ -435,10 +495,14 @@ module Turbopuffer
         sig { returns(T.anything) }
         attr_accessor :filters
 
+        # The attributes to set on each matching document, mapped to their new values.
+        # Vector attributes and embedding sources can't be patched.
         sig { returns(T::Hash[Symbol, T.anything]) }
         attr_accessor :patch
 
-        # Sets the attributes in `patch` on every document that matches `filters`.
+        # Sets the attributes in `patch` on every document that matches `filters`. Applied
+        # after `delete_by_filter` but before any other write operations in the same
+        # request.
         sig do
           params(
             filters: T.anything,
@@ -448,6 +512,8 @@ module Turbopuffer
         def self.new(
           # Filter by attributes. Same syntax as the query endpoint.
           filters:,
+          # The attributes to set on each matching document, mapped to their new values.
+          # Vector attributes and embedding sources can't be patched.
           patch:
         )
         end
