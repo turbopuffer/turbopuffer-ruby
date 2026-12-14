@@ -48,14 +48,16 @@ module Turbopuffer
       end
       attr_writer :dest_encryption
 
-      # (Optional) An API key for the organization containing the source namespace
+      # (Optional) An API key for the organization containing the source namespace. Omit
+      # to copy from the same organization.
       sig { returns(T.nilable(String)) }
       attr_reader :source_api_key
 
       sig { params(source_api_key: String).void }
       attr_writer :source_api_key
 
-      # (Optional) The region of the source namespace.
+      # (Optional) The region of the source namespace, e.g. `aws-us-east-1`. Omit to
+      # copy from the same region.
       sig { returns(T.nilable(String)) }
       attr_reader :source_region
 
@@ -82,9 +84,11 @@ module Turbopuffer
         namespace: nil,
         # (Optional) The encryption configuration for the destination namespace.
         dest_encryption: nil,
-        # (Optional) An API key for the organization containing the source namespace
+        # (Optional) An API key for the organization containing the source namespace. Omit
+        # to copy from the same organization.
         source_api_key: nil,
-        # (Optional) The region of the source namespace.
+        # (Optional) The region of the source namespace, e.g. `aws-us-east-1`. Omit to
+        # copy from the same region.
         source_region: nil,
         request_options: {}
       )
