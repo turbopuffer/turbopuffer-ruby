@@ -31,6 +31,38 @@ module Turbopuffer
         )
       end
 
+      # Request cancellation of an asynchronous copy. Only `copy_from_namespace`
+      # supports cancellation. Requires write access to the destination namespace. Poll
+      # with the same token to check the outcome. A cancelled copy has
+      # `result.error.status_code` set to 410. The copy can still succeed if it finishes
+      # before cancellation takes effect. Cancellation does not undo committed writes or
+      # their charges.
+      #
+      # @overload cancel_copy_from(token, namespace: nil, request_options: {})
+      #
+      # @param token [String] The operation token obtained when starting the copy.
+      #
+      # @param namespace [String] The name of the namespace.
+      #
+      # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Turbopuffer::Models::CopyFromNamespaceCancellation::Accepted, Turbopuffer::Models::CopyFromNamespaceCancellation::Finished]
+      #
+      # @see Turbopuffer::Models::NamespaceCancelCopyFromParams
+      def cancel_copy_from(token, params = {})
+        parsed, options = Turbopuffer::NamespaceCancelCopyFromParams.dump_request(params)
+        namespace =
+          parsed.delete(:namespace) do
+            @client.default_namespace
+          end
+        @client.request(
+          method: :delete,
+          path: ["v1/namespaces/%1$s/operations/%2$s?stainless_overload=cancelCopyFrom", namespace, token],
+          model: Turbopuffer::CopyFromNamespaceCancellation,
+          options: options
+        )
+      end
+
       # Some parameter documentations has been truncated, see
       # {Turbopuffer::Models::NamespaceCopyFromParams} for more details.
       #
@@ -392,7 +424,7 @@ module Turbopuffer
       #
       # Start copying all documents from another namespace into this one. Returns an
       # operation token without waiting for the copy to finish. Use the token to poll
-      # for progress and the result.
+      # for progress and the result or to request cancellation.
       #
       # @overload start_copy_from(source_namespace:, namespace: nil, dest_encryption: nil, source_api_key: nil, source_region: nil, request_options: {})
       #
