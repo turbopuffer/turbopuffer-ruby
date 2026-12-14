@@ -73,8 +73,8 @@ module Turbopuffer
       sig { params(stemming: T::Boolean).void }
       attr_writer :stemming
 
-      # The tokenizer to use for full-text search on an attribute. Defaults to
-      # `word_v4`.
+      # The tokenizer to use for full-text search on an attribute. Defaults to `word_v4`
+      # for new namespaces.
       sig { returns(T.nilable(Turbopuffer::Tokenizer::OrSymbol)) }
       attr_reader :tokenizer
 
@@ -118,8 +118,8 @@ module Turbopuffer
         # Language-specific stemming for the text. Defaults to `false` (i.e., do not
         # stem).
         stemming: nil,
-        # The tokenizer to use for full-text search on an attribute. Defaults to
-        # `word_v4`.
+        # The tokenizer to use for full-text search on an attribute. Defaults to `word_v4`
+        # for new namespaces.
         tokenizer: nil
       )
       end

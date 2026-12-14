@@ -8,14 +8,14 @@ module Turbopuffer
           T.any(Turbopuffer::NamespaceSummary, Turbopuffer::Internal::AnyHash)
         end
 
-      # The namespace ID.
+      # The name of the namespace.
       sig { returns(String) }
       attr_accessor :id
 
       # A summary of a namespace.
       sig { params(id: String).returns(T.attached_class) }
       def self.new(
-        # The namespace ID.
+        # The name of the namespace.
         id:
       )
       end
