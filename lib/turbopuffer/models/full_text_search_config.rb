@@ -58,8 +58,8 @@ module Turbopuffer
       optional :stemming, Turbopuffer::Internal::Type::Boolean
 
       # @!attribute tokenizer
-      #   The tokenizer to use for full-text search on an attribute. Defaults to
-      #   `word_v4`.
+      #   The tokenizer to use for full-text search on an attribute. Defaults to `word_v4`
+      #   for new namespaces.
       #
       #   @return [Symbol, Turbopuffer::Models::Tokenizer, nil]
       optional :tokenizer, enum: -> { Turbopuffer::Tokenizer }

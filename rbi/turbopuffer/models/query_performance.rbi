@@ -8,7 +8,7 @@ module Turbopuffer
           T.any(Turbopuffer::QueryPerformance, Turbopuffer::Internal::AnyHash)
         end
 
-      # the approximate number of documents in the namespace.
+      # The approximate number of documents in the namespace.
       sig { returns(Integer) }
       attr_accessor :approx_namespace_size
 
@@ -63,7 +63,7 @@ module Turbopuffer
         ).returns(T.attached_class)
       end
       def self.new(
-        # the approximate number of documents in the namespace.
+        # The approximate number of documents in the namespace.
         approx_namespace_size:,
         # The ratio of cache hits to total cache lookups.
         cache_hit_ratio:,
