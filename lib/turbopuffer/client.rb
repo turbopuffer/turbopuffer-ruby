@@ -32,7 +32,7 @@ module Turbopuffer
     # @return [Turbopuffer::Resources::Namespaces]
     attr_reader :namespaces
 
-    # List namespaces.
+    # List namespaces. See https://turbopuffer.com/docs/namespaces.
     #
     # @overload namespaces(cursor: nil, page_size: nil, prefix: nil, request_options: {})
     #

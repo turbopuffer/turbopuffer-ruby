@@ -45,7 +45,7 @@ module Turbopuffer
       end
       attr_writer :ground_truth
 
-      # The response to a successful cache warm request.
+      # The response to a successful recall evaluation.
       sig do
         params(
           avg_ann_count: Float,
