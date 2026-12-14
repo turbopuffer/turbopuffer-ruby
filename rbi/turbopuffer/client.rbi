@@ -26,7 +26,7 @@ module Turbopuffer
     sig { returns(Turbopuffer::Resources::Namespaces) }
     attr_reader :namespaces
 
-    # List namespaces.
+    # List namespaces. See https://turbopuffer.com/docs/namespaces.
     sig do
       params(
         cursor: String,

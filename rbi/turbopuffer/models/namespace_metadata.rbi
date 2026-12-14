@@ -71,7 +71,8 @@ module Turbopuffer
       sig { params(sharding: Turbopuffer::ShardingConfig::OrHash).void }
       attr_writer :sharding
 
-      # Metadata about a namespace.
+      # Metadata about a namespace: its schema, size, timestamps, index status, and
+      # configuration.
       sig do
         params(
           approx_logical_bytes: Integer,
