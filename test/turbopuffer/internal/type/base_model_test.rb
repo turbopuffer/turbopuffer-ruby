@@ -548,6 +548,49 @@ class Turbopuffer::Test::UnionTest < Minitest::Test
     variant -> { M5 }
   end
 
+  module U7
+    extend Turbopuffer::Internal::Type::Union
+
+    variant Turbopuffer::Internal::Type::ArrayOf[Float]
+    variant String
+  end
+
+  class M6 < Turbopuffer::Internal::Type::BaseModel
+    optional :u, union: -> { U7 }
+  end
+
+  class M7 < Turbopuffer::Internal::Type::BaseModel
+    required :items, -> { Turbopuffer::Internal::Type::ArrayOf[M6] }
+  end
+
+  # A variant that doesn't match mustn't leave an error behind when a later one does.
+  def test_later_variant_accessors
+    coerced = Turbopuffer::Internal::Type::Converter.coerce(M7, {items: [{u: "one"}, {u: [1.0]}]})
+    assert_equal(["one", [1.0]], coerced.items.map(&:u))
+    assert_equal("one", M6.new(u: "one").u)
+  end
+
+  def test_coerce_errors
+    cases = {
+      [U7, "one"] => NilClass,
+      [U7, [1.0]] => NilClass,
+      [U7, {}] => ArgumentError,
+      [U0.new(Integer, Float), "1"] => NilClass,
+      [U0.new(Date, Integer), "1"] => NilClass,
+      # An error from before a union that matches is kept.
+      [Turbopuffer::Internal::Type::ArrayOf[U7], [{}, "one"]] => ArgumentError
+    }
+
+    cases.each do |testcase, expect|
+      target, input = testcase
+      state = Turbopuffer::Internal::Type::Converter.new_coerce_state
+      Turbopuffer::Internal::Type::Converter.coerce(target, input, state: state)
+      assert_pattern do
+        state => {error: ^expect}
+      end
+    end
+  end
+
   def test_accessors
     model = M3.new(recur: [])
     tap do
