@@ -133,3 +133,7 @@ require_relative "turbopuffer/models/write_performance"
 require_relative "turbopuffer/models/write_result"
 require_relative "turbopuffer/models"
 require_relative "turbopuffer/resources/namespaces"
+
+# Hand-written code: each file in `lib/turbopuffer/custom/`, in name order. It's loaded after
+# everything above, so it can extend generated code, e.g. by prepending modules to its classes.
+Dir[File.join(__dir__, "turbopuffer/custom/*.rb")].each { require(_1) }

@@ -18,6 +18,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceBranchFromParams
       def branch_from(params)
+        params = before_send(:branch_from, params)
         parsed, options = Turbopuffer::NamespaceBranchFromParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -56,6 +57,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceCopyFromParams
       def copy_from(params)
+        params = before_send(:copy_from, params)
         parsed, options = Turbopuffer::NamespaceCopyFromParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -137,6 +139,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceExplainQueryParams
       def explain_query(params = {})
+        params = before_send(:explain_query, params)
         parsed, options = Turbopuffer::NamespaceExplainQueryParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -231,6 +234,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceMultiQueryParams
       def multi_query(params)
+        params = before_send(:multi_query, params)
         parsed, options = Turbopuffer::NamespaceMultiQueryParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -317,6 +321,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceQueryParams
       def query(params = {})
+        params = before_send(:query, params)
         parsed, options = Turbopuffer::NamespaceQueryParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -359,6 +364,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceRecallParams
       def recall(params = {})
+        params = before_send(:recall, params)
         parsed, options = Turbopuffer::NamespaceRecallParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -424,6 +430,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceStartCopyFromParams
       def start_copy_from(params)
+        params = before_send(:start_copy_from, params)
         parsed, options = Turbopuffer::NamespaceStartCopyFromParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -458,6 +465,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceUpdateMetadataParams
       def update_metadata(params = {})
+        params = before_send(:update_metadata, params)
         parsed, options = Turbopuffer::NamespaceUpdateMetadataParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -487,6 +495,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceUpdateSchemaParams
       def update_schema(params = {})
+        params = before_send(:update_schema, params)
         parsed, options = Turbopuffer::NamespaceUpdateSchemaParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -558,6 +567,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceWriteParams
       def write(params = {})
+        params = before_send(:write, params)
         parsed, options = Turbopuffer::NamespaceWriteParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -578,6 +588,31 @@ module Turbopuffer
       def initialize(client:)
         @client = client
       end
+
+      # @api private
+      #
+      # A hook that runs on a method's params just before they're serialized and sent,
+      # so that hand-written code can change what's sent, e.g. to encode part of the
+      # body more compactly. Each method of this class that sends a body calls it, and
+      # sends the params it returns instead of the ones it was called with. By default,
+      # it returns them as they are.
+      #
+      # Hand-written code hooks a class's methods by prepending a module that overrides
+      # this method and calls `super`, from a file in `lib/turbopuffer/custom/`, which
+      # is loaded after the generated code, so that no generated file needs editing. The
+      # override must not mutate the params it's given, which belong to the caller, and
+      # should pass them through as they are for methods it doesn't change.
+      #
+      # This is mainly for internal use by the SDK's own hand-written code, and isn't a
+      # public contract. It may change or be removed in a future version of the
+      # generator.
+      #
+      # @param method_name [Symbol] The name of the method being called, like `:create`.
+      #
+      # @param params [Object] The params the method was called with.
+      #
+      # @return [Object]
+      private def before_send(method_name, params) = params # rubocop:disable Lint/UnusedMethodArgument
     end
   end
 end
