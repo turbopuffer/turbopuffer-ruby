@@ -582,6 +582,34 @@ module Turbopuffer
       sig { params(client: Turbopuffer::Client).returns(T.attached_class) }
       def self.new(client:)
       end
+
+      # @api private
+      #
+      # A hook that runs on a method's params just before they're serialized and sent,
+      # so that hand-written code can change what's sent, e.g. to encode part of the
+      # body more compactly. Each method of this class that sends a body calls it, and
+      # sends the params it returns instead of the ones it was called with. By default,
+      # it returns them as they are.
+      #
+      # Hand-written code hooks a class's methods by prepending a module that overrides
+      # this method and calls `super`, from a file in `lib/turbopuffer/custom/`, which
+      # is loaded after the generated code, so that no generated file needs editing. The
+      # override must not mutate the params it's given, which belong to the caller, and
+      # should pass them through as they are for methods it doesn't change.
+      #
+      # This is mainly for internal use by the SDK's own hand-written code, and isn't a
+      # public contract. It may change or be removed in a future version of the
+      # generator.
+      sig do
+        params(method_name: Symbol, params: T.anything).returns(T.anything)
+      end
+      private def before_send(
+        # The name of the method being called, like `:create`.
+        method_name,
+        # The params the method was called with.
+        params
+      )
+      end
     end
   end
 end
