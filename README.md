@@ -187,6 +187,21 @@ An explicit `telemetry: false` disables telemetry even when the environment vari
 
 When enabled, timings for completed requests are attached to subsequent requests in the `X-turbopuffer-Client-Telemetry` header, so no additional requests are made. Each record contains the request's method and path with the namespace name removed, its status code, retry count, whether it reused an existing connection, and client-side durations (serialization, waiting for a free connection, connecting, sending, waiting for the response, reading the response body, and deserialization). Request and response bodies and API keys are never included. turbopuffer may ask the client to record only a sample of requests.
 
+### Base64 vectors
+
+Writes send upserted vectors as base64 strings of little-endian 32-bit floats, which are much smaller and faster to serialize than arrays of numbers. Pass vectors as arrays of numbers as usual: the client encodes them.
+
+Queries return vectors as arrays of numbers by default. To have them returned as base64, which is smaller and faster to parse, pass `vector_encoding: "base64"`, and decode them with `Turbopuffer::Vectors.decode`. Each vector is encoded in its own type, so pass `dtype:` (`:f16` or `:i8`) for vectors that aren't `f32`:
+
+```ruby
+result = ns.query(
+  rank_by: ["vector", "ANN", [0.1, 0.2]],
+  include_attributes: ["vector"],
+  vector_encoding: "base64"
+)
+vectors = result.rows.map { Turbopuffer::Vectors.decode(_1.vector) }
+```
+
 ## Advanced concepts
 
 ### BaseModel
