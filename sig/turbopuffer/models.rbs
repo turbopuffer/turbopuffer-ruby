@@ -71,6 +71,8 @@ module Turbopuffer
 
   class NamespaceHintCacheWarmParams = Turbopuffer::Models::NamespaceHintCacheWarmParams
 
+  class NamespaceListOperationsParams = Turbopuffer::Models::NamespaceListOperationsParams
+
   class NamespaceMetadata = Turbopuffer::Models::NamespaceMetadata
 
   class NamespaceMetadataParams = Turbopuffer::Models::NamespaceMetadataParams
@@ -98,6 +100,8 @@ module Turbopuffer
   class NamespaceWriteParams = Turbopuffer::Models::NamespaceWriteParams
 
   class OperationError = Turbopuffer::Models::OperationError
+
+  class OperationSummary = Turbopuffer::Models::OperationSummary
 
   class PinningConfig = Turbopuffer::Models::PinningConfig
 

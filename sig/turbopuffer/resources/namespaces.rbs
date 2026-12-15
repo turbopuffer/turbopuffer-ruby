@@ -44,6 +44,13 @@ module Turbopuffer
         ?request_options: Turbopuffer::request_opts
       ) -> Turbopuffer::Models::NamespaceHintCacheWarmResponse
 
+      def list_operations: (
+        ?namespace: String,
+        ?cursor: String,
+        ?page_size: Integer,
+        ?request_options: Turbopuffer::request_opts
+      ) -> Turbopuffer::Internal::OperationPage[Turbopuffer::OperationSummary]
+
       def metadata: (
         ?namespace: String,
         ?request_options: Turbopuffer::request_opts
