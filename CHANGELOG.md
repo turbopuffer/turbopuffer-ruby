@@ -1,5 +1,29 @@
 # Changelog
 
+## [2.12.0](https://github.com/turbopuffer/turbopuffer-ruby/compare/v2.11.0...v2.12.0) (2026-12-15)
+
+
+### Features
+
+* send vectors as base64 on writes ([#85](https://github.com/turbopuffer/turbopuffer-ruby/issues/85)) ([d4342c2](https://github.com/turbopuffer/turbopuffer-ruby/commit/d4342c29f4e8933ee9d19ec59274f19dd6a66d2c))
+* spec: add last_write_at, defaults, and the delete 404 ([bf928b9](https://github.com/turbopuffer/turbopuffer-ruby/commit/bf928b9d6a39014b2dcf96f3b809a5766c08c3c1))
+* spec: fill in and fix OpenAPI descriptions, and lint for missing ones ([f7e43d7](https://github.com/turbopuffer/turbopuffer-ruby/commit/f7e43d7ba332de4fc3bffea734401e9c4e413b51))
+
+
+### Bug Fixes
+
+* don't let a union variant that doesn't match leave an error behind ([c4a78b8](https://github.com/turbopuffer/turbopuffer-ruby/commit/c4a78b846e57c6fbc18cd6efa394c4882c32618b))
+
+
+### Performance Improvements
+
+* fast path for ArrayOf primitives in coerce and dump ([d18c7f1](https://github.com/turbopuffer/turbopuffer-ruby/commit/d18c7f1aa899818ec86c04ecc7bcf18b41279962))
+
+
+### Chores
+
+* regenerate SDK ([3c39c86](https://github.com/turbopuffer/turbopuffer-ruby/commit/3c39c86b486161a3a9353c789a7807933742932b))
+
 ## [2.11.0](https://github.com/turbopuffer/turbopuffer-ruby/compare/v2.10.0...v2.11.0) (2026-10-29)
 
 
