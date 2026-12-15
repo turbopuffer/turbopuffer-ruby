@@ -153,6 +153,7 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
         index: Turbopuffer::NamespaceMetadata::Index,
         schema: ^(Turbopuffer::Internal::Type::HashOf[Turbopuffer::AttributeSchemaConfig]),
         updated_at: Time,
+        last_write_at: Time | nil,
         pinning: Turbopuffer::NamespaceMetadata::Pinning | nil,
         read_only: Turbopuffer::Internal::Type::Boolean | nil,
         sharding: Turbopuffer::ShardingConfig | nil
@@ -286,6 +287,7 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
         index: Turbopuffer::NamespaceMetadata::Index,
         schema: ^(Turbopuffer::Internal::Type::HashOf[Turbopuffer::AttributeSchemaConfig]),
         updated_at: Time,
+        last_write_at: Time | nil,
         pinning: Turbopuffer::NamespaceMetadata::Pinning | nil,
         read_only: Turbopuffer::Internal::Type::Boolean | nil,
         sharding: Turbopuffer::ShardingConfig | nil

@@ -21,7 +21,7 @@ module Turbopuffer
       #   Some parameter documentations has been truncated, see
       #   {Turbopuffer::Models::RrfParams} for more details.
       #
-      #   Configuration options for RRF.
+      #   Configuration options for reciprocal rank fusion (RRF).
       #
       #   @param rank_constant [Integer] RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
       #

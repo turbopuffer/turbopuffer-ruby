@@ -32,9 +32,17 @@ module Turbopuffer
       sig { returns(T::Hash[Symbol, Turbopuffer::AttributeSchemaConfig]) }
       attr_accessor :schema
 
-      # The timestamp when the namespace was last modified by a write operation.
+      # The timestamp of the last write or schema change to the namespace, whichever is
+      # later.
       sig { returns(Time) }
       attr_accessor :updated_at
+
+      # The timestamp of the last write to the namespace.
+      sig { returns(T.nilable(Time)) }
+      attr_reader :last_write_at
+
+      sig { params(last_write_at: Time).void }
+      attr_writer :last_write_at
 
       # Configuration for namespace pinning, along with the current status of the pinned
       # namespace.
@@ -63,7 +71,8 @@ module Turbopuffer
       sig { params(sharding: Turbopuffer::ShardingConfig::OrHash).void }
       attr_writer :sharding
 
-      # Metadata about a namespace.
+      # Metadata about a namespace: its schema, size, timestamps, index status, and
+      # configuration.
       sig do
         params(
           approx_logical_bytes: Integer,
@@ -81,6 +90,7 @@ module Turbopuffer
             ),
           schema: T::Hash[Symbol, Turbopuffer::AttributeSchemaConfig::OrHash],
           updated_at: Time,
+          last_write_at: Time,
           pinning: Turbopuffer::NamespaceMetadata::Pinning::OrHash,
           read_only: T::Boolean,
           sharding: Turbopuffer::ShardingConfig::OrHash
@@ -99,8 +109,11 @@ module Turbopuffer
         index:,
         # The schema of the namespace.
         schema:,
-        # The timestamp when the namespace was last modified by a write operation.
+        # The timestamp of the last write or schema change to the namespace, whichever is
+        # later.
         updated_at:,
+        # The timestamp of the last write to the namespace.
+        last_write_at: nil,
         # Configuration for namespace pinning, along with the current status of the pinned
         # namespace.
         pinning: nil,
@@ -124,6 +137,7 @@ module Turbopuffer
             index: Turbopuffer::NamespaceMetadata::Index::Variants,
             schema: T::Hash[Symbol, Turbopuffer::AttributeSchemaConfig],
             updated_at: Time,
+            last_write_at: Time,
             pinning: Turbopuffer::NamespaceMetadata::Pinning,
             read_only: T::Boolean,
             sharding: Turbopuffer::ShardingConfig

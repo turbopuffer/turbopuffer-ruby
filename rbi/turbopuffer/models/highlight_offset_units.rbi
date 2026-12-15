@@ -10,8 +10,13 @@ module Turbopuffer
         T.type_alias { T.all(Symbol, Turbopuffer::HighlightOffsetUnits) }
       OrSymbol = T.type_alias { T.any(Symbol, String) }
 
+      # Offsets in UTF-8 bytes. Matches strings in Rust and Go.
       UTF_8 = T.let(:"utf-8", Turbopuffer::HighlightOffsetUnits::TaggedSymbol)
+
+      # Offsets in UTF-16 code units. Matches strings in JavaScript and Java.
       UTF_16 = T.let(:"utf-16", Turbopuffer::HighlightOffsetUnits::TaggedSymbol)
+
+      # Offsets in Unicode code points. Matches strings in Python.
       CODEPOINTS =
         T.let(:codepoints, Turbopuffer::HighlightOffsetUnits::TaggedSymbol)
 
