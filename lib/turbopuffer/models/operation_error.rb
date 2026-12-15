@@ -36,10 +36,18 @@ module Turbopuffer
         #   @return [Symbol, :error]
         required :status, const: :error
 
-        # @!method initialize(error:, status: :error)
+        # @!attribute help_url
+        #   A link to the docs page that explains the error. Only present on some errors.
+        #
+        #   @return [String, nil]
+        optional :help_url, String
+
+        # @!method initialize(error:, help_url: nil, status: :error)
         #   The response to an unsuccessful request.
         #
         #   @param error [String] The error message.
+        #
+        #   @param help_url [String] A link to the docs page that explains the error. Only present on some errors.
         #
         #   @param status [Symbol, :error] The status of the request.
       end
