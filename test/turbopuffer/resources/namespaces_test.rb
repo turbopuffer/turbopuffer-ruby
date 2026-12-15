@@ -108,6 +108,33 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
     end
   end
 
+  def test_list_operations_required_params
+    skip("Mock server tests are disabled")
+
+    response = @turbopuffer.namespaces.list_operations(namespace: "namespace")
+
+    assert_pattern do
+      response => Turbopuffer::Internal::OperationPage
+    end
+
+    row = response.to_enum.first
+    return if row.nil?
+
+    assert_pattern do
+      row => Turbopuffer::OperationSummary
+    end
+
+    assert_pattern do
+      row => {
+        token: String,
+        start_time: Time,
+        status: Turbopuffer::OperationSummary::Status,
+        type: String,
+        finish_time: Time | nil
+      }
+    end
+  end
+
   def test_metadata_required_params
     skip("Mock server tests are disabled")
 

@@ -1,0 +1,38 @@
+module Turbopuffer
+  module Models
+    type namespace_list_operations_params =
+      { namespace: String, cursor: String, page_size: Integer }
+      & Turbopuffer::Internal::Type::request_parameters
+
+    class NamespaceListOperationsParams < Turbopuffer::Internal::Type::BaseModel
+      extend Turbopuffer::Internal::Type::RequestParameters::Converter
+      include Turbopuffer::Internal::Type::RequestParameters
+
+      attr_reader namespace: String?
+
+      def namespace=: (String) -> String
+
+      attr_reader cursor: String?
+
+      def cursor=: (String) -> String
+
+      attr_reader page_size: Integer?
+
+      def page_size=: (Integer) -> Integer
+
+      def initialize: (
+        ?namespace: String,
+        ?cursor: String,
+        ?page_size: Integer,
+        ?request_options: Turbopuffer::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        namespace: String,
+        cursor: String,
+        page_size: Integer,
+        request_options: Turbopuffer::RequestOptions
+      }
+    end
+  end
+end
