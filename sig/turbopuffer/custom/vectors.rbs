@@ -1,0 +1,18 @@
+module Turbopuffer
+  module Vectors
+    DTYPE_SIZES: ::Hash[Symbol, Integer]
+
+    def self.encode: (::Array[Numeric] floats) -> String
+
+    def self.decode: (
+      String | ::Array[Numeric] value,
+      ?dtype: Symbol | String
+    ) -> ::Array[Numeric]
+
+    def self.encode_write_params: (top params) -> top
+
+    module EncodeWrites
+      private def before_send: (Symbol method_name, top params) -> top
+    end
+  end
+end

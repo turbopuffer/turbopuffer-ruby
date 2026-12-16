@@ -165,21 +165,25 @@ module Turbopuffer
 
           strictness = state.fetch(:strictness)
           exactness = state.fetch(:exactness)
+          error = state[:error]
 
           alternatives = []
           known_variants.each do |_, variant_fn|
             target = variant_fn.call
             exact = state[:exactness] = {yes: 0, no: 0, maybe: 0}
             state[:branched] += 1
+            # Variants that don't match leave an error behind, which mustn't outlive them if another one does.
+            state[:error] = nil
 
             coerced = Turbopuffer::Internal::Type::Converter.coerce(target, value, state: state)
             yes, no, maybe = exact.values
             if (no + maybe).zero? || (!strictness && yes.positive?)
               exact.each { exactness[_1] += _2 }
               state[:exactness] = exactness
+              state[:error] ||= error
               return coerced
             elsif maybe.positive?
-              alternatives << [[-yes, -maybe, no], exact, coerced]
+              alternatives << [[-yes, -maybe, no], exact, coerced, state[:error]]
             end
           end
 
@@ -188,8 +192,9 @@ module Turbopuffer
             exactness[:no] += 1
             state[:error] = ArgumentError.new("no matching variant for #{value.inspect}")
             value
-          in [[_, exact, coerced], *]
+          in [[_, exact, coerced, variant_error], *]
             exact.each { exactness[_1] += _2 }
+            state[:error] = variant_error || error
             coerced
           end
             .tap { state[:exactness] = exactness }

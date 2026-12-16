@@ -84,6 +84,14 @@ module Turbopuffer
 
           target = item_type
           exactness[:yes] += 1
+
+          # Fast path for arrays of primitives, like vectors: an item that's already an
+          # instance of a primitive target coerces to itself, so skip the per-item dispatch.
+          if (target == Float || target == Integer || target == String) && value.all?(target)
+            exactness[:yes] += value.length
+            return value.dup
+          end
+
           value
             .map do |item|
               case [nilable?, item]
@@ -107,13 +115,16 @@ module Turbopuffer
         # @return [Array<Object>, Object]
         def dump(value, state:)
           target = item_type
-          if value.is_a?(Array)
-            value.map do
-              Turbopuffer::Internal::Type::Converter.dump(target, _1, state: state)
-            end
-          else
-            super
+          return super unless value.is_a?(Array)
+
+          # Fast path for arrays of primitives, like vectors: a primitive target dumps
+          # numbers and strings as themselves, so skip the per-item dispatch.
+          if (target == Float || target == Integer || target == String) &&
+             value.all? { _1.is_a?(Numeric) || _1.is_a?(String) }
+            return value.dup
           end
+
+          value.map { Turbopuffer::Internal::Type::Converter.dump(target, _1, state: state) }
         end
 
         # @api private
