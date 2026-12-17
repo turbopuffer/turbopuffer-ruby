@@ -60,6 +60,19 @@ module Turbopuffer
         ?request_options: Turbopuffer::request_opts
       ) -> Turbopuffer::Models::NamespaceMultiQueryResponse
 
+      def operation: (
+        String token,
+        ?namespace: String,
+        ?request_options: Turbopuffer::request_opts
+      ) -> Turbopuffer::Operation
+
+      def operations: (
+        ?namespace: String,
+        ?cursor: String,
+        ?page_size: Integer,
+        ?request_options: Turbopuffer::request_opts
+      ) -> Turbopuffer::Internal::OperationPage[Turbopuffer::Operation]
+
       def poll_copy_from: (
         String token,
         ?namespace: String,

@@ -209,6 +209,48 @@ module Turbopuffer
       )
       end
 
+      # Retrieve the current status of an asynchronous operation and its result once it
+      # finishes. See https://turbopuffer.com/docs/operations.
+      sig do
+        params(
+          token: String,
+          namespace: String,
+          request_options: Turbopuffer::RequestOptions::OrHash
+        ).returns(Turbopuffer::Operation)
+      end
+      def operation(
+        # The token returned when starting the operation or listing operations.
+        token,
+        # The name of the namespace.
+        namespace: nil,
+        request_options: {}
+      )
+      end
+
+      # List running and recently finished asynchronous operations in a namespace,
+      # ordered by start time. Requires an API key with admin permissions. The list
+      # omits the `result` field, even for finished operations. Poll an individual
+      # operation by token for its result.
+      sig do
+        params(
+          namespace: String,
+          cursor: String,
+          page_size: Integer,
+          request_options: Turbopuffer::RequestOptions::OrHash
+        ).returns(Turbopuffer::Internal::OperationPage[Turbopuffer::Operation])
+      end
+      def operations(
+        # Path param: The name of the namespace.
+        namespace: nil,
+        # Query param: Pass next_cursor from the previous response to retrieve the next
+        # page.
+        cursor: nil,
+        # Query param: The maximum number of operations to return per page.
+        page_size: nil,
+        request_options: {}
+      )
+      end
+
       # Retrieve the current status of a copy operation. See
       # https://turbopuffer.com/docs/api-overview#asynchronous-requests.
       sig do
@@ -219,7 +261,7 @@ module Turbopuffer
         ).returns(Turbopuffer::CopyFromNamespaceOperation::Variants)
       end
       def poll_copy_from(
-        # The operation token obtained when starting the copy.
+        # The operation token returned when starting the copy.
         token,
         # The name of the namespace.
         namespace: nil,

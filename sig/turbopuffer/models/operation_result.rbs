@@ -1,0 +1,33 @@
+module Turbopuffer
+  module Models
+    type operation_result =
+      Turbopuffer::OperationResult::Success
+      | Turbopuffer::OperationResult::Error
+
+    module OperationResult
+      extend Turbopuffer::Internal::Type::Union
+
+      type success = { success: top }
+
+      class Success < Turbopuffer::Internal::Type::BaseModel
+        attr_accessor success: top
+
+        def initialize: (success: top) -> void
+
+        def to_hash: -> { success: top }
+      end
+
+      type error = { error: Turbopuffer::OperationError }
+
+      class Error < Turbopuffer::Internal::Type::BaseModel
+        attr_accessor error: Turbopuffer::OperationError
+
+        def initialize: (error: Turbopuffer::OperationError) -> void
+
+        def to_hash: -> { error: Turbopuffer::OperationError }
+      end
+
+      def self?.variants: -> ::Array[Turbopuffer::Models::operation_result]
+    end
+  end
+end

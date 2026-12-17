@@ -249,12 +249,78 @@ module Turbopuffer
         )
       end
 
+      # Retrieve the current status of an asynchronous operation and its result once it
+      # finishes. See https://turbopuffer.com/docs/operations.
+      #
+      # @overload operation(token, namespace: nil, request_options: {})
+      #
+      # @param token [String] The token returned when starting the operation or listing operations.
+      #
+      # @param namespace [String] The name of the namespace.
+      #
+      # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Turbopuffer::Models::Operation]
+      #
+      # @see Turbopuffer::Models::NamespaceOperationParams
+      def operation(token, params = {})
+        parsed, options = Turbopuffer::NamespaceOperationParams.dump_request(params)
+        namespace =
+          parsed.delete(:namespace) do
+            @client.default_namespace
+          end
+        @client.request(
+          method: :get,
+          path: ["v1/namespaces/%1$s/operations/%2$s", namespace, token],
+          model: Turbopuffer::Operation,
+          options: options
+        )
+      end
+
+      # Some parameter documentations has been truncated, see
+      # {Turbopuffer::Models::NamespaceOperationsParams} for more details.
+      #
+      # List running and recently finished asynchronous operations in a namespace,
+      # ordered by start time. Requires an API key with admin permissions. The list
+      # omits the `result` field, even for finished operations. Poll an individual
+      # operation by token for its result.
+      #
+      # @overload operations(namespace: nil, cursor: nil, page_size: nil, request_options: {})
+      #
+      # @param namespace [String] Path param: The name of the namespace.
+      #
+      # @param cursor [String] Query param: Pass next_cursor from the previous response to retrieve the next pa
+      #
+      # @param page_size [Integer] Query param: The maximum number of operations to return per page.
+      #
+      # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Turbopuffer::Internal::OperationPage<Turbopuffer::Models::Operation>]
+      #
+      # @see Turbopuffer::Models::NamespaceOperationsParams
+      def operations(params = {})
+        parsed, options = Turbopuffer::NamespaceOperationsParams.dump_request(params)
+        query = Turbopuffer::Internal::Util.encode_query_params(parsed)
+        namespace =
+          parsed.delete(:namespace) do
+            @client.default_namespace
+          end
+        @client.request(
+          method: :get,
+          path: ["v1/namespaces/%1$s/operations", namespace],
+          query: query,
+          page: Turbopuffer::Internal::OperationPage,
+          model: Turbopuffer::Operation,
+          options: options
+        )
+      end
+
       # Retrieve the current status of a copy operation. See
       # https://turbopuffer.com/docs/api-overview#asynchronous-requests.
       #
       # @overload poll_copy_from(token, namespace: nil, request_options: {})
       #
-      # @param token [String] The operation token obtained when starting the copy.
+      # @param token [String] The operation token returned when starting the copy.
       #
       # @param namespace [String] The name of the namespace.
       #

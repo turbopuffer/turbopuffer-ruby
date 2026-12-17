@@ -1,0 +1,69 @@
+module Turbopuffer
+  module Models
+    type operation =
+      {
+        token: String,
+        start_time: Time,
+        status: Turbopuffer::Models::Operation::status,
+        type: String,
+        finish_time: Time,
+        progress: String,
+        result: Turbopuffer::Models::operation_result
+      }
+
+    class Operation < Turbopuffer::Internal::Type::BaseModel
+      attr_accessor token: String
+
+      attr_accessor start_time: Time
+
+      attr_accessor status: Turbopuffer::Models::Operation::status
+
+      attr_accessor type: String
+
+      attr_reader finish_time: Time?
+
+      def finish_time=: (Time) -> Time
+
+      attr_reader progress: String?
+
+      def progress=: (String) -> String
+
+      attr_reader result: Turbopuffer::Models::operation_result?
+
+      def result=: (
+        Turbopuffer::Models::operation_result
+      ) -> Turbopuffer::Models::operation_result
+
+      def initialize: (
+        token: String,
+        start_time: Time,
+        status: Turbopuffer::Models::Operation::status,
+        type: String,
+        ?finish_time: Time,
+        ?progress: String,
+        ?result: Turbopuffer::Models::operation_result
+      ) -> void
+
+      def to_hash: -> {
+        token: String,
+        start_time: Time,
+        status: Turbopuffer::Models::Operation::status,
+        type: String,
+        finish_time: Time,
+        progress: String,
+        result: Turbopuffer::Models::operation_result
+      }
+
+      type status = :running | :finished
+
+      module Status
+        extend Turbopuffer::Internal::Type::Enum
+
+        RUNNING: :running
+        FINISHED: :finished
+
+        def self?.values: -> ::Array[Turbopuffer::Models::Operation::status]
+      end
+    end
+  end
+end
