@@ -209,6 +209,24 @@ module Turbopuffer
       )
       end
 
+      # Retrieve the current status of an asynchronous operation and its result once it
+      # finishes. See https://turbopuffer.com/docs/operations.
+      sig do
+        params(
+          token: String,
+          namespace: String,
+          request_options: Turbopuffer::RequestOptions::OrHash
+        ).returns(Turbopuffer::Operation)
+      end
+      def operation(
+        # The token returned when starting the operation or listing operations.
+        token,
+        # The name of the namespace.
+        namespace: nil,
+        request_options: {}
+      )
+      end
+
       # List running and recently finished asynchronous operations in a namespace,
       # ordered by start time. Requires an API key with admin permissions. Poll an
       # individual operation by token for its result.

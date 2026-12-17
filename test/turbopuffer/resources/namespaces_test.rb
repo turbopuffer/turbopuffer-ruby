@@ -152,6 +152,16 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
     end
   end
 
+  def test_operation_required_params
+    skip("Mock server tests are disabled")
+
+    response = @turbopuffer.namespaces.operation("token", namespace: "namespace")
+
+    assert_pattern do
+      response => Turbopuffer::Operation
+    end
+  end
+
   def test_operations_required_params
     skip("Mock server tests are disabled")
 

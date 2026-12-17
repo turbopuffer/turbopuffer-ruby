@@ -249,6 +249,34 @@ module Turbopuffer
         )
       end
 
+      # Retrieve the current status of an asynchronous operation and its result once it
+      # finishes. See https://turbopuffer.com/docs/operations.
+      #
+      # @overload operation(token, namespace: nil, request_options: {})
+      #
+      # @param token [String] The token returned when starting the operation or listing operations.
+      #
+      # @param namespace [String] The name of the namespace.
+      #
+      # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Turbopuffer::Models::Operation]
+      #
+      # @see Turbopuffer::Models::NamespaceOperationParams
+      def operation(token, params = {})
+        parsed, options = Turbopuffer::NamespaceOperationParams.dump_request(params)
+        namespace =
+          parsed.delete(:namespace) do
+            @client.default_namespace
+          end
+        @client.request(
+          method: :get,
+          path: ["v1/namespaces/%1$s/operations/%2$s", namespace, token],
+          model: Turbopuffer::Operation,
+          options: options
+        )
+      end
+
       # Some parameter documentations has been truncated, see
       # {Turbopuffer::Models::NamespaceOperationsParams} for more details.
       #

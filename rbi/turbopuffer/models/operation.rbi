@@ -9,16 +9,7 @@ module Turbopuffer
         end
 
       # The result of the operation. Present only when the status is finished.
-      sig do
-        returns(
-          T.nilable(
-            T.any(
-              Turbopuffer::OperationResult::Success,
-              Turbopuffer::OperationResult::Error
-            )
-          )
-        )
-      end
+      sig { returns(T.nilable(Turbopuffer::OperationResult::Variants)) }
       attr_reader :result
 
       sig do
@@ -49,15 +40,7 @@ module Turbopuffer
       end
 
       sig do
-        override.returns(
-          {
-            result:
-              T.any(
-                Turbopuffer::OperationResult::Success,
-                Turbopuffer::OperationResult::Error
-              )
-          }
-        )
+        override.returns({ result: Turbopuffer::OperationResult::Variants })
       end
       def to_hash
       end

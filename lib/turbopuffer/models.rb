@@ -120,6 +120,8 @@ module Turbopuffer
 
   NamespaceMultiQueryParams = Turbopuffer::Models::NamespaceMultiQueryParams
 
+  NamespaceOperationParams = Turbopuffer::Models::NamespaceOperationParams
+
   NamespaceOperationsParams = Turbopuffer::Models::NamespaceOperationsParams
 
   NamespacePollCopyFromParams = Turbopuffer::Models::NamespacePollCopyFromParams
