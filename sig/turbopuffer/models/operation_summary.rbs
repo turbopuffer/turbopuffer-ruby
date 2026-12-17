@@ -6,7 +6,8 @@ module Turbopuffer
         start_time: Time,
         status: Turbopuffer::Models::OperationSummary::status,
         type: String,
-        finish_time: Time
+        finish_time: Time,
+        progress: String
       }
 
     class OperationSummary < Turbopuffer::Internal::Type::BaseModel
@@ -22,12 +23,17 @@ module Turbopuffer
 
       def finish_time=: (Time) -> Time
 
+      attr_reader progress: String?
+
+      def progress=: (String) -> String
+
       def initialize: (
         token: String,
         start_time: Time,
         status: Turbopuffer::Models::OperationSummary::status,
         type: String,
-        ?finish_time: Time
+        ?finish_time: Time,
+        ?progress: String
       ) -> void
 
       def to_hash: -> {
@@ -35,7 +41,8 @@ module Turbopuffer
         start_time: Time,
         status: Turbopuffer::Models::OperationSummary::status,
         type: String,
-        finish_time: Time
+        finish_time: Time,
+        progress: String
       }
 
       type status = :running | :finished

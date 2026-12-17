@@ -111,7 +111,11 @@ module Turbopuffer
 
   NamespaceWriteParams = Turbopuffer::Models::NamespaceWriteParams
 
+  Operation = Turbopuffer::Models::Operation
+
   OperationError = Turbopuffer::Models::OperationError
+
+  OperationResult = Turbopuffer::Models::OperationResult
 
   OperationSummary = Turbopuffer::Models::OperationSummary
 

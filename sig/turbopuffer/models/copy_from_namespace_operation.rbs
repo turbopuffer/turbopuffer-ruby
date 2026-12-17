@@ -7,35 +7,58 @@ module Turbopuffer
     module CopyFromNamespaceOperation
       extend Turbopuffer::Internal::Type::Union
 
-      type running = { start_time: Time, status: :running, progress: String }
+      type running =
+        {
+          token: String,
+          start_time: Time,
+          status: :running,
+          type: String,
+          progress: String
+        }
 
       class Running < Turbopuffer::Internal::Type::BaseModel
+        attr_accessor token: String
+
         attr_accessor start_time: Time
 
         attr_accessor status: :running
+
+        attr_accessor type: String
 
         attr_reader progress: String?
 
         def progress=: (String) -> String
 
         def initialize: (
+          token: String,
           start_time: Time,
+          type: String,
           ?progress: String,
           ?status: :running
         ) -> void
 
-        def to_hash: -> { start_time: Time, status: :running, progress: String }
+        def to_hash: -> {
+          token: String,
+          start_time: Time,
+          status: :running,
+          type: String,
+          progress: String
+        }
       end
 
       type finished =
         {
+          token: String,
           finish_time: Time,
           result: Turbopuffer::Models::copy_from_namespace_operation_result,
           start_time: Time,
-          status: :finished
+          status: :finished,
+          type: String
         }
 
       class Finished < Turbopuffer::Internal::Type::BaseModel
+        attr_accessor token: String
+
         attr_accessor finish_time: Time
 
         attr_accessor result: Turbopuffer::Models::copy_from_namespace_operation_result
@@ -44,18 +67,24 @@ module Turbopuffer
 
         attr_accessor status: :finished
 
+        attr_accessor type: String
+
         def initialize: (
+          token: String,
           finish_time: Time,
           result: Turbopuffer::Models::copy_from_namespace_operation_result,
           start_time: Time,
+          type: String,
           ?status: :finished
         ) -> void
 
         def to_hash: -> {
+          token: String,
           finish_time: Time,
           result: Turbopuffer::Models::copy_from_namespace_operation_result,
           start_time: Time,
-          status: :finished
+          status: :finished,
+          type: String
         }
       end
 

@@ -34,7 +34,17 @@ module Turbopuffer
       #   @return [Time, nil]
       optional :finish_time, Time
 
-      # @!method initialize(token:, start_time:, status:, type:, finish_time: nil)
+      # @!attribute progress
+      #   A freeform description of the operation's progress. Only running operations may
+      #   include this field, and its format may change.
+      #
+      #   @return [String, nil]
+      optional :progress, String
+
+      # @!method initialize(token:, start_time:, status:, type:, finish_time: nil, progress: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Turbopuffer::Models::OperationSummary} for more details.
+      #
       #   A summary of an asynchronous operation in a namespace.
       #
       #   @param token [String] The token to use when polling the operation.
@@ -46,6 +56,8 @@ module Turbopuffer
       #   @param type [String] The kind of operation, such as copy_from_namespace or recall.
       #
       #   @param finish_time [Time] The time at which the operation finished. Only present for finished operations.
+      #
+      #   @param progress [String] A freeform description of the operation's progress. Only running operations may
 
       # The last recorded status. Finished operations may have succeeded or failed.
       #

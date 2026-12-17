@@ -31,6 +31,14 @@ module Turbopuffer
       sig { params(finish_time: Time).void }
       attr_writer :finish_time
 
+      # A freeform description of the operation's progress. Only running operations may
+      # include this field, and its format may change.
+      sig { returns(T.nilable(String)) }
+      attr_reader :progress
+
+      sig { params(progress: String).void }
+      attr_writer :progress
+
       # A summary of an asynchronous operation in a namespace.
       sig do
         params(
@@ -38,7 +46,8 @@ module Turbopuffer
           start_time: Time,
           status: Turbopuffer::OperationSummary::Status::OrSymbol,
           type: String,
-          finish_time: Time
+          finish_time: Time,
+          progress: String
         ).returns(T.attached_class)
       end
       def self.new(
@@ -51,7 +60,10 @@ module Turbopuffer
         # The kind of operation, such as copy_from_namespace or recall.
         type:,
         # The time at which the operation finished. Only present for finished operations.
-        finish_time: nil
+        finish_time: nil,
+        # A freeform description of the operation's progress. Only running operations may
+        # include this field, and its format may change.
+        progress: nil
       )
       end
 
@@ -62,7 +74,8 @@ module Turbopuffer
             start_time: Time,
             status: Turbopuffer::OperationSummary::Status::TaggedSymbol,
             type: String,
-            finish_time: Time
+            finish_time: Time,
+            progress: String
           }
         )
       end

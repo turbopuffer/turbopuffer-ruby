@@ -174,7 +174,8 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
         start_time: Time,
         status: Turbopuffer::OperationSummary::Status,
         type: String,
-        finish_time: Time | nil
+        finish_time: Time | nil,
+        progress: String | nil
       }
     end
   end
@@ -197,8 +198,15 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
 
     assert_pattern do
       case response
-      in {status: :running, start_time: Time, progress: String | nil}
-      in {status: :finished, finish_time: Time, result: Turbopuffer::CopyFromNamespaceOperationResult, start_time: Time}
+      in {status: :running, token: String, start_time: Time, type: String, progress: String | nil}
+      in {
+        status: :finished,
+        token: String,
+        finish_time: Time,
+        result: Turbopuffer::CopyFromNamespaceOperationResult,
+        start_time: Time,
+        type: String
+      }
       end
     end
   end

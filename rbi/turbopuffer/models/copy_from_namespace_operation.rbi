@@ -23,12 +23,20 @@ module Turbopuffer
             )
           end
 
+        # The token to use when polling the operation.
+        sig { returns(String) }
+        attr_accessor :token
+
         # The time at which the operation started.
         sig { returns(Time) }
         attr_accessor :start_time
 
         sig { returns(Symbol) }
         attr_accessor :status
+
+        # The kind of operation identified by the token.
+        sig { returns(String) }
+        attr_accessor :type
 
         # A freeform description of the operation's progress. May be absent, and its
         # format may change.
@@ -40,13 +48,21 @@ module Turbopuffer
 
         # The copy is still in progress.
         sig do
-          params(start_time: Time, progress: String, status: Symbol).returns(
-            T.attached_class
-          )
+          params(
+            token: String,
+            start_time: Time,
+            type: String,
+            progress: String,
+            status: Symbol
+          ).returns(T.attached_class)
         end
         def self.new(
+          # The token to use when polling the operation.
+          token:,
           # The time at which the operation started.
           start_time:,
+          # The kind of operation identified by the token.
+          type:,
           # A freeform description of the operation's progress. May be absent, and its
           # format may change.
           progress: nil,
@@ -56,7 +72,13 @@ module Turbopuffer
 
         sig do
           override.returns(
-            { start_time: Time, status: Symbol, progress: String }
+            {
+              token: String,
+              start_time: Time,
+              status: Symbol,
+              type: String,
+              progress: String
+            }
           )
         end
         def to_hash
@@ -71,6 +93,10 @@ module Turbopuffer
               Turbopuffer::Internal::AnyHash
             )
           end
+
+        # The token to use when polling the operation.
+        sig { returns(String) }
+        attr_accessor :token
 
         # The time at which the operation finished.
         sig { returns(Time) }
@@ -87,9 +113,14 @@ module Turbopuffer
         sig { returns(Symbol) }
         attr_accessor :status
 
+        # The kind of operation identified by the token.
+        sig { returns(String) }
+        attr_accessor :type
+
         # The copy has finished, successfully or not.
         sig do
           params(
+            token: String,
             finish_time: Time,
             result:
               T.any(
@@ -97,16 +128,21 @@ module Turbopuffer
                 Turbopuffer::CopyFromNamespaceOperationResult::Error::OrHash
               ),
             start_time: Time,
+            type: String,
             status: Symbol
           ).returns(T.attached_class)
         end
         def self.new(
+          # The token to use when polling the operation.
+          token:,
           # The time at which the operation finished.
           finish_time:,
           # The result of the copy.
           result:,
           # The time at which the operation started.
           start_time:,
+          # The kind of operation identified by the token.
+          type:,
           status: :finished
         )
         end
@@ -114,10 +150,12 @@ module Turbopuffer
         sig do
           override.returns(
             {
+              token: String,
               finish_time: Time,
               result: Turbopuffer::CopyFromNamespaceOperationResult::Variants,
               start_time: Time,
-              status: Symbol
+              status: Symbol,
+              type: String
             }
           )
         end

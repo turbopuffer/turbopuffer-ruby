@@ -211,7 +211,7 @@ module Turbopuffer
 
       # List running and recently finished asynchronous operations in a namespace,
       # ordered by start time. Requires an API key with admin permissions. Poll an
-      # individual operation by token for progress and results.
+      # individual operation by token for its result.
       sig do
         params(
           namespace: String,
