@@ -281,8 +281,9 @@ module Turbopuffer
       # {Turbopuffer::Models::NamespaceOperationsParams} for more details.
       #
       # List running and recently finished asynchronous operations in a namespace,
-      # ordered by start time. Requires an API key with admin permissions. Poll an
-      # individual operation by token for its result.
+      # ordered by start time. Requires an API key with admin permissions. The list
+      # omits the `result` field, even for finished operations. Poll an individual
+      # operation by token for its result.
       #
       # @overload operations(namespace: nil, cursor: nil, page_size: nil, request_options: {})
       #
@@ -294,7 +295,7 @@ module Turbopuffer
       #
       # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Turbopuffer::Internal::OperationPage<Turbopuffer::Models::OperationSummary>]
+      # @return [Turbopuffer::Internal::OperationPage<Turbopuffer::Models::Operation>]
       #
       # @see Turbopuffer::Models::NamespaceOperationsParams
       def operations(params = {})
@@ -309,7 +310,7 @@ module Turbopuffer
           path: ["v1/namespaces/%1$s/operations", namespace],
           query: query,
           page: Turbopuffer::Internal::OperationPage,
-          model: Turbopuffer::OperationSummary,
+          model: Turbopuffer::Operation,
           options: options
         )
       end

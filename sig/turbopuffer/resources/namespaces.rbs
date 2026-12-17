@@ -71,7 +71,7 @@ module Turbopuffer
         ?cursor: String,
         ?page_size: Integer,
         ?request_options: Turbopuffer::request_opts
-      ) -> Turbopuffer::Internal::OperationPage[Turbopuffer::OperationSummary]
+      ) -> Turbopuffer::Internal::OperationPage[Turbopuffer::Operation]
 
       def poll_copy_from: (
         String token,

@@ -148,8 +148,6 @@ module Turbopuffer
 
   OperationResult = Turbopuffer::Models::OperationResult
 
-  OperationSummary = Turbopuffer::Models::OperationSummary
-
   PinningConfig = Turbopuffer::Models::PinningConfig
 
   QueryBilling = Turbopuffer::Models::QueryBilling

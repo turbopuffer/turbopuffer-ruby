@@ -107,8 +107,6 @@ module Turbopuffer
 
   module OperationResult = Turbopuffer::Models::OperationResult
 
-  class OperationSummary = Turbopuffer::Models::OperationSummary
-
   class PinningConfig = Turbopuffer::Models::PinningConfig
 
   class QueryBilling = Turbopuffer::Models::QueryBilling

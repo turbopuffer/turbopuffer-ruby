@@ -160,6 +160,18 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
     assert_pattern do
       response => Turbopuffer::Operation
     end
+
+    assert_pattern do
+      response => {
+        token: String,
+        start_time: Time,
+        status: Turbopuffer::Operation::Status,
+        type: String,
+        finish_time: Time | nil,
+        progress: String | nil,
+        result: Turbopuffer::OperationResult | nil
+      }
+    end
   end
 
   def test_operations_required_params
@@ -175,17 +187,18 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
     return if row.nil?
 
     assert_pattern do
-      row => Turbopuffer::OperationSummary
+      row => Turbopuffer::Operation
     end
 
     assert_pattern do
       row => {
         token: String,
         start_time: Time,
-        status: Turbopuffer::OperationSummary::Status,
+        status: Turbopuffer::Operation::Status,
         type: String,
         finish_time: Time | nil,
-        progress: String | nil
+        progress: String | nil,
+        result: Turbopuffer::OperationResult | nil
       }
     end
   end

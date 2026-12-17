@@ -228,17 +228,16 @@ module Turbopuffer
       end
 
       # List running and recently finished asynchronous operations in a namespace,
-      # ordered by start time. Requires an API key with admin permissions. Poll an
-      # individual operation by token for its result.
+      # ordered by start time. Requires an API key with admin permissions. The list
+      # omits the `result` field, even for finished operations. Poll an individual
+      # operation by token for its result.
       sig do
         params(
           namespace: String,
           cursor: String,
           page_size: Integer,
           request_options: Turbopuffer::RequestOptions::OrHash
-        ).returns(
-          Turbopuffer::Internal::OperationPage[Turbopuffer::OperationSummary]
-        )
+        ).returns(Turbopuffer::Internal::OperationPage[Turbopuffer::Operation])
       end
       def operations(
         # Path param: The name of the namespace.
