@@ -100,10 +100,6 @@ module Turbopuffer
             )
           end
 
-        # The token to use when polling the operation.
-        sig { returns(String) }
-        attr_accessor :token
-
         # The time at which the operation finished.
         sig { returns(Time) }
         attr_accessor :finish_time
@@ -119,14 +115,23 @@ module Turbopuffer
         sig { returns(Symbol) }
         attr_accessor :status
 
+        # The token to use when polling the operation.
+        sig { returns(T.nilable(String)) }
+        attr_reader :token
+
+        sig { params(token: String).void }
+        attr_writer :token
+
         # The kind of operation identified by the token.
-        sig { returns(String) }
-        attr_accessor :type
+        sig { returns(T.nilable(String)) }
+        attr_reader :type
+
+        sig { params(type: String).void }
+        attr_writer :type
 
         # The copy has finished, successfully or not.
         sig do
           params(
-            token: String,
             finish_time: Time,
             result:
               T.any(
@@ -134,21 +139,22 @@ module Turbopuffer
                 Turbopuffer::CopyFromNamespaceOperationResult::Error::OrHash
               ),
             start_time: Time,
+            token: String,
             type: String,
             status: Symbol
           ).returns(T.attached_class)
         end
         def self.new(
-          # The token to use when polling the operation.
-          token:,
           # The time at which the operation finished.
           finish_time:,
           # The result of the copy.
           result:,
           # The time at which the operation started.
           start_time:,
+          # The token to use when polling the operation.
+          token: nil,
           # The kind of operation identified by the token.
-          type:,
+          type: nil,
           status: :finished
         )
         end
@@ -156,11 +162,11 @@ module Turbopuffer
         sig do
           override.returns(
             {
-              token: String,
               finish_time: Time,
               result: Turbopuffer::CopyFromNamespaceOperationResult::Variants,
               start_time: Time,
               status: Symbol,
+              token: String,
               type: String
             }
           )

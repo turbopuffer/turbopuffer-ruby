@@ -52,17 +52,15 @@ module Turbopuffer
 
       type finished =
         {
-          token: String,
           finish_time: Time,
           result: Turbopuffer::Models::copy_from_namespace_operation_result,
           start_time: Time,
           status: :finished,
+          token: String,
           type: String
         }
 
       class Finished < Turbopuffer::Internal::Type::BaseModel
-        attr_accessor token: String
-
         attr_accessor finish_time: Time
 
         attr_accessor result: Turbopuffer::Models::copy_from_namespace_operation_result
@@ -71,23 +69,29 @@ module Turbopuffer
 
         attr_accessor status: :finished
 
-        attr_accessor type: String
+        attr_reader token: String?
+
+        def token=: (String) -> String
+
+        attr_reader type: String?
+
+        def type=: (String) -> String
 
         def initialize: (
-          token: String,
           finish_time: Time,
           result: Turbopuffer::Models::copy_from_namespace_operation_result,
           start_time: Time,
-          type: String,
+          ?token: String,
+          ?type: String,
           ?status: :finished
         ) -> void
 
         def to_hash: -> {
-          token: String,
           finish_time: Time,
           result: Turbopuffer::Models::copy_from_namespace_operation_result,
           start_time: Time,
           status: :finished,
+          token: String,
           type: String
         }
       end

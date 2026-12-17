@@ -211,11 +211,11 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
       in {status: :running, start_time: Time, token: String | nil, progress: String | nil, type: String | nil}
       in {
         status: :finished,
-        token: String,
         finish_time: Time,
         result: Turbopuffer::CopyFromNamespaceOperationResult,
         start_time: Time,
-        type: String
+        token: String | nil,
+        type: String | nil
       }
       end
     end

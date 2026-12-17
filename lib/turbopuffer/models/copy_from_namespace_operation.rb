@@ -65,12 +65,6 @@ module Turbopuffer
       end
 
       class Finished < Turbopuffer::Internal::Type::BaseModel
-        # @!attribute token
-        #   The token to use when polling the operation.
-        #
-        #   @return [String]
-        required :token, String
-
         # @!attribute finish_time
         #   The time at which the operation finished.
         #
@@ -94,22 +88,28 @@ module Turbopuffer
         #   @return [Symbol, :finished]
         required :status, const: :finished
 
+        # @!attribute token
+        #   The token to use when polling the operation.
+        #
+        #   @return [String, nil]
+        optional :token, String
+
         # @!attribute type
         #   The kind of operation identified by the token.
         #
-        #   @return [String]
-        required :type, String
+        #   @return [String, nil]
+        optional :type, String
 
-        # @!method initialize(token:, finish_time:, result:, start_time:, type:, status: :finished)
+        # @!method initialize(finish_time:, result:, start_time:, token: nil, type: nil, status: :finished)
         #   The copy has finished, successfully or not.
-        #
-        #   @param token [String] The token to use when polling the operation.
         #
         #   @param finish_time [Time] The time at which the operation finished.
         #
         #   @param result [Turbopuffer::Models::CopyFromNamespaceOperationResult::Success, Turbopuffer::Models::CopyFromNamespaceOperationResult::Error] The result of the copy.
         #
         #   @param start_time [Time] The time at which the operation started.
+        #
+        #   @param token [String] The token to use when polling the operation.
         #
         #   @param type [String] The kind of operation identified by the token.
         #

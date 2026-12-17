@@ -11,7 +11,7 @@ module Turbopuffer
       #   when Turbopuffer::CopyFromNamespaceOperation::Running
       #     puts(copy_from_namespace_operation.start_time)
       #   when Turbopuffer::CopyFromNamespaceOperation::Finished
-      #     puts(copy_from_namespace_operation.token)
+      #     puts(copy_from_namespace_operation.finish_time)
       #   else
       #     puts(copy_from_namespace_operation)
       #   end
@@ -20,8 +20,8 @@ module Turbopuffer
       #   case copy_from_namespace_operation
       #   in {status: :running, start_time: start_time, token: token, progress: progress}
       #     puts(start_time)
-      #   in {status: :finished, token: token, finish_time: finish_time, result: result}
-      #     puts(token)
+      #   in {status: :finished, finish_time: finish_time, result: result, start_time: start_time}
+      #     puts(finish_time)
       #   else
       #     puts(copy_from_namespace_operation)
       #   end
