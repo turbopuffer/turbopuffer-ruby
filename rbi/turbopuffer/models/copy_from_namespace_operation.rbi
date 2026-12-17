@@ -39,10 +39,10 @@ module Turbopuffer
         attr_writer :progress
 
         # Percentage of work completed. May be absent.
-        sig { returns(T.nilable(Integer)) }
+        sig { returns(T.nilable(Float)) }
         attr_reader :progress_percent
 
-        sig { params(progress_percent: Integer).void }
+        sig { params(progress_percent: Float).void }
         attr_writer :progress_percent
 
         # The copy is still in progress.
@@ -50,7 +50,7 @@ module Turbopuffer
           params(
             start_time: Time,
             progress: String,
-            progress_percent: Integer,
+            progress_percent: Float,
             status: Symbol
           ).returns(T.attached_class)
         end
@@ -72,7 +72,7 @@ module Turbopuffer
               start_time: Time,
               status: Symbol,
               progress: String,
-              progress_percent: Integer
+              progress_percent: Float
             }
           )
         end

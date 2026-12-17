@@ -38,8 +38,8 @@ module Turbopuffer
         # @!attribute progress_percent
         #   Percentage of work completed. May be absent.
         #
-        #   @return [Integer, nil]
-        optional :progress_percent, Integer
+        #   @return [Float, nil]
+        optional :progress_percent, Float
 
         # @!method initialize(start_time:, progress: nil, progress_percent: nil, status: :running)
         #   Some parameter documentations has been truncated, see
@@ -51,7 +51,7 @@ module Turbopuffer
         #
         #   @param progress [String] A freeform description of the operation's progress. May be absent, and its forma
         #
-        #   @param progress_percent [Integer] Percentage of work completed. May be absent.
+        #   @param progress_percent [Float] Percentage of work completed. May be absent.
         #
         #   @param status [Symbol, :running]
       end

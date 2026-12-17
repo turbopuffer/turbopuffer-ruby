@@ -12,7 +12,7 @@ module Turbopuffer
           start_time: Time,
           status: :running,
           progress: String,
-          progress_percent: Integer
+          progress_percent: Float
         }
 
       class Running < Turbopuffer::Internal::Type::BaseModel
@@ -24,14 +24,14 @@ module Turbopuffer
 
         def progress=: (String) -> String
 
-        attr_reader progress_percent: Integer?
+        attr_reader progress_percent: Float?
 
-        def progress_percent=: (Integer) -> Integer
+        def progress_percent=: (Float) -> Float
 
         def initialize: (
           start_time: Time,
           ?progress: String,
-          ?progress_percent: Integer,
+          ?progress_percent: Float,
           ?status: :running
         ) -> void
 
@@ -39,7 +39,7 @@ module Turbopuffer
           start_time: Time,
           status: :running,
           progress: String,
-          progress_percent: Integer
+          progress_percent: Float
         }
       end
 
