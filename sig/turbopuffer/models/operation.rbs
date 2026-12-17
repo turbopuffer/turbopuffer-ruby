@@ -1,0 +1,17 @@
+module Turbopuffer
+  module Models
+    type operation = { result: Turbopuffer::Models::operation_result }
+
+    class Operation < Turbopuffer::Models::OperationSummary
+      def result: -> Turbopuffer::Models::operation_result?
+
+      def result=: (
+        Turbopuffer::Models::operation_result _
+      ) -> Turbopuffer::Models::operation_result
+
+      def initialize: (?result: Turbopuffer::Models::operation_result) -> void
+
+      def to_hash: -> { result: Turbopuffer::Models::operation_result }
+    end
+  end
+end
