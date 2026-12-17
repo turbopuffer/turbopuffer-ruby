@@ -24,7 +24,7 @@ module Turbopuffer
       sig { params(weights: T::Array[Float]).void }
       attr_writer :weights
 
-      # Configuration options for RRF.
+      # Configuration options for reciprocal rank fusion (RRF).
       sig do
         params(rank_constant: Integer, weights: T::Array[Float]).returns(
           T.attached_class

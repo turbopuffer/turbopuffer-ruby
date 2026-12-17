@@ -3,7 +3,8 @@
 module Turbopuffer
   module Resources
     class Namespaces
-      # Creates an instant, copy-on-write clone of a namespace.
+      # Create an instant, copy-on-write clone of a namespace. See
+      # https://turbopuffer.com/docs/branching.
       #
       # @overload branch_from(source_namespace:, namespace: nil, request_options: {})
       #
@@ -17,6 +18,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceBranchFromParams
       def branch_from(params)
+        params = before_send(:branch_from, params)
         parsed, options = Turbopuffer::NamespaceBranchFromParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -34,7 +36,8 @@ module Turbopuffer
       # Some parameter documentations has been truncated, see
       # {Turbopuffer::Models::NamespaceCopyFromParams} for more details.
       #
-      # Copy all documents from another namespace into this one.
+      # Copy all documents from another namespace into this one. See
+      # https://turbopuffer.com/docs/write#param-copy_from_namespace.
       #
       # @overload copy_from(source_namespace:, namespace: nil, dest_encryption: nil, source_api_key: nil, source_region: nil, request_options: {})
       #
@@ -46,7 +49,7 @@ module Turbopuffer
       #
       # @param source_api_key [String] Body param: (Optional) An API key for the organization containing the source nam
       #
-      # @param source_region [String] Body param: (Optional) The region of the source namespace.
+      # @param source_region [String] Body param: (Optional) The region of the source namespace, e.g. `aws-us-east-1`.
       #
       # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -54,6 +57,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceCopyFromParams
       def copy_from(params)
+        params = before_send(:copy_from, params)
         parsed, options = Turbopuffer::NamespaceCopyFromParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -68,7 +72,8 @@ module Turbopuffer
         )
       end
 
-      # Delete namespace.
+      # Delete a namespace and all of its documents. This can't be undone. See
+      # https://turbopuffer.com/docs/delete-namespace.
       #
       # @overload delete_all(namespace: nil, request_options: {})
       #
@@ -118,15 +123,15 @@ module Turbopuffer
       #
       # @param include_attributes [Boolean, Array<String>] Body param: Whether to include attributes in the response.
       #
-      # @param limit [Integer, Turbopuffer::Models::Limit] Body param: Limits the documents returned by a query.
+      # @param limit [Integer, Turbopuffer::Models::Limit] Body param: Limits the documents returned. Either a total, or an object that can
       #
       # @param offset [Integer] Body param: Number of documents to skip before returning results. Supported only
       #
       # @param rank_by [Object] Body param: How to rank the documents in the namespace.
       #
-      # @param top_k [Integer] Body param: The number of results to return.
+      # @param top_k [Integer] Body param: Alias for `limit.total`. The number of results to return.
       #
-      # @param vector_encoding [Symbol, Turbopuffer::Models::VectorEncoding] Body param: The encoding to use for vectors in the response.
+      # @param vector_encoding [Symbol, Turbopuffer::Models::VectorEncoding] Body param: The encoding to use for vectors in the response. Defaults to `float`
       #
       # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -134,6 +139,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceExplainQueryParams
       def explain_query(params = {})
+        params = before_send(:explain_query, params)
         parsed, options = Turbopuffer::NamespaceExplainQueryParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -148,7 +154,8 @@ module Turbopuffer
         )
       end
 
-      # Signal turbopuffer to prepare for low-latency requests.
+      # Signal turbopuffer to prepare for low-latency requests. See
+      # https://turbopuffer.com/docs/warm-cache.
       #
       # @overload hint_cache_warm(namespace: nil, request_options: {})
       #
@@ -173,7 +180,7 @@ module Turbopuffer
         )
       end
 
-      # Get metadata about a namespace.
+      # Get metadata about a namespace. See https://turbopuffer.com/docs/metadata.
       #
       # @overload metadata(namespace: nil, request_options: {})
       #
@@ -201,11 +208,13 @@ module Turbopuffer
       # Some parameter documentations has been truncated, see
       # {Turbopuffer::Models::NamespaceMultiQueryParams} for more details.
       #
-      # Issue multiple concurrent queries filter or search documents.
+      # Run multiple queries against a namespace concurrently, such as for a hybrid
+      # search. Returns each query's results separately, or a single combined list when
+      # `rerank_by` is set. See https://turbopuffer.com/docs/query#multi-queries.
       #
       # @overload multi_query(queries:, namespace: nil, consistency: nil, limit: nil, offset: nil, rerank_by: nil, vector_encoding: nil, request_options: {})
       #
-      # @param queries [Array<Turbopuffer::Models::NamespaceMultiQueryParams::Query>] Body param
+      # @param queries [Array<Turbopuffer::Models::NamespaceMultiQueryParams::Query>] Body param: The queries to run. Each query has the same parameters as a single q
       #
       # @param namespace [String] Path param: The name of the namespace.
       #
@@ -217,7 +226,7 @@ module Turbopuffer
       #
       # @param rerank_by [Object] Body param: How to combine the rows returned by each sub-query into a single ran
       #
-      # @param vector_encoding [Symbol, Turbopuffer::Models::VectorEncoding] Body param: The encoding to use for vectors in the response.
+      # @param vector_encoding [Symbol, Turbopuffer::Models::VectorEncoding] Body param: The encoding to use for vectors in the response. Defaults to `float`
       #
       # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -225,6 +234,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceMultiQueryParams
       def multi_query(params)
+        params = before_send(:multi_query, params)
         parsed, options = Turbopuffer::NamespaceMultiQueryParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -239,7 +249,8 @@ module Turbopuffer
         )
       end
 
-      # Retrieve the current status of a copy operation.
+      # Retrieve the current status of a copy operation. See
+      # https://turbopuffer.com/docs/api-overview#asynchronous-requests.
       #
       # @overload poll_copy_from(token, namespace: nil, request_options: {})
       #
@@ -269,7 +280,8 @@ module Turbopuffer
       # Some parameter documentations has been truncated, see
       # {Turbopuffer::Models::NamespaceQueryParams} for more details.
       #
-      # Query, filter, full-text search and vector search documents.
+      # Query, filter, full-text search and vector search documents. See
+      # https://turbopuffer.com/docs/query.
       #
       # @overload query(namespace: nil, aggregate_by: nil, compute_attributes: nil, consistency: nil, distance_metric: nil, exclude_attributes: nil, filters: nil, group_by: nil, include_attributes: nil, limit: nil, offset: nil, rank_by: nil, rerank_by: nil, top_k: nil, vector_encoding: nil, request_options: {})
       #
@@ -291,7 +303,7 @@ module Turbopuffer
       #
       # @param include_attributes [Boolean, Array<String>] Body param: Whether to include attributes in the response.
       #
-      # @param limit [Integer, Turbopuffer::Models::Limit] Body param: Limits the documents returned by a query.
+      # @param limit [Integer, Turbopuffer::Models::Limit] Body param: Limits the documents returned. Either a total, or an object that can
       #
       # @param offset [Integer] Body param: Number of documents to skip before returning results. Supported only
       #
@@ -299,9 +311,9 @@ module Turbopuffer
       #
       # @param rerank_by [Turbopuffer::Models::RerankModelParams] Body param: Rerank retrieved candidates with a model.
       #
-      # @param top_k [Integer] Body param: The number of results to return.
+      # @param top_k [Integer] Body param: Alias for `limit.total`. The number of results to return.
       #
-      # @param vector_encoding [Symbol, Turbopuffer::Models::VectorEncoding] Body param: The encoding to use for vectors in the response.
+      # @param vector_encoding [Symbol, Turbopuffer::Models::VectorEncoding] Body param: The encoding to use for vectors in the response. Defaults to `float`
       #
       # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -309,6 +321,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceQueryParams
       def query(params = {})
+        params = before_send(:query, params)
         parsed, options = Turbopuffer::NamespaceQueryParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -326,7 +339,10 @@ module Turbopuffer
       # Some parameter documentations has been truncated, see
       # {Turbopuffer::Models::NamespaceRecallParams} for more details.
       #
-      # Evaluate recall.
+      # Evaluate recall. Runs a sample of approximate nearest neighbor (ANN) searches
+      # alongside exhaustive searches for the same query vectors, and reports how many
+      # of the true nearest neighbors the ANN searches found. See
+      # https://turbopuffer.com/docs/recall.
       #
       # @overload recall(namespace: nil, filters: nil, include_ground_truth: nil, num: nil, rank_by: nil, top_k: nil, request_options: {})
       #
@@ -336,7 +352,7 @@ module Turbopuffer
       #
       # @param include_ground_truth [Boolean] Body param: Include ground truth data (query vectors and true nearest neighbors)
       #
-      # @param num [Integer] Body param: The number of searches to run.
+      # @param num [Integer] Body param: The number of searches to run. Defaults to 25 when `rank_by` is omit
       #
       # @param rank_by [Object] Body param: The ranking function to evaluate recall for. If provided, `num` must
       #
@@ -348,6 +364,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceRecallParams
       def recall(params = {})
+        params = before_send(:recall, params)
         parsed, options = Turbopuffer::NamespaceRecallParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -362,7 +379,7 @@ module Turbopuffer
         )
       end
 
-      # Get namespace schema.
+      # Get namespace schema. See https://turbopuffer.com/docs/schema.
       #
       # @overload schema(namespace: nil, request_options: {})
       #
@@ -392,7 +409,8 @@ module Turbopuffer
       #
       # Start copying all documents from another namespace into this one. Returns an
       # operation token without waiting for the copy to finish. Use the token to poll
-      # for progress and the result.
+      # for progress and the result. See
+      # https://turbopuffer.com/docs/api-overview#asynchronous-requests.
       #
       # @overload start_copy_from(source_namespace:, namespace: nil, dest_encryption: nil, source_api_key: nil, source_region: nil, request_options: {})
       #
@@ -404,7 +422,7 @@ module Turbopuffer
       #
       # @param source_api_key [String] Body param: (Optional) An API key for the organization containing the source nam
       #
-      # @param source_region [String] Body param: (Optional) The region of the source namespace.
+      # @param source_region [String] Body param: (Optional) The region of the source namespace, e.g. `aws-us-east-1`.
       #
       # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -412,6 +430,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceStartCopyFromParams
       def start_copy_from(params)
+        params = before_send(:start_copy_from, params)
         parsed, options = Turbopuffer::NamespaceStartCopyFromParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -429,7 +448,8 @@ module Turbopuffer
       # Some parameter documentations has been truncated, see
       # {Turbopuffer::Models::NamespaceUpdateMetadataParams} for more details.
       #
-      # Update metadata configuration for a namespace.
+      # Update metadata configuration for a namespace. See
+      # https://turbopuffer.com/docs/metadata#change-metadata.
       #
       # @overload update_metadata(namespace: nil, pinning: nil, read_only: nil, request_options: {})
       #
@@ -445,6 +465,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceUpdateMetadataParams
       def update_metadata(params = {})
+        params = before_send(:update_metadata, params)
         parsed, options = Turbopuffer::NamespaceUpdateMetadataParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -459,7 +480,8 @@ module Turbopuffer
         )
       end
 
-      # Update namespace schema.
+      # Update namespace schema. See
+      # https://turbopuffer.com/docs/schema#change-the-schema.
       #
       # @overload update_schema(namespace: nil, schema: nil, request_options: {})
       #
@@ -473,6 +495,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceUpdateSchemaParams
       def update_schema(params = {})
+        params = before_send(:update_schema, params)
         parsed, options = Turbopuffer::NamespaceUpdateSchemaParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -490,27 +513,27 @@ module Turbopuffer
       # Some parameter documentations has been truncated, see
       # {Turbopuffer::Models::NamespaceWriteParams} for more details.
       #
-      # Create, update, or delete documents.
+      # Create, update, or delete documents. See https://turbopuffer.com/docs/write.
       #
       # @overload write(namespace: nil, branch_from_namespace: nil, copy_from_namespace: nil, create_namespace: nil, delete_by_filter: nil, delete_by_filter_allow_partial: nil, delete_condition: nil, deletes: nil, disable_backpressure: nil, distance_metric: nil, encryption: nil, patch_by_filter: nil, patch_by_filter_allow_partial: nil, patch_columns: nil, patch_condition: nil, patch_rows: nil, return_affected_ids: nil, schema: nil, sharding: nil, upsert_columns: nil, upsert_condition: nil, upsert_rows: nil, request_options: {})
       #
       # @param namespace [String] Path param: The name of the namespace.
       #
-      # @param branch_from_namespace [String, Turbopuffer::Models::BranchFromNamespaceParams::BranchFromNamespaceConfig] Body param: The namespace to create an instant, copy-on-write clone of.
+      # @param branch_from_namespace [String, Turbopuffer::Models::BranchFromNamespaceParams::BranchFromNamespaceConfig] Body param: Creates an instant, copy-on-write clone of another namespace. The de
       #
-      # @param copy_from_namespace [String, Turbopuffer::Models::CopyFromNamespaceParams::CopyFromNamespaceConfig] Body param: The namespace to copy documents from.
+      # @param copy_from_namespace [String, Turbopuffer::Models::CopyFromNamespaceParams::CopyFromNamespaceConfig] Body param: Copies all documents from another namespace into this one. The desti
       #
       # @param create_namespace [Boolean] Body param: If `true`, ensures the namespace is created, even if the request wri
       #
-      # @param delete_by_filter [Object] Body param: The filter specifying which documents to delete.
+      # @param delete_by_filter [Object] Body param: Deletes every document that matches this filter. Uses the same synta
       #
-      # @param delete_by_filter_allow_partial [Boolean] Body param: Allow partial completion when filter matches too many documents.
+      # @param delete_by_filter_allow_partial [Boolean] Body param: If `true`, a `delete_by_filter` that matches more than the maximum n
       #
       # @param delete_condition [Object] Body param: A condition evaluated against the current value of each document tar
       #
-      # @param deletes [Array<String, Integer>] Body param
+      # @param deletes [Array<String, Integer>] Body param: The IDs of documents to delete.
       #
-      # @param disable_backpressure [Boolean] Body param: Disables write throttling (HTTP 429 responses) during high-volume in
+      # @param disable_backpressure [Boolean] Body param: Disables write throttling (HTTP 429 responses) when a namespace's un
       #
       # @param distance_metric [Symbol, Turbopuffer::Models::DistanceMetric] Body param: A function used to calculate vector similarity.
       #
@@ -518,13 +541,13 @@ module Turbopuffer
       #
       # @param patch_by_filter [Turbopuffer::Models::NamespaceWriteParams::PatchByFilter] Body param: Sets the attributes in `patch` on every document that matches `filte
       #
-      # @param patch_by_filter_allow_partial [Boolean] Body param: Allow partial completion when filter matches too many documents.
+      # @param patch_by_filter_allow_partial [Boolean] Body param: If `true`, a `patch_by_filter` that matches more than the maximum nu
       #
-      # @param patch_columns [Turbopuffer::Models::Columns] Body param: A list of documents in columnar format. Each key is a column name, m
+      # @param patch_columns [Turbopuffer::Models::Columns] Body param: Documents to patch, in a columnar format. Like `upsert_columns`, but
       #
       # @param patch_condition [Object] Body param: A condition evaluated against the current value of each document tar
       #
-      # @param patch_rows [Array<Turbopuffer::Models::Row>] Body param
+      # @param patch_rows [Array<Turbopuffer::Models::Row>] Body param: Documents to patch, in a row-based format. Like `upsert_rows`, but o
       #
       # @param return_affected_ids [Boolean] Body param: If true, return the IDs of affected rows (deleted, patched, upserted
       #
@@ -532,11 +555,11 @@ module Turbopuffer
       #
       # @param sharding [Turbopuffer::Models::ShardingConfig] Body param: Configuration for namespace sharding, which partitions a namespace's
       #
-      # @param upsert_columns [Turbopuffer::Models::Columns] Body param: A list of documents in columnar format. Each key is a column name, m
+      # @param upsert_columns [Turbopuffer::Models::Columns] Body param: Documents to upsert, in a columnar format. Existing documents with m
       #
       # @param upsert_condition [Object] Body param: A condition evaluated against the current value of each document tar
       #
-      # @param upsert_rows [Array<Turbopuffer::Models::Row>] Body param
+      # @param upsert_rows [Array<Turbopuffer::Models::Row>] Body param: Documents to upsert, in a row-based format. Each row has an `id` and
       #
       # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -544,6 +567,7 @@ module Turbopuffer
       #
       # @see Turbopuffer::Models::NamespaceWriteParams
       def write(params = {})
+        params = before_send(:write, params)
         parsed, options = Turbopuffer::NamespaceWriteParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
@@ -564,6 +588,31 @@ module Turbopuffer
       def initialize(client:)
         @client = client
       end
+
+      # @api private
+      #
+      # A hook that runs on a method's params just before they're serialized and sent,
+      # so that hand-written code can change what's sent, e.g. to encode part of the
+      # body more compactly. Each method of this class that sends a body calls it, and
+      # sends the params it returns instead of the ones it was called with. By default,
+      # it returns them as they are.
+      #
+      # Hand-written code hooks a class's methods by prepending a module that overrides
+      # this method and calls `super`, from a file in `lib/turbopuffer/custom/`, which
+      # is loaded after the generated code, so that no generated file needs editing. The
+      # override must not mutate the params it's given, which belong to the caller, and
+      # should pass them through as they are for methods it doesn't change.
+      #
+      # This is mainly for internal use by the SDK's own hand-written code, and isn't a
+      # public contract. It may change or be removed in a future version of the
+      # generator.
+      #
+      # @param method_name [Symbol] The name of the method being called, like `:create`.
+      #
+      # @param params [Object] The params the method was called with.
+      #
+      # @return [Object]
+      private def before_send(method_name, params) = params # rubocop:disable Lint/UnusedMethodArgument
     end
   end
 end

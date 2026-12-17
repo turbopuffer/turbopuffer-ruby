@@ -18,16 +18,24 @@ module Turbopuffer
         status_code: Integer
       }
 
-      type detail = { error: String, status: :error }
+      type detail = { error: String, status: :error, help_url: String }
 
       class Detail < Turbopuffer::Internal::Type::BaseModel
         attr_accessor error: String
 
         attr_accessor status: :error
 
-        def initialize: (error: String, ?status: :error) -> void
+        attr_reader help_url: String?
 
-        def to_hash: -> { error: String, status: :error }
+        def help_url=: (String) -> String
+
+        def initialize: (
+          error: String,
+          ?help_url: String,
+          ?status: :error
+        ) -> void
+
+        def to_hash: -> { error: String, status: :error, help_url: String }
       end
     end
   end
