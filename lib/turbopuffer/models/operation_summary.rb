@@ -2,7 +2,7 @@
 
 module Turbopuffer
   module Models
-    # @see Turbopuffer::Resources::Namespaces#list_operations
+    # @see Turbopuffer::Resources::Namespaces#operations
     class OperationSummary < Turbopuffer::Internal::Type::BaseModel
       # @!attribute token
       #   The token to use when polling the operation.

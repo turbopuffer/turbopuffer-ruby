@@ -44,13 +44,6 @@ module Turbopuffer
         ?request_options: Turbopuffer::request_opts
       ) -> Turbopuffer::Models::NamespaceHintCacheWarmResponse
 
-      def list_operations: (
-        ?namespace: String,
-        ?cursor: String,
-        ?page_size: Integer,
-        ?request_options: Turbopuffer::request_opts
-      ) -> Turbopuffer::Internal::OperationPage[Turbopuffer::OperationSummary]
-
       def metadata: (
         ?namespace: String,
         ?request_options: Turbopuffer::request_opts
@@ -66,6 +59,13 @@ module Turbopuffer
         ?vector_encoding: Turbopuffer::Models::vector_encoding,
         ?request_options: Turbopuffer::request_opts
       ) -> Turbopuffer::Models::NamespaceMultiQueryResponse
+
+      def operations: (
+        ?namespace: String,
+        ?cursor: String,
+        ?page_size: Integer,
+        ?request_options: Turbopuffer::request_opts
+      ) -> Turbopuffer::Internal::OperationPage[Turbopuffer::OperationSummary]
 
       def poll_copy_from: (
         String token,

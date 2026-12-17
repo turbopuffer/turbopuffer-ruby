@@ -1,10 +1,10 @@
 module Turbopuffer
   module Models
-    type namespace_list_operations_params =
+    type namespace_operations_params =
       { namespace: String, cursor: String, page_size: Integer }
       & Turbopuffer::Internal::Type::request_parameters
 
-    class NamespaceListOperationsParams < Turbopuffer::Internal::Type::BaseModel
+    class NamespaceOperationsParams < Turbopuffer::Internal::Type::BaseModel
       extend Turbopuffer::Internal::Type::RequestParameters::Converter
       include Turbopuffer::Internal::Type::RequestParameters
 

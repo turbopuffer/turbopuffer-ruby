@@ -2,8 +2,8 @@
 
 module Turbopuffer
   module Models
-    # @see Turbopuffer::Resources::Namespaces#list_operations
-    class NamespaceListOperationsParams < Turbopuffer::Internal::Type::BaseModel
+    # @see Turbopuffer::Resources::Namespaces#operations
+    class NamespaceOperationsParams < Turbopuffer::Internal::Type::BaseModel
       extend Turbopuffer::Internal::Type::RequestParameters::Converter
       include Turbopuffer::Internal::Type::RequestParameters
 

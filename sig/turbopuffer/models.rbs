@@ -71,8 +71,6 @@ module Turbopuffer
 
   class NamespaceHintCacheWarmParams = Turbopuffer::Models::NamespaceHintCacheWarmParams
 
-  class NamespaceListOperationsParams = Turbopuffer::Models::NamespaceListOperationsParams
-
   class NamespaceMetadata = Turbopuffer::Models::NamespaceMetadata
 
   class NamespaceMetadataParams = Turbopuffer::Models::NamespaceMetadataParams
@@ -80,6 +78,8 @@ module Turbopuffer
   class NamespaceMetadataPatch = Turbopuffer::Models::NamespaceMetadataPatch
 
   class NamespaceMultiQueryParams = Turbopuffer::Models::NamespaceMultiQueryParams
+
+  class NamespaceOperationsParams = Turbopuffer::Models::NamespaceOperationsParams
 
   class NamespacePollCopyFromParams = Turbopuffer::Models::NamespacePollCopyFromParams
 

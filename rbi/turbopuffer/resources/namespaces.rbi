@@ -152,31 +152,6 @@ module Turbopuffer
       )
       end
 
-      # List running and recently finished asynchronous operations in a namespace,
-      # ordered by start time. Requires an API key with admin permissions. Poll an
-      # individual operation by token for progress and results.
-      sig do
-        params(
-          namespace: String,
-          cursor: String,
-          page_size: Integer,
-          request_options: Turbopuffer::RequestOptions::OrHash
-        ).returns(
-          Turbopuffer::Internal::OperationPage[Turbopuffer::OperationSummary]
-        )
-      end
-      def list_operations(
-        # Path param: The name of the namespace.
-        namespace: nil,
-        # Query param: Pass next_cursor from the previous response to retrieve the next
-        # page.
-        cursor: nil,
-        # Query param: The maximum number of operations to return per page.
-        page_size: nil,
-        request_options: {}
-      )
-      end
-
       # Get metadata about a namespace. See https://turbopuffer.com/docs/metadata.
       sig do
         params(
@@ -230,6 +205,31 @@ module Turbopuffer
         # Body param: The encoding to use for vectors in the response. Defaults to
         # `float`.
         vector_encoding: nil,
+        request_options: {}
+      )
+      end
+
+      # List running and recently finished asynchronous operations in a namespace,
+      # ordered by start time. Requires an API key with admin permissions. Poll an
+      # individual operation by token for progress and results.
+      sig do
+        params(
+          namespace: String,
+          cursor: String,
+          page_size: Integer,
+          request_options: Turbopuffer::RequestOptions::OrHash
+        ).returns(
+          Turbopuffer::Internal::OperationPage[Turbopuffer::OperationSummary]
+        )
+      end
+      def operations(
+        # Path param: The name of the namespace.
+        namespace: nil,
+        # Query param: Pass next_cursor from the previous response to retrieve the next
+        # page.
+        cursor: nil,
+        # Query param: The maximum number of operations to return per page.
+        page_size: nil,
         request_options: {}
       )
       end

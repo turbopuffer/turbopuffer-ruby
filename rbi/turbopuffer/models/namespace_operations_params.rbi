@@ -2,14 +2,14 @@
 
 module Turbopuffer
   module Models
-    class NamespaceListOperationsParams < Turbopuffer::Internal::Type::BaseModel
+    class NamespaceOperationsParams < Turbopuffer::Internal::Type::BaseModel
       extend Turbopuffer::Internal::Type::RequestParameters::Converter
       include Turbopuffer::Internal::Type::RequestParameters
 
       OrHash =
         T.type_alias do
           T.any(
-            Turbopuffer::NamespaceListOperationsParams,
+            Turbopuffer::NamespaceOperationsParams,
             Turbopuffer::Internal::AnyHash
           )
         end
