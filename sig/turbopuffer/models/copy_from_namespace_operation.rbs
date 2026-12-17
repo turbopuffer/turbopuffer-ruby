@@ -9,40 +9,44 @@ module Turbopuffer
 
       type running =
         {
-          token: String,
           start_time: Time,
           status: :running,
-          type: String,
-          progress: String
+          token: String,
+          progress: String,
+          type: String
         }
 
       class Running < Turbopuffer::Internal::Type::BaseModel
-        attr_accessor token: String
-
         attr_accessor start_time: Time
 
         attr_accessor status: :running
 
-        attr_accessor type: String
+        attr_reader token: String?
+
+        def token=: (String) -> String
 
         attr_reader progress: String?
 
         def progress=: (String) -> String
 
+        attr_reader type: String?
+
+        def type=: (String) -> String
+
         def initialize: (
-          token: String,
           start_time: Time,
-          type: String,
+          ?token: String,
           ?progress: String,
+          ?type: String,
           ?status: :running
         ) -> void
 
         def to_hash: -> {
-          token: String,
           start_time: Time,
           status: :running,
-          type: String,
-          progress: String
+          token: String,
+          progress: String,
+          type: String
         }
       end
 

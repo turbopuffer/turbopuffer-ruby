@@ -17,12 +17,6 @@ module Turbopuffer
       variant :finished, -> { Turbopuffer::CopyFromNamespaceOperation::Finished }
 
       class Running < Turbopuffer::Internal::Type::BaseModel
-        # @!attribute token
-        #   The token to use when polling the operation.
-        #
-        #   @return [String]
-        required :token, String
-
         # @!attribute start_time
         #   The time at which the operation started.
         #
@@ -34,11 +28,11 @@ module Turbopuffer
         #   @return [Symbol, :running]
         required :status, const: :running
 
-        # @!attribute type
-        #   The kind of operation identified by the token.
+        # @!attribute token
+        #   The token to use when polling the operation.
         #
-        #   @return [String]
-        required :type, String
+        #   @return [String, nil]
+        optional :token, String
 
         # @!attribute progress
         #   A freeform description of the operation's progress. May be absent, and its
@@ -47,19 +41,25 @@ module Turbopuffer
         #   @return [String, nil]
         optional :progress, String
 
-        # @!method initialize(token:, start_time:, type:, progress: nil, status: :running)
+        # @!attribute type
+        #   The kind of operation identified by the token.
+        #
+        #   @return [String, nil]
+        optional :type, String
+
+        # @!method initialize(start_time:, token: nil, progress: nil, type: nil, status: :running)
         #   Some parameter documentations has been truncated, see
         #   {Turbopuffer::Models::CopyFromNamespaceOperation::Running} for more details.
         #
         #   The copy is still in progress.
         #
-        #   @param token [String] The token to use when polling the operation.
-        #
         #   @param start_time [Time] The time at which the operation started.
         #
-        #   @param type [String] The kind of operation identified by the token.
+        #   @param token [String] The token to use when polling the operation.
         #
         #   @param progress [String] A freeform description of the operation's progress. May be absent, and its forma
+        #
+        #   @param type [String] The kind of operation identified by the token.
         #
         #   @param status [Symbol, :running]
       end

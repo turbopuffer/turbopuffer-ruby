@@ -208,7 +208,7 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
 
     assert_pattern do
       case response
-      in {status: :running, token: String, start_time: Time, type: String, progress: String | nil}
+      in {status: :running, start_time: Time, token: String | nil, progress: String | nil, type: String | nil}
       in {
         status: :finished,
         token: String,

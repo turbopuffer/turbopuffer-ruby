@@ -23,10 +23,6 @@ module Turbopuffer
             )
           end
 
-        # The token to use when polling the operation.
-        sig { returns(String) }
-        attr_accessor :token
-
         # The time at which the operation started.
         sig { returns(Time) }
         attr_accessor :start_time
@@ -34,9 +30,12 @@ module Turbopuffer
         sig { returns(Symbol) }
         attr_accessor :status
 
-        # The kind of operation identified by the token.
-        sig { returns(String) }
-        attr_accessor :type
+        # The token to use when polling the operation.
+        sig { returns(T.nilable(String)) }
+        attr_reader :token
+
+        sig { params(token: String).void }
+        attr_writer :token
 
         # A freeform description of the operation's progress. May be absent, and its
         # format may change.
@@ -46,26 +45,33 @@ module Turbopuffer
         sig { params(progress: String).void }
         attr_writer :progress
 
+        # The kind of operation identified by the token.
+        sig { returns(T.nilable(String)) }
+        attr_reader :type
+
+        sig { params(type: String).void }
+        attr_writer :type
+
         # The copy is still in progress.
         sig do
           params(
-            token: String,
             start_time: Time,
-            type: String,
+            token: String,
             progress: String,
+            type: String,
             status: Symbol
           ).returns(T.attached_class)
         end
         def self.new(
-          # The token to use when polling the operation.
-          token:,
           # The time at which the operation started.
           start_time:,
-          # The kind of operation identified by the token.
-          type:,
+          # The token to use when polling the operation.
+          token: nil,
           # A freeform description of the operation's progress. May be absent, and its
           # format may change.
           progress: nil,
+          # The kind of operation identified by the token.
+          type: nil,
           status: :running
         )
         end
@@ -73,11 +79,11 @@ module Turbopuffer
         sig do
           override.returns(
             {
-              token: String,
               start_time: Time,
               status: Symbol,
-              type: String,
-              progress: String
+              token: String,
+              progress: String,
+              type: String
             }
           )
         end
