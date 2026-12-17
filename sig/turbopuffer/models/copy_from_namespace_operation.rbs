@@ -7,7 +7,13 @@ module Turbopuffer
     module CopyFromNamespaceOperation
       extend Turbopuffer::Internal::Type::Union
 
-      type running = { start_time: Time, status: :running, progress: String }
+      type running =
+        {
+          start_time: Time,
+          status: :running,
+          progress: String,
+          progress_percent: Integer
+        }
 
       class Running < Turbopuffer::Internal::Type::BaseModel
         attr_accessor start_time: Time
@@ -18,13 +24,23 @@ module Turbopuffer
 
         def progress=: (String) -> String
 
+        attr_reader progress_percent: Integer?
+
+        def progress_percent=: (Integer) -> Integer
+
         def initialize: (
           start_time: Time,
           ?progress: String,
+          ?progress_percent: Integer,
           ?status: :running
         ) -> void
 
-        def to_hash: -> { start_time: Time, status: :running, progress: String }
+        def to_hash: -> {
+          start_time: Time,
+          status: :running,
+          progress: String,
+          progress_percent: Integer
+        }
       end
 
       type finished =
