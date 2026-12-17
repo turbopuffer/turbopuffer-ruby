@@ -28,6 +28,12 @@ module Turbopuffer
         #   @return [Symbol, :running]
         required :status, const: :running
 
+        # @!attribute token
+        #   The token to use when polling the operation.
+        #
+        #   @return [String, nil]
+        optional :token, String
+
         # @!attribute progress
         #   A freeform description of the operation's progress. May be absent, and its
         #   format may change.
@@ -35,7 +41,13 @@ module Turbopuffer
         #   @return [String, nil]
         optional :progress, String
 
-        # @!method initialize(start_time:, progress: nil, status: :running)
+        # @!attribute type
+        #   The kind of operation identified by the token.
+        #
+        #   @return [String, nil]
+        optional :type, String
+
+        # @!method initialize(start_time:, token: nil, progress: nil, type: nil, status: :running)
         #   Some parameter documentations has been truncated, see
         #   {Turbopuffer::Models::CopyFromNamespaceOperation::Running} for more details.
         #
@@ -43,12 +55,22 @@ module Turbopuffer
         #
         #   @param start_time [Time] The time at which the operation started.
         #
+        #   @param token [String] The token to use when polling the operation.
+        #
         #   @param progress [String] A freeform description of the operation's progress. May be absent, and its forma
+        #
+        #   @param type [String] The kind of operation identified by the token.
         #
         #   @param status [Symbol, :running]
       end
 
       class Finished < Turbopuffer::Internal::Type::BaseModel
+        # @!attribute token
+        #   The token to use when polling the operation.
+        #
+        #   @return [String]
+        required :token, String
+
         # @!attribute finish_time
         #   The time at which the operation finished.
         #
@@ -72,14 +94,24 @@ module Turbopuffer
         #   @return [Symbol, :finished]
         required :status, const: :finished
 
-        # @!method initialize(finish_time:, result:, start_time:, status: :finished)
+        # @!attribute type
+        #   The kind of operation identified by the token.
+        #
+        #   @return [String]
+        required :type, String
+
+        # @!method initialize(token:, finish_time:, result:, start_time:, type:, status: :finished)
         #   The copy has finished, successfully or not.
+        #
+        #   @param token [String] The token to use when polling the operation.
         #
         #   @param finish_time [Time] The time at which the operation finished.
         #
         #   @param result [Turbopuffer::Models::CopyFromNamespaceOperationResult::Success, Turbopuffer::Models::CopyFromNamespaceOperationResult::Error] The result of the copy.
         #
         #   @param start_time [Time] The time at which the operation started.
+        #
+        #   @param type [String] The kind of operation identified by the token.
         #
         #   @param status [Symbol, :finished]
       end
