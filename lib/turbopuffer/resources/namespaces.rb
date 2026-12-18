@@ -125,7 +125,7 @@ module Turbopuffer
       #
       # @param limit [Integer, Turbopuffer::Models::Limit] Body param: Limits the documents returned. Either a total, or an object that can
       #
-      # @param max_distance [Float] Body param: Maximum vector distance for returned results (inclusive). Documents
+      # @param max_distance [Float] Body param: Maximum vector distance for returned results (inclusive). Only for v
       #
       # @param offset [Integer] Body param: Number of documents to skip before returning results. Supported only
       #
@@ -307,7 +307,7 @@ module Turbopuffer
       #
       # @param limit [Integer, Turbopuffer::Models::Limit] Body param: Limits the documents returned. Either a total, or an object that can
       #
-      # @param max_distance [Float] Body param: Maximum vector distance for returned results (inclusive). Documents
+      # @param max_distance [Float] Body param: Maximum vector distance for returned results (inclusive). Only for v
       #
       # @param offset [Integer] Body param: Number of documents to skip before returning results. Supported only
       #

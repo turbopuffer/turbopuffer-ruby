@@ -114,9 +114,8 @@ module Turbopuffer
       sig { params(limit: T.any(Integer, Turbopuffer::Limit::OrHash)).void }
       attr_writer :limit
 
-      # Maximum vector distance for returned results (inclusive). Documents with a
-      # distance greater than `max_distance` are excluded. Supported only in v2 vector
-      # queries.
+      # Maximum vector distance for returned results (inclusive). Only for vector
+      # `rank_by`.
       sig { returns(T.nilable(Float)) }
       attr_reader :max_distance
 
@@ -214,9 +213,8 @@ module Turbopuffer
         # how many documents share the same attribute values. With a model `rerank_by`,
         # sets how many candidates to retrieve before reranking.
         limit: nil,
-        # Maximum vector distance for returned results (inclusive). Documents with a
-        # distance greater than `max_distance` are excluded. Supported only in v2 vector
-        # queries.
+        # Maximum vector distance for returned results (inclusive). Only for vector
+        # `rank_by`.
         max_distance: nil,
         # Number of documents to skip before returning results. Supported only in v2
         # queries with an explicit `rank_by` and `top_k` or `limit`.

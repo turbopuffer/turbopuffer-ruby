@@ -129,9 +129,8 @@ module Turbopuffer
         optional :limit, union: -> { Turbopuffer::NamespaceMultiQueryParams::Query::Limit }
 
         # @!attribute max_distance
-        #   Maximum vector distance for returned results (inclusive). Documents with a
-        #   distance greater than `max_distance` are excluded. Supported only in v2 vector
-        #   queries.
+        #   Maximum vector distance for returned results (inclusive). Only for vector
+        #   `rank_by`.
         #
         #   @return [Float, nil]
         optional :max_distance, Float
@@ -177,7 +176,8 @@ module Turbopuffer
         #
         #   @param limit [Integer, Turbopuffer::Models::Limit] Limits the documents returned. Either a total, or an object that can also limit
         #
-        #   @param max_distance [Float] Maximum vector distance for returned results (inclusive). Documents with a dista
+        #   @param max_distance [Float] Maximum vector distance for returned results (inclusive). Only for vector
+        #   `rank\_
         #
         #   @param offset [Integer] Number of documents to skip before returning results. Supported only in v2 queri
         #
