@@ -74,6 +74,13 @@ module Turbopuffer
       #   @return [Integer, Turbopuffer::Models::Limit, nil]
       optional :limit, union: -> { Turbopuffer::NamespaceQueryParams::Limit }
 
+      # @!attribute max_distance
+      #   Maximum vector distance for returned results (inclusive). Only for vector
+      #   `rank_by`.
+      #
+      #   @return [Float, nil]
+      optional :max_distance, Float
+
       # @!attribute offset
       #   Number of documents to skip before returning results. Supported only in v2
       #   queries with an explicit `rank_by` and `top_k` or `limit`.
@@ -105,7 +112,7 @@ module Turbopuffer
       #   @return [Symbol, Turbopuffer::Models::VectorEncoding, nil]
       optional :vector_encoding, enum: -> { Turbopuffer::VectorEncoding }
 
-      # @!method initialize(namespace: nil, aggregate_by: nil, compute_attributes: nil, consistency: nil, distance_metric: nil, exclude_attributes: nil, filters: nil, group_by: nil, include_attributes: nil, limit: nil, offset: nil, rank_by: nil, rerank_by: nil, top_k: nil, vector_encoding: nil, request_options: {})
+      # @!method initialize(namespace: nil, aggregate_by: nil, compute_attributes: nil, consistency: nil, distance_metric: nil, exclude_attributes: nil, filters: nil, group_by: nil, include_attributes: nil, limit: nil, max_distance: nil, offset: nil, rank_by: nil, rerank_by: nil, top_k: nil, vector_encoding: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Turbopuffer::Models::NamespaceQueryParams} for more details.
       #
@@ -128,6 +135,9 @@ module Turbopuffer
       #   @param include_attributes [Boolean, Array<String>] Whether to include attributes in the response.
       #
       #   @param limit [Integer, Turbopuffer::Models::Limit] Limits the documents returned. Either a total, or an object that can also limit
+      #
+      #   @param max_distance [Float] Maximum vector distance for returned results (inclusive). Only for vector
+      #   `rank\_
       #
       #   @param offset [Integer] Number of documents to skip before returning results. Supported only in v2 queri
       #
