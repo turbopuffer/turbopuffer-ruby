@@ -11,14 +11,20 @@ module Turbopuffer
         {
           start_time: Time,
           status: :running,
+          token: String,
           progress: String,
-          progress_percent: Float
+          progress_percent: Float,
+          type: String
         }
 
       class Running < Turbopuffer::Internal::Type::BaseModel
         attr_accessor start_time: Time
 
         attr_accessor status: :running
+
+        attr_reader token: String?
+
+        def token=: (String) -> String
 
         attr_reader progress: String?
 
@@ -28,18 +34,26 @@ module Turbopuffer
 
         def progress_percent=: (Float) -> Float
 
+        attr_reader type: String?
+
+        def type=: (String) -> String
+
         def initialize: (
           start_time: Time,
+          ?token: String,
           ?progress: String,
           ?progress_percent: Float,
+          ?type: String,
           ?status: :running
         ) -> void
 
         def to_hash: -> {
           start_time: Time,
           status: :running,
+          token: String,
           progress: String,
-          progress_percent: Float
+          progress_percent: Float,
+          type: String
         }
       end
 
@@ -48,7 +62,9 @@ module Turbopuffer
           finish_time: Time,
           result: Turbopuffer::Models::copy_from_namespace_operation_result,
           start_time: Time,
-          status: :finished
+          status: :finished,
+          token: String,
+          type: String
         }
 
       class Finished < Turbopuffer::Internal::Type::BaseModel
@@ -60,10 +76,20 @@ module Turbopuffer
 
         attr_accessor status: :finished
 
+        attr_reader token: String?
+
+        def token=: (String) -> String
+
+        attr_reader type: String?
+
+        def type=: (String) -> String
+
         def initialize: (
           finish_time: Time,
           result: Turbopuffer::Models::copy_from_namespace_operation_result,
           start_time: Time,
+          ?token: String,
+          ?type: String,
           ?status: :finished
         ) -> void
 
@@ -71,7 +97,9 @@ module Turbopuffer
           finish_time: Time,
           result: Turbopuffer::Models::copy_from_namespace_operation_result,
           start_time: Time,
-          status: :finished
+          status: :finished,
+          token: String,
+          type: String
         }
       end
 
