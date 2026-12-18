@@ -36,7 +36,8 @@ module Turbopuffer
         optional :progress, String
 
         # @!attribute progress_percent
-        #   Percentage of work completed. May be absent.
+        #   A best-effort estimation of the percentage of work completed, from 0 to 100. May
+        #   not be present.
         #
         #   @return [Float, nil]
         optional :progress_percent, Float
@@ -51,7 +52,7 @@ module Turbopuffer
         #
         #   @param progress [String] A freeform description of the operation's progress. May be absent, and its forma
         #
-        #   @param progress_percent [Float] Percentage of work completed. May be absent.
+        #   @param progress_percent [Float] A best-effort estimation of the percentage of work completed, from 0 to 100. May
         #
         #   @param status [Symbol, :running]
       end

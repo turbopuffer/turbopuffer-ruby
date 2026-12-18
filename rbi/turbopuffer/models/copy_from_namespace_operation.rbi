@@ -38,7 +38,8 @@ module Turbopuffer
         sig { params(progress: String).void }
         attr_writer :progress
 
-        # Percentage of work completed. May be absent.
+        # A best-effort estimation of the percentage of work completed, from 0 to 100. May
+        # not be present.
         sig { returns(T.nilable(Float)) }
         attr_reader :progress_percent
 
@@ -60,7 +61,8 @@ module Turbopuffer
           # A freeform description of the operation's progress. May be absent, and its
           # format may change.
           progress: nil,
-          # Percentage of work completed. May be absent.
+          # A best-effort estimation of the percentage of work completed, from 0 to 100. May
+          # not be present.
           progress_percent: nil,
           status: :running
         )
