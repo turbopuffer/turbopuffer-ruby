@@ -39,6 +39,15 @@ module Turbopuffer
       sig { params(progress: String).void }
       attr_writer :progress
 
+      # An estimate of the percentage of work completed, from 0 to 100. Only some
+      # running operations report this field. Check `status` to determine whether the
+      # operation has finished.
+      sig { returns(T.nilable(Float)) }
+      attr_reader :progress_percent
+
+      sig { params(progress_percent: Float).void }
+      attr_writer :progress_percent
+
       # The result of the operation. Only included when polling a finished operation by
       # token.
       sig { returns(T.nilable(Turbopuffer::OperationResult::Variants)) }
@@ -64,6 +73,7 @@ module Turbopuffer
           type: String,
           finish_time: Time,
           progress: String,
+          progress_percent: Float,
           result:
             T.any(
               Turbopuffer::OperationResult::Success::OrHash,
@@ -85,6 +95,10 @@ module Turbopuffer
         # A freeform description of the operation's progress. Only running operations may
         # include this field, and its format may change.
         progress: nil,
+        # An estimate of the percentage of work completed, from 0 to 100. Only some
+        # running operations report this field. Check `status` to determine whether the
+        # operation has finished.
+        progress_percent: nil,
         # The result of the operation. Only included when polling a finished operation by
         # token.
         result: nil
@@ -100,6 +114,7 @@ module Turbopuffer
             type: String,
             finish_time: Time,
             progress: String,
+            progress_percent: Float,
             result: Turbopuffer::OperationResult::Variants
           }
         )

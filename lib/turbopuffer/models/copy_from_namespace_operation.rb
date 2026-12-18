@@ -41,13 +41,20 @@ module Turbopuffer
         #   @return [String, nil]
         optional :progress, String
 
+        # @!attribute progress_percent
+        #   A best-effort estimation of the percentage of work completed, from 0 to 100. May
+        #   not be present.
+        #
+        #   @return [Float, nil]
+        optional :progress_percent, Float
+
         # @!attribute type
         #   The kind of operation identified by the token.
         #
         #   @return [String, nil]
         optional :type, String
 
-        # @!method initialize(start_time:, token: nil, progress: nil, type: nil, status: :running)
+        # @!method initialize(start_time:, token: nil, progress: nil, progress_percent: nil, type: nil, status: :running)
         #   Some parameter documentations has been truncated, see
         #   {Turbopuffer::Models::CopyFromNamespaceOperation::Running} for more details.
         #
@@ -58,6 +65,8 @@ module Turbopuffer
         #   @param token [String] The token to use when polling the operation.
         #
         #   @param progress [String] A freeform description of the operation's progress. May be absent, and its forma
+        #
+        #   @param progress_percent [Float] A best-effort estimation of the percentage of work completed, from 0 to 100. May
         #
         #   @param type [String] The kind of operation identified by the token.
         #

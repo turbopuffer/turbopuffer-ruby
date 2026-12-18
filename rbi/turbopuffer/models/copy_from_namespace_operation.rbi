@@ -45,6 +45,14 @@ module Turbopuffer
         sig { params(progress: String).void }
         attr_writer :progress
 
+        # A best-effort estimation of the percentage of work completed, from 0 to 100. May
+        # not be present.
+        sig { returns(T.nilable(Float)) }
+        attr_reader :progress_percent
+
+        sig { params(progress_percent: Float).void }
+        attr_writer :progress_percent
+
         # The kind of operation identified by the token.
         sig { returns(T.nilable(String)) }
         attr_reader :type
@@ -58,6 +66,7 @@ module Turbopuffer
             start_time: Time,
             token: String,
             progress: String,
+            progress_percent: Float,
             type: String,
             status: Symbol
           ).returns(T.attached_class)
@@ -70,6 +79,9 @@ module Turbopuffer
           # A freeform description of the operation's progress. May be absent, and its
           # format may change.
           progress: nil,
+          # A best-effort estimation of the percentage of work completed, from 0 to 100. May
+          # not be present.
+          progress_percent: nil,
           # The kind of operation identified by the token.
           type: nil,
           status: :running
@@ -83,6 +95,7 @@ module Turbopuffer
               status: Symbol,
               token: String,
               progress: String,
+              progress_percent: Float,
               type: String
             }
           )

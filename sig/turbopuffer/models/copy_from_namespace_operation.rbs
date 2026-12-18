@@ -13,6 +13,7 @@ module Turbopuffer
           status: :running,
           token: String,
           progress: String,
+          progress_percent: Float,
           type: String
         }
 
@@ -29,6 +30,10 @@ module Turbopuffer
 
         def progress=: (String) -> String
 
+        attr_reader progress_percent: Float?
+
+        def progress_percent=: (Float) -> Float
+
         attr_reader type: String?
 
         def type=: (String) -> String
@@ -37,6 +42,7 @@ module Turbopuffer
           start_time: Time,
           ?token: String,
           ?progress: String,
+          ?progress_percent: Float,
           ?type: String,
           ?status: :running
         ) -> void
@@ -46,6 +52,7 @@ module Turbopuffer
           status: :running,
           token: String,
           progress: String,
+          progress_percent: Float,
           type: String
         }
       end

@@ -169,6 +169,7 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
         type: String,
         finish_time: Time | nil,
         progress: String | nil,
+        progress_percent: Float | nil,
         result: Turbopuffer::OperationResult | nil
       }
     end
@@ -198,6 +199,7 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
         type: String,
         finish_time: Time | nil,
         progress: String | nil,
+        progress_percent: Float | nil,
         result: Turbopuffer::OperationResult | nil
       }
     end
@@ -221,7 +223,14 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
 
     assert_pattern do
       case response
-      in {status: :running, start_time: Time, token: String | nil, progress: String | nil, type: String | nil}
+      in {
+        status: :running,
+        start_time: Time,
+        token: String | nil,
+        progress: String | nil,
+        progress_percent: Float | nil,
+        type: String | nil
+      }
       in {
         status: :finished,
         finish_time: Time,

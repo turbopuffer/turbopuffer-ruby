@@ -41,6 +41,14 @@ module Turbopuffer
       #   @return [String, nil]
       optional :progress, String
 
+      # @!attribute progress_percent
+      #   An estimate of the percentage of work completed, from 0 to 100. Only some
+      #   running operations report this field. Check `status` to determine whether the
+      #   operation has finished.
+      #
+      #   @return [Float, nil]
+      optional :progress_percent, Float
+
       # @!attribute result
       #   The result of the operation. Only included when polling a finished operation by
       #   token.
@@ -48,7 +56,7 @@ module Turbopuffer
       #   @return [Turbopuffer::Models::OperationResult::Success, Turbopuffer::Models::OperationResult::Error, nil]
       optional :result, union: -> { Turbopuffer::OperationResult }
 
-      # @!method initialize(token:, start_time:, status:, type:, finish_time: nil, progress: nil, result: nil)
+      # @!method initialize(token:, start_time:, status:, type:, finish_time: nil, progress: nil, progress_percent: nil, result: nil)
       #   Some parameter documentations has been truncated, see
       #   {Turbopuffer::Models::Operation} for more details.
       #
@@ -65,6 +73,8 @@ module Turbopuffer
       #   @param finish_time [Time] The time at which the operation finished. Only present for finished operations.
       #
       #   @param progress [String] A freeform description of the operation's progress. Only running operations may
+      #
+      #   @param progress_percent [Float] An estimate of the percentage of work completed, from 0 to 100. Only some runnin
       #
       #   @param result [Turbopuffer::Models::OperationResult::Success, Turbopuffer::Models::OperationResult::Error] The result of the operation. Only included when polling a finished operation by
 
