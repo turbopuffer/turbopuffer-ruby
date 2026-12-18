@@ -35,7 +35,13 @@ module Turbopuffer
         #   @return [String, nil]
         optional :progress, String
 
-        # @!method initialize(start_time:, progress: nil, status: :running)
+        # @!attribute progress_percent
+        #   Percentage of work completed. May be absent.
+        #
+        #   @return [Float, nil]
+        optional :progress_percent, Float
+
+        # @!method initialize(start_time:, progress: nil, progress_percent: nil, status: :running)
         #   Some parameter documentations has been truncated, see
         #   {Turbopuffer::Models::CopyFromNamespaceOperation::Running} for more details.
         #
@@ -44,6 +50,8 @@ module Turbopuffer
         #   @param start_time [Time] The time at which the operation started.
         #
         #   @param progress [String] A freeform description of the operation's progress. May be absent, and its forma
+        #
+        #   @param progress_percent [Float] Percentage of work completed. May be absent.
         #
         #   @param status [Symbol, :running]
       end
