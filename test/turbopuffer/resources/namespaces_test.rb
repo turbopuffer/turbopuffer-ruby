@@ -152,6 +152,59 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
     end
   end
 
+  def test_operation_required_params
+    skip("Mock server tests are disabled")
+
+    response = @turbopuffer.namespaces.operation("token", namespace: "namespace")
+
+    assert_pattern do
+      response => Turbopuffer::Operation
+    end
+
+    assert_pattern do
+      response => {
+        token: String,
+        status: Turbopuffer::Operation::Status,
+        type: String,
+        finish_time: Time | nil,
+        progress: String | nil,
+        progress_percent: Float | nil,
+        result: Turbopuffer::OperationResult | nil,
+        start_time: Time | nil
+      }
+    end
+  end
+
+  def test_operations_required_params
+    skip("Mock server tests are disabled")
+
+    response = @turbopuffer.namespaces.operations(namespace: "namespace")
+
+    assert_pattern do
+      response => Turbopuffer::Internal::OperationPage
+    end
+
+    row = response.to_enum.first
+    return if row.nil?
+
+    assert_pattern do
+      row => Turbopuffer::Operation
+    end
+
+    assert_pattern do
+      row => {
+        token: String,
+        status: Turbopuffer::Operation::Status,
+        type: String,
+        finish_time: Time | nil,
+        progress: String | nil,
+        progress_percent: Float | nil,
+        result: Turbopuffer::OperationResult | nil,
+        start_time: Time | nil
+      }
+    end
+  end
+
   def test_poll_copy_from_required_params
     skip("Mock server tests are disabled")
 
@@ -170,8 +223,22 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
 
     assert_pattern do
       case response
-      in {status: :running, start_time: Time, progress: String | nil, progress_percent: Float | nil}
-      in {status: :finished, finish_time: Time, result: Turbopuffer::CopyFromNamespaceOperationResult, start_time: Time}
+      in {
+        status: :running,
+        start_time: Time,
+        token: String | nil,
+        progress: String | nil,
+        progress_percent: Float | nil,
+        type: String | nil
+      }
+      in {
+        status: :finished,
+        finish_time: Time,
+        result: Turbopuffer::CopyFromNamespaceOperationResult,
+        start_time: Time,
+        token: String | nil,
+        type: String | nil
+      }
       end
     end
   end

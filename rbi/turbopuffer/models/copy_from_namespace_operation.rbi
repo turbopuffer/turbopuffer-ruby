@@ -30,6 +30,13 @@ module Turbopuffer
         sig { returns(Symbol) }
         attr_accessor :status
 
+        # The token to use when polling the operation.
+        sig { returns(T.nilable(String)) }
+        attr_reader :token
+
+        sig { params(token: String).void }
+        attr_writer :token
+
         # A freeform description of the operation's progress. May be absent, and its
         # format may change.
         sig { returns(T.nilable(String)) }
@@ -46,24 +53,37 @@ module Turbopuffer
         sig { params(progress_percent: Float).void }
         attr_writer :progress_percent
 
+        # The kind of operation. Always copy_from_namespace for copies.
+        sig { returns(T.nilable(String)) }
+        attr_reader :type
+
+        sig { params(type: String).void }
+        attr_writer :type
+
         # The copy is still in progress.
         sig do
           params(
             start_time: Time,
+            token: String,
             progress: String,
             progress_percent: Float,
+            type: String,
             status: Symbol
           ).returns(T.attached_class)
         end
         def self.new(
           # The time at which the operation started.
           start_time:,
+          # The token to use when polling the operation.
+          token: nil,
           # A freeform description of the operation's progress. May be absent, and its
           # format may change.
           progress: nil,
           # A best-effort estimation of the percentage of work completed, from 0 to 100. May
           # not be present.
           progress_percent: nil,
+          # The kind of operation. Always copy_from_namespace for copies.
+          type: nil,
           status: :running
         )
         end
@@ -73,8 +93,10 @@ module Turbopuffer
             {
               start_time: Time,
               status: Symbol,
+              token: String,
               progress: String,
-              progress_percent: Float
+              progress_percent: Float,
+              type: String
             }
           )
         end
@@ -106,6 +128,20 @@ module Turbopuffer
         sig { returns(Symbol) }
         attr_accessor :status
 
+        # The token to use when polling the operation.
+        sig { returns(T.nilable(String)) }
+        attr_reader :token
+
+        sig { params(token: String).void }
+        attr_writer :token
+
+        # The kind of operation. Always copy_from_namespace for copies.
+        sig { returns(T.nilable(String)) }
+        attr_reader :type
+
+        sig { params(type: String).void }
+        attr_writer :type
+
         # The copy has finished, successfully or not.
         sig do
           params(
@@ -116,6 +152,8 @@ module Turbopuffer
                 Turbopuffer::CopyFromNamespaceOperationResult::Error::OrHash
               ),
             start_time: Time,
+            token: String,
+            type: String,
             status: Symbol
           ).returns(T.attached_class)
         end
@@ -126,6 +164,10 @@ module Turbopuffer
           result:,
           # The time at which the operation started.
           start_time:,
+          # The token to use when polling the operation.
+          token: nil,
+          # The kind of operation. Always copy_from_namespace for copies.
+          type: nil,
           status: :finished
         )
         end
@@ -136,7 +178,9 @@ module Turbopuffer
               finish_time: Time,
               result: Turbopuffer::CopyFromNamespaceOperationResult::Variants,
               start_time: Time,
-              status: Symbol
+              status: Symbol,
+              token: String,
+              type: String
             }
           )
         end

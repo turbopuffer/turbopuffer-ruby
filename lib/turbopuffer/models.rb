@@ -120,6 +120,10 @@ module Turbopuffer
 
   NamespaceMultiQueryParams = Turbopuffer::Models::NamespaceMultiQueryParams
 
+  NamespaceOperationParams = Turbopuffer::Models::NamespaceOperationParams
+
+  NamespaceOperationsParams = Turbopuffer::Models::NamespaceOperationsParams
+
   NamespacePollCopyFromParams = Turbopuffer::Models::NamespacePollCopyFromParams
 
   NamespaceQueryParams = Turbopuffer::Models::NamespaceQueryParams
@@ -138,7 +142,11 @@ module Turbopuffer
 
   NamespaceWriteParams = Turbopuffer::Models::NamespaceWriteParams
 
+  Operation = Turbopuffer::Models::Operation
+
   OperationError = Turbopuffer::Models::OperationError
+
+  OperationResult = Turbopuffer::Models::OperationResult
 
   PinningConfig = Turbopuffer::Models::PinningConfig
 
