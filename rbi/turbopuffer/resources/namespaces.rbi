@@ -87,6 +87,7 @@ module Turbopuffer
           group_by: T::Array[T.anything],
           include_attributes: Turbopuffer::IncludeAttributes::Variants,
           limit: T.any(Integer, Turbopuffer::Limit::OrHash),
+          max_distance: Float,
           offset: Integer,
           rank_by: T.anything,
           top_k: Integer,
@@ -123,6 +124,9 @@ module Turbopuffer
         # also limit how many documents share the same attribute values. With a model
         # `rerank_by`, sets how many candidates to retrieve before reranking.
         limit: nil,
+        # Body param: Maximum vector distance for returned results (inclusive). Only for
+        # vector `rank_by`.
+        max_distance: nil,
         # Body param: Number of documents to skip before returning results. Supported only
         # in v2 queries with an explicit `rank_by` and `top_k` or `limit`.
         offset: nil,
@@ -245,6 +249,7 @@ module Turbopuffer
           group_by: T::Array[T.anything],
           include_attributes: Turbopuffer::IncludeAttributes::Variants,
           limit: T.any(Integer, Turbopuffer::Limit::OrHash),
+          max_distance: Float,
           offset: Integer,
           rank_by: T.anything,
           rerank_by: Turbopuffer::RerankModelParams::OrHash,
@@ -282,6 +287,9 @@ module Turbopuffer
         # also limit how many documents share the same attribute values. With a model
         # `rerank_by`, sets how many candidates to retrieve before reranking.
         limit: nil,
+        # Body param: Maximum vector distance for returned results (inclusive). Only for
+        # vector `rank_by`.
+        max_distance: nil,
         # Body param: Number of documents to skip before returning results. Supported only
         # in v2 queries with an explicit `rank_by` and `top_k` or `limit`.
         offset: nil,

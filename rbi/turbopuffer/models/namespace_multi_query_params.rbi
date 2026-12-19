@@ -217,6 +217,14 @@ module Turbopuffer
         sig { params(limit: T.any(Integer, Turbopuffer::Limit::OrHash)).void }
         attr_writer :limit
 
+        # Maximum vector distance for returned results (inclusive). Only for vector
+        # `rank_by`.
+        sig { returns(T.nilable(Float)) }
+        attr_reader :max_distance
+
+        sig { params(max_distance: Float).void }
+        attr_writer :max_distance
+
         # Number of documents to skip before returning results. Supported only in v2
         # queries with an explicit `rank_by` and `top_k` or `limit`.
         sig { returns(T.nilable(Integer)) }
@@ -250,6 +258,7 @@ module Turbopuffer
             group_by: T::Array[T.anything],
             include_attributes: Turbopuffer::IncludeAttributes::Variants,
             limit: T.any(Integer, Turbopuffer::Limit::OrHash),
+            max_distance: Float,
             offset: Integer,
             rank_by: T.anything,
             top_k: Integer
@@ -280,6 +289,9 @@ module Turbopuffer
           # how many documents share the same attribute values. With a model `rerank_by`,
           # sets how many candidates to retrieve before reranking.
           limit: nil,
+          # Maximum vector distance for returned results (inclusive). Only for vector
+          # `rank_by`.
+          max_distance: nil,
           # Number of documents to skip before returning results. Supported only in v2
           # queries with an explicit `rank_by` and `top_k` or `limit`.
           offset: nil,
@@ -301,6 +313,7 @@ module Turbopuffer
               group_by: T::Array[T.anything],
               include_attributes: Turbopuffer::IncludeAttributes::Variants,
               limit: T.any(Integer, Turbopuffer::Limit),
+              max_distance: Float,
               offset: Integer,
               rank_by: T.anything,
               top_k: Integer
