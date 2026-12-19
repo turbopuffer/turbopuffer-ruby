@@ -1,0 +1,33 @@
+module Turbopuffer
+  module Models
+    type copy_from_namespace_cancellation =
+      Turbopuffer::CopyFromNamespaceCancellation::Accepted
+      | Turbopuffer::CopyFromNamespaceCancellation::Finished
+
+    module CopyFromNamespaceCancellation
+      extend Turbopuffer::Internal::Type::Union
+
+      type accepted = { token: String }
+
+      class Accepted < Turbopuffer::Internal::Type::BaseModel
+        attr_accessor token: String
+
+        def initialize: (token: String) -> void
+
+        def to_hash: -> { token: String }
+      end
+
+      type finished = { status: :OK }
+
+      class Finished < Turbopuffer::Internal::Type::BaseModel
+        attr_accessor status: :OK
+
+        def initialize: (?status: :OK) -> void
+
+        def to_hash: -> { status: :OK }
+      end
+
+      def self?.variants: -> ::Array[Turbopuffer::Models::copy_from_namespace_cancellation]
+    end
+  end
+end

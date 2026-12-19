@@ -7,6 +7,12 @@ module Turbopuffer
         ?request_options: Turbopuffer::request_opts
       ) -> Turbopuffer::Models::NamespaceBranchFromResponse
 
+      def cancel_copy_from: (
+        String token,
+        ?namespace: String,
+        ?request_options: Turbopuffer::request_opts
+      ) -> Turbopuffer::Models::copy_from_namespace_cancellation
+
       def copy_from: (
         source_namespace: String,
         ?namespace: String,
