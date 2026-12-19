@@ -105,7 +105,9 @@ module Turbopuffer
       end
       attr_writer :include_attributes
 
-      # Limits the documents returned by a query.
+      # Limits the documents returned. Either a total, or an object that can also limit
+      # how many documents share the same attribute values. With a model `rerank_by`,
+      # sets how many candidates to retrieve before reranking.
       sig { returns(T.nilable(T.any(Integer, Turbopuffer::Limit))) }
       attr_reader :limit
 
@@ -127,14 +129,14 @@ module Turbopuffer
       sig { params(rank_by: T.anything).void }
       attr_writer :rank_by
 
-      # The number of results to return.
+      # Alias for `limit.total`. The number of results to return.
       sig { returns(T.nilable(Integer)) }
       attr_reader :top_k
 
       sig { params(top_k: Integer).void }
       attr_writer :top_k
 
-      # The encoding to use for vectors in the response.
+      # The encoding to use for vectors in the response. Defaults to `float`.
       sig { returns(T.nilable(Turbopuffer::VectorEncoding::OrSymbol)) }
       attr_reader :vector_encoding
 
@@ -190,16 +192,18 @@ module Turbopuffer
         group_by: nil,
         # Whether to include attributes in the response.
         include_attributes: nil,
-        # Limits the documents returned by a query.
+        # Limits the documents returned. Either a total, or an object that can also limit
+        # how many documents share the same attribute values. With a model `rerank_by`,
+        # sets how many candidates to retrieve before reranking.
         limit: nil,
         # Number of documents to skip before returning results. Supported only in v2
         # queries with an explicit `rank_by` and `top_k` or `limit`.
         offset: nil,
         # How to rank the documents in the namespace.
         rank_by: nil,
-        # The number of results to return.
+        # Alias for `limit.total`. The number of results to return.
         top_k: nil,
-        # The encoding to use for vectors in the response.
+        # The encoding to use for vectors in the response. Defaults to `float`.
         vector_encoding: nil,
         request_options: {}
       )
@@ -321,7 +325,9 @@ module Turbopuffer
         end
       end
 
-      # Limits the documents returned by a query.
+      # Limits the documents returned. Either a total, or an object that can also limit
+      # how many documents share the same attribute values. With a model `rerank_by`,
+      # sets how many candidates to retrieve before reranking.
       module Limit
         extend Turbopuffer::Internal::Type::Union
 

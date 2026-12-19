@@ -143,6 +143,7 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
         index: Turbopuffer::NamespaceMetadata::Index,
         schema: ^(Turbopuffer::Internal::Type::HashOf[Turbopuffer::AttributeSchemaConfig]),
         updated_at: Time,
+        last_write_at: Time | nil,
         pinning: Turbopuffer::NamespaceMetadata::Pinning | nil,
         read_only: Turbopuffer::Internal::Type::Boolean | nil,
         sharding: Turbopuffer::ShardingConfig | nil
@@ -186,7 +187,7 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
 
     assert_pattern do
       case response
-      in {status: :running, start_time: Time, progress: String | nil}
+      in {status: :running, start_time: Time, progress: String | nil, progress_percent: Float | nil}
       in {status: :finished, finish_time: Time, result: Turbopuffer::CopyFromNamespaceOperationResult, start_time: Time}
       end
     end
@@ -276,6 +277,7 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
         index: Turbopuffer::NamespaceMetadata::Index,
         schema: ^(Turbopuffer::Internal::Type::HashOf[Turbopuffer::AttributeSchemaConfig]),
         updated_at: Time,
+        last_write_at: Time | nil,
         pinning: Turbopuffer::NamespaceMetadata::Pinning | nil,
         read_only: Turbopuffer::Internal::Type::Boolean | nil,
         sharding: Turbopuffer::ShardingConfig | nil

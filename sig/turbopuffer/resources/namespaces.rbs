@@ -155,6 +155,8 @@ module Turbopuffer
       ) -> Turbopuffer::Models::NamespaceWriteResponse
 
       def initialize: (client: Turbopuffer::Client) -> void
+
+      private def before_send: (Symbol method_name, top params) -> top
     end
   end
 end

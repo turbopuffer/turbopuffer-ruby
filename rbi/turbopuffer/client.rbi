@@ -33,7 +33,7 @@ module Turbopuffer
     )
     end
 
-    # List namespaces.
+    # List namespaces. See https://turbopuffer.com/docs/namespaces.
     sig do
       params(
         cursor: String,

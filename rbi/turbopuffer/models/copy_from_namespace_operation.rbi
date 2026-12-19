@@ -38,11 +38,22 @@ module Turbopuffer
         sig { params(progress: String).void }
         attr_writer :progress
 
+        # A best-effort estimation of the percentage of work completed, from 0 to 100. May
+        # not be present.
+        sig { returns(T.nilable(Float)) }
+        attr_reader :progress_percent
+
+        sig { params(progress_percent: Float).void }
+        attr_writer :progress_percent
+
         # The copy is still in progress.
         sig do
-          params(start_time: Time, progress: String, status: Symbol).returns(
-            T.attached_class
-          )
+          params(
+            start_time: Time,
+            progress: String,
+            progress_percent: Float,
+            status: Symbol
+          ).returns(T.attached_class)
         end
         def self.new(
           # The time at which the operation started.
@@ -50,13 +61,21 @@ module Turbopuffer
           # A freeform description of the operation's progress. May be absent, and its
           # format may change.
           progress: nil,
+          # A best-effort estimation of the percentage of work completed, from 0 to 100. May
+          # not be present.
+          progress_percent: nil,
           status: :running
         )
         end
 
         sig do
           override.returns(
-            { start_time: Time, status: Symbol, progress: String }
+            {
+              start_time: Time,
+              status: Symbol,
+              progress: String,
+              progress_percent: Float
+            }
           )
         end
         def to_hash
