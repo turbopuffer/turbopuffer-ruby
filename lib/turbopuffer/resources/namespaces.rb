@@ -34,8 +34,8 @@ module Turbopuffer
       end
 
       # Request cancellation of an asynchronous copy. Only `copy_from_namespace`
-      # supports cancellation. Requires write access to the destination namespace. Poll
-      # with the same token to check the outcome. A cancelled copy has
+      # supports cancellation currently. Requires write access to the destination
+      # namespace. Poll with the same token to check the outcome. A cancelled copy has
       # `result.error.status_code` set to 410. The copy can still succeed if it finishes
       # before cancellation takes effect. Cancellation does not undo committed writes or
       # their charges.
@@ -48,7 +48,7 @@ module Turbopuffer
       #
       # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Turbopuffer::Models::CopyFromNamespaceCancellation::Accepted, Turbopuffer::Models::CopyFromNamespaceCancellation::Finished]
+      # @return [Turbopuffer::Models::OperationCancellation::Accepted, Turbopuffer::Models::OperationCancellation::Finished]
       #
       # @see Turbopuffer::Models::NamespaceCancelCopyFromParams
       def cancel_copy_from(token, params = {})
@@ -60,7 +60,40 @@ module Turbopuffer
         @client.request(
           method: :delete,
           path: ["v1/namespaces/%1$s/operations/%2$s?stainless_overload=cancelCopyFrom", namespace, token],
-          model: Turbopuffer::CopyFromNamespaceCancellation,
+          model: Turbopuffer::OperationCancellation,
+          options: options
+        )
+      end
+
+      # Request cancellation of an asynchronous operation. Requires write access to the
+      # namespace. Currently, only `copy_from_namespace` supports cancellation. Other
+      # operation types return HTTP 400. The operation can finish before cancellation
+      # takes effect. Poll with the same token until `status` is `finished`. If the
+      # operation was cancelled, `result.error.status_code` is 410. Cancellation does
+      # not undo committed writes or their charges. See
+      # https://turbopuffer.com/docs/api-overview#cancelling-an-operation.
+      #
+      # @overload cancel_operation(token, namespace: nil, request_options: {})
+      #
+      # @param token [String] The token identifying the operation to cancel.
+      #
+      # @param namespace [String] The name of the namespace.
+      #
+      # @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Turbopuffer::Models::OperationCancellation::Accepted, Turbopuffer::Models::OperationCancellation::Finished]
+      #
+      # @see Turbopuffer::Models::NamespaceCancelOperationParams
+      def cancel_operation(token, params = {})
+        parsed, options = Turbopuffer::NamespaceCancelOperationParams.dump_request(params)
+        namespace =
+          parsed.delete(:namespace) do
+            @client.default_namespace
+          end
+        @client.request(
+          method: :delete,
+          path: ["v1/namespaces/%1$s/operations/%2$s", namespace, token],
+          model: Turbopuffer::OperationCancellation,
           options: options
         )
       end

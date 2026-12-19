@@ -2,15 +2,15 @@
 
 module Turbopuffer
   module Models
-    # The response to a request to cancel a copy.
-    module CopyFromNamespaceCancellation
+    # The response to a request to cancel an asynchronous operation.
+    module OperationCancellation
       extend Turbopuffer::Internal::Type::Union
 
       Variants =
         T.type_alias do
           T.any(
-            Turbopuffer::CopyFromNamespaceCancellation::Accepted,
-            Turbopuffer::CopyFromNamespaceCancellation::Finished
+            Turbopuffer::OperationCancellation::Accepted,
+            Turbopuffer::OperationCancellation::Finished
           )
         end
 
@@ -18,19 +18,19 @@ module Turbopuffer
         OrHash =
           T.type_alias do
             T.any(
-              Turbopuffer::CopyFromNamespaceCancellation::Accepted,
+              Turbopuffer::OperationCancellation::Accepted,
               Turbopuffer::Internal::AnyHash
             )
           end
 
-        # The original copy token. Use it to poll for the final result.
+        # The original operation token. Use it to poll for the final result.
         sig { returns(String) }
         attr_accessor :token
 
         # The cancellation request was accepted (HTTP 202).
         sig { params(token: String).returns(T.attached_class) }
         def self.new(
-          # The original copy token. Use it to poll for the final result.
+          # The original operation token. Use it to poll for the final result.
           token:
         )
         end
@@ -44,19 +44,19 @@ module Turbopuffer
         OrHash =
           T.type_alias do
             T.any(
-              Turbopuffer::CopyFromNamespaceCancellation::Finished,
+              Turbopuffer::OperationCancellation::Finished,
               Turbopuffer::Internal::AnyHash
             )
           end
 
-        # The cancellation request had no effect.
+        # The operation may have succeeded, failed, or been cancelled.
         sig { returns(Symbol) }
         attr_accessor :status
 
-        # The copy had already finished (HTTP 200).
+        # The operation has already finished (HTTP 200).
         sig { params(status: Symbol).returns(T.attached_class) }
         def self.new(
-          # The cancellation request had no effect.
+          # The operation may have succeeded, failed, or been cancelled.
           status: :OK
         )
         end
@@ -67,9 +67,7 @@ module Turbopuffer
       end
 
       sig do
-        override.returns(
-          T::Array[Turbopuffer::CopyFromNamespaceCancellation::Variants]
-        )
+        override.returns(T::Array[Turbopuffer::OperationCancellation::Variants])
       end
       def self.variants
       end

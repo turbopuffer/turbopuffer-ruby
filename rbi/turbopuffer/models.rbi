@@ -33,9 +33,6 @@ module Turbopuffer
   ContainsAnyTokenFilterParams =
     Turbopuffer::Models::ContainsAnyTokenFilterParams
 
-  CopyFromNamespaceCancellation =
-    Turbopuffer::Models::CopyFromNamespaceCancellation
-
   CopyFromNamespaceOperation = Turbopuffer::Models::CopyFromNamespaceOperation
 
   CopyFromNamespaceOperationResult =
@@ -78,6 +75,9 @@ module Turbopuffer
   NamespaceCancelCopyFromParams =
     Turbopuffer::Models::NamespaceCancelCopyFromParams
 
+  NamespaceCancelOperationParams =
+    Turbopuffer::Models::NamespaceCancelOperationParams
+
   NamespaceCopyFromParams = Turbopuffer::Models::NamespaceCopyFromParams
 
   NamespaceDeleteAllParams = Turbopuffer::Models::NamespaceDeleteAllParams
@@ -114,6 +114,8 @@ module Turbopuffer
   NamespaceUpdateSchemaParams = Turbopuffer::Models::NamespaceUpdateSchemaParams
 
   NamespaceWriteParams = Turbopuffer::Models::NamespaceWriteParams
+
+  OperationCancellation = Turbopuffer::Models::OperationCancellation
 
   OperationError = Turbopuffer::Models::OperationError
 

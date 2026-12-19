@@ -11,7 +11,13 @@ module Turbopuffer
         String token,
         ?namespace: String,
         ?request_options: Turbopuffer::request_opts
-      ) -> Turbopuffer::Models::copy_from_namespace_cancellation
+      ) -> Turbopuffer::Models::operation_cancellation
+
+      def cancel_operation: (
+        String token,
+        ?namespace: String,
+        ?request_options: Turbopuffer::request_opts
+      ) -> Turbopuffer::Models::operation_cancellation
 
       def copy_from: (
         source_namespace: String,
