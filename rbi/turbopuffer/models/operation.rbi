@@ -12,15 +12,12 @@ module Turbopuffer
       sig { returns(String) }
       attr_accessor :token
 
-      # The time at which the operation started.
-      sig { returns(Time) }
-      attr_accessor :start_time
-
       # The last recorded status. Finished operations may have succeeded or failed.
       sig { returns(Turbopuffer::Operation::Status::TaggedSymbol) }
       attr_accessor :status
 
-      # The kind of operation, such as copy_from_namespace or recall.
+      # The kind of operation, such as copy_from_namespace or recall. New types may be
+      # added in the future.
       sig { returns(String) }
       attr_accessor :type
 
@@ -64,11 +61,17 @@ module Turbopuffer
       end
       attr_writer :result
 
+      # The time at which the operation started.
+      sig { returns(T.nilable(Time)) }
+      attr_reader :start_time
+
+      sig { params(start_time: Time).void }
+      attr_writer :start_time
+
       # The current status of an asynchronous operation in a namespace.
       sig do
         params(
           token: String,
-          start_time: Time,
           status: Turbopuffer::Operation::Status::OrSymbol,
           type: String,
           finish_time: Time,
@@ -78,17 +81,17 @@ module Turbopuffer
             T.any(
               Turbopuffer::OperationResult::Success::OrHash,
               Turbopuffer::OperationResult::Error::OrHash
-            )
+            ),
+          start_time: Time
         ).returns(T.attached_class)
       end
       def self.new(
         # The token to use when polling the operation.
         token:,
-        # The time at which the operation started.
-        start_time:,
         # The last recorded status. Finished operations may have succeeded or failed.
         status:,
-        # The kind of operation, such as copy_from_namespace or recall.
+        # The kind of operation, such as copy_from_namespace or recall. New types may be
+        # added in the future.
         type:,
         # The time at which the operation finished. Only present for finished operations.
         finish_time: nil,
@@ -101,7 +104,9 @@ module Turbopuffer
         progress_percent: nil,
         # The result of the operation. Only included when polling a finished operation by
         # token.
-        result: nil
+        result: nil,
+        # The time at which the operation started.
+        start_time: nil
       )
       end
 
@@ -109,13 +114,13 @@ module Turbopuffer
         override.returns(
           {
             token: String,
-            start_time: Time,
             status: Turbopuffer::Operation::Status::TaggedSymbol,
             type: String,
             finish_time: Time,
             progress: String,
             progress_percent: Float,
-            result: Turbopuffer::OperationResult::Variants
+            result: Turbopuffer::OperationResult::Variants,
+            start_time: Time
           }
         )
       end

@@ -49,7 +49,7 @@ module Turbopuffer
         optional :progress_percent, Float
 
         # @!attribute type
-        #   The kind of operation identified by the token.
+        #   The kind of operation. Always copy_from_namespace for copies.
         #
         #   @return [String, nil]
         optional :type, String
@@ -68,7 +68,7 @@ module Turbopuffer
         #
         #   @param progress_percent [Float] A best-effort estimation of the percentage of work completed, from 0 to 100. May
         #
-        #   @param type [String] The kind of operation identified by the token.
+        #   @param type [String] The kind of operation. Always copy_from_namespace for copies.
         #
         #   @param status [Symbol, :running]
       end
@@ -104,7 +104,7 @@ module Turbopuffer
         optional :token, String
 
         # @!attribute type
-        #   The kind of operation identified by the token.
+        #   The kind of operation. Always copy_from_namespace for copies.
         #
         #   @return [String, nil]
         optional :type, String
@@ -120,7 +120,7 @@ module Turbopuffer
         #
         #   @param token [String] The token to use when polling the operation.
         #
-        #   @param type [String] The kind of operation identified by the token.
+        #   @param type [String] The kind of operation. Always copy_from_namespace for copies.
         #
         #   @param status [Symbol, :finished]
       end

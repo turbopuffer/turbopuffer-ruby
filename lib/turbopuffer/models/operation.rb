@@ -10,12 +10,6 @@ module Turbopuffer
       #   @return [String]
       required :token, String
 
-      # @!attribute start_time
-      #   The time at which the operation started.
-      #
-      #   @return [Time]
-      required :start_time, Time
-
       # @!attribute status
       #   The last recorded status. Finished operations may have succeeded or failed.
       #
@@ -23,7 +17,8 @@ module Turbopuffer
       required :status, enum: -> { Turbopuffer::Operation::Status }
 
       # @!attribute type
-      #   The kind of operation, such as copy_from_namespace or recall.
+      #   The kind of operation, such as copy_from_namespace or recall. New types may be
+      #   added in the future.
       #
       #   @return [String]
       required :type, String
@@ -56,7 +51,13 @@ module Turbopuffer
       #   @return [Turbopuffer::Models::OperationResult::Success, Turbopuffer::Models::OperationResult::Error, nil]
       optional :result, union: -> { Turbopuffer::OperationResult }
 
-      # @!method initialize(token:, start_time:, status:, type:, finish_time: nil, progress: nil, progress_percent: nil, result: nil)
+      # @!attribute start_time
+      #   The time at which the operation started.
+      #
+      #   @return [Time, nil]
+      optional :start_time, Time
+
+      # @!method initialize(token:, status:, type:, finish_time: nil, progress: nil, progress_percent: nil, result: nil, start_time: nil)
       #   Some parameter documentations has been truncated, see
       #   {Turbopuffer::Models::Operation} for more details.
       #
@@ -64,11 +65,9 @@ module Turbopuffer
       #
       #   @param token [String] The token to use when polling the operation.
       #
-      #   @param start_time [Time] The time at which the operation started.
-      #
       #   @param status [Symbol, Turbopuffer::Models::Operation::Status] The last recorded status. Finished operations may have succeeded or failed.
       #
-      #   @param type [String] The kind of operation, such as copy_from_namespace or recall.
+      #   @param type [String] The kind of operation, such as copy_from_namespace or recall. New types may be a
       #
       #   @param finish_time [Time] The time at which the operation finished. Only present for finished operations.
       #
@@ -77,6 +76,8 @@ module Turbopuffer
       #   @param progress_percent [Float] An estimate of the percentage of work completed, from 0 to 100. Only some runnin
       #
       #   @param result [Turbopuffer::Models::OperationResult::Success, Turbopuffer::Models::OperationResult::Error] The result of the operation. Only included when polling a finished operation by
+      #
+      #   @param start_time [Time] The time at which the operation started.
 
       # The last recorded status. Finished operations may have succeeded or failed.
       #

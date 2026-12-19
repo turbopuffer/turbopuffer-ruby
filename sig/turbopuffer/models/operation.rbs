@@ -3,19 +3,17 @@ module Turbopuffer
     type operation =
       {
         token: String,
-        start_time: Time,
         status: Turbopuffer::Models::Operation::status,
         type: String,
         finish_time: Time,
         progress: String,
         progress_percent: Float,
-        result: Turbopuffer::Models::operation_result
+        result: Turbopuffer::Models::operation_result,
+        start_time: Time
       }
 
     class Operation < Turbopuffer::Internal::Type::BaseModel
       attr_accessor token: String
-
-      attr_accessor start_time: Time
 
       attr_accessor status: Turbopuffer::Models::Operation::status
 
@@ -39,26 +37,30 @@ module Turbopuffer
         Turbopuffer::Models::operation_result
       ) -> Turbopuffer::Models::operation_result
 
+      attr_reader start_time: Time?
+
+      def start_time=: (Time) -> Time
+
       def initialize: (
         token: String,
-        start_time: Time,
         status: Turbopuffer::Models::Operation::status,
         type: String,
         ?finish_time: Time,
         ?progress: String,
         ?progress_percent: Float,
-        ?result: Turbopuffer::Models::operation_result
+        ?result: Turbopuffer::Models::operation_result,
+        ?start_time: Time
       ) -> void
 
       def to_hash: -> {
         token: String,
-        start_time: Time,
         status: Turbopuffer::Models::Operation::status,
         type: String,
         finish_time: Time,
         progress: String,
         progress_percent: Float,
-        result: Turbopuffer::Models::operation_result
+        result: Turbopuffer::Models::operation_result,
+        start_time: Time
       }
 
       type status = :running | :finished

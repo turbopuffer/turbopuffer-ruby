@@ -53,7 +53,7 @@ module Turbopuffer
         sig { params(progress_percent: Float).void }
         attr_writer :progress_percent
 
-        # The kind of operation identified by the token.
+        # The kind of operation. Always copy_from_namespace for copies.
         sig { returns(T.nilable(String)) }
         attr_reader :type
 
@@ -82,7 +82,7 @@ module Turbopuffer
           # A best-effort estimation of the percentage of work completed, from 0 to 100. May
           # not be present.
           progress_percent: nil,
-          # The kind of operation identified by the token.
+          # The kind of operation. Always copy_from_namespace for copies.
           type: nil,
           status: :running
         )
@@ -135,7 +135,7 @@ module Turbopuffer
         sig { params(token: String).void }
         attr_writer :token
 
-        # The kind of operation identified by the token.
+        # The kind of operation. Always copy_from_namespace for copies.
         sig { returns(T.nilable(String)) }
         attr_reader :type
 
@@ -166,7 +166,7 @@ module Turbopuffer
           start_time:,
           # The token to use when polling the operation.
           token: nil,
-          # The kind of operation identified by the token.
+          # The kind of operation. Always copy_from_namespace for copies.
           type: nil,
           status: :finished
         )

@@ -164,13 +164,13 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
     assert_pattern do
       response => {
         token: String,
-        start_time: Time,
         status: Turbopuffer::Operation::Status,
         type: String,
         finish_time: Time | nil,
         progress: String | nil,
         progress_percent: Float | nil,
-        result: Turbopuffer::OperationResult | nil
+        result: Turbopuffer::OperationResult | nil,
+        start_time: Time | nil
       }
     end
   end
@@ -194,13 +194,13 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
     assert_pattern do
       row => {
         token: String,
-        start_time: Time,
         status: Turbopuffer::Operation::Status,
         type: String,
         finish_time: Time | nil,
         progress: String | nil,
         progress_percent: Float | nil,
-        result: Turbopuffer::OperationResult | nil
+        result: Turbopuffer::OperationResult | nil,
+        start_time: Time | nil
       }
     end
   end

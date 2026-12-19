@@ -209,8 +209,8 @@ module Turbopuffer
       )
       end
 
-      # Retrieve the current status of an asynchronous operation and its result once it
-      # finishes. Requires an API key with the `read` role. See
+      # Retrieve the current status of an asynchronous operation, including the result
+      # of finished operations. Requires an API key with the `read` role. See
       # https://turbopuffer.com/docs/operations.
       sig do
         params(
@@ -230,8 +230,7 @@ module Turbopuffer
 
       # List running and recently finished asynchronous operations in a namespace,
       # ordered by start time. Requires an API key with admin permissions. The list
-      # omits the `result` field, even for finished operations. Poll an individual
-      # operation by token for its result.
+      # omits the `result` field, poll a finished operation by token for its result.
       sig do
         params(
           namespace: String,
