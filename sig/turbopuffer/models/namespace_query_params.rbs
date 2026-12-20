@@ -12,7 +12,6 @@ module Turbopuffer
         group_by: ::Array[top],
         include_attributes: Turbopuffer::Models::include_attributes,
         limit: Turbopuffer::Models::NamespaceQueryParams::limit,
-        max_distance: Float,
         offset: Integer,
         rank_by: top,
         rerank_by: Turbopuffer::RerankModelParams,
@@ -73,10 +72,6 @@ module Turbopuffer
         Turbopuffer::Models::NamespaceQueryParams::limit
       ) -> Turbopuffer::Models::NamespaceQueryParams::limit
 
-      attr_reader max_distance: Float?
-
-      def max_distance=: (Float) -> Float
-
       attr_reader offset: Integer?
 
       def offset=: (Integer) -> Integer
@@ -112,7 +107,6 @@ module Turbopuffer
         ?group_by: ::Array[top],
         ?include_attributes: Turbopuffer::Models::include_attributes,
         ?limit: Turbopuffer::Models::NamespaceQueryParams::limit,
-        ?max_distance: Float,
         ?offset: Integer,
         ?rank_by: top,
         ?rerank_by: Turbopuffer::RerankModelParams,
@@ -132,7 +126,6 @@ module Turbopuffer
         group_by: ::Array[top],
         include_attributes: Turbopuffer::Models::include_attributes,
         limit: Turbopuffer::Models::NamespaceQueryParams::limit,
-        max_distance: Float,
         offset: Integer,
         rank_by: top,
         rerank_by: Turbopuffer::RerankModelParams,

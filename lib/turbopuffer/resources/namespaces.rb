@@ -103,7 +103,7 @@ module Turbopuffer
       #
       # Explain a query plan.
       #
-      # @overload explain_query(namespace: nil, aggregate_by: nil, compute_attributes: nil, consistency: nil, distance_metric: nil, exclude_attributes: nil, filters: nil, group_by: nil, include_attributes: nil, limit: nil, max_distance: nil, offset: nil, rank_by: nil, top_k: nil, vector_encoding: nil, request_options: {})
+      # @overload explain_query(namespace: nil, aggregate_by: nil, compute_attributes: nil, consistency: nil, distance_metric: nil, exclude_attributes: nil, filters: nil, group_by: nil, include_attributes: nil, limit: nil, offset: nil, rank_by: nil, top_k: nil, vector_encoding: nil, request_options: {})
       #
       # @param namespace [String] Path param: The name of the namespace.
       #
@@ -124,8 +124,6 @@ module Turbopuffer
       # @param include_attributes [Boolean, Array<String>] Body param: Whether to include attributes in the response.
       #
       # @param limit [Integer, Turbopuffer::Models::Limit] Body param: Limits the documents returned. Either a total, or an object that can
-      #
-      # @param max_distance [Float] Body param: Maximum vector distance for returned results (inclusive). Only for v
       #
       # @param offset [Integer] Body param: Number of documents to skip before returning results. Supported only
       #
@@ -285,7 +283,7 @@ module Turbopuffer
       # Query, filter, full-text search and vector search documents. See
       # https://turbopuffer.com/docs/query.
       #
-      # @overload query(namespace: nil, aggregate_by: nil, compute_attributes: nil, consistency: nil, distance_metric: nil, exclude_attributes: nil, filters: nil, group_by: nil, include_attributes: nil, limit: nil, max_distance: nil, offset: nil, rank_by: nil, rerank_by: nil, top_k: nil, vector_encoding: nil, request_options: {})
+      # @overload query(namespace: nil, aggregate_by: nil, compute_attributes: nil, consistency: nil, distance_metric: nil, exclude_attributes: nil, filters: nil, group_by: nil, include_attributes: nil, limit: nil, offset: nil, rank_by: nil, rerank_by: nil, top_k: nil, vector_encoding: nil, request_options: {})
       #
       # @param namespace [String] Path param: The name of the namespace.
       #
@@ -306,8 +304,6 @@ module Turbopuffer
       # @param include_attributes [Boolean, Array<String>] Body param: Whether to include attributes in the response.
       #
       # @param limit [Integer, Turbopuffer::Models::Limit] Body param: Limits the documents returned. Either a total, or an object that can
-      #
-      # @param max_distance [Float] Body param: Maximum vector distance for returned results (inclusive). Only for v
       #
       # @param offset [Integer] Body param: Number of documents to skip before returning results. Supported only
       #
