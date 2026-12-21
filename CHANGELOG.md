@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.13.0](https://github.com/turbopuffer/turbopuffer-ruby/compare/v2.12.0...v2.13.0) (2026-12-21)
+
+
+### Features
+
+* docs: add an error responses page ([0c50c16](https://github.com/turbopuffer/turbopuffer-ruby/commit/0c50c1688c36f7f33831d602ff579458452f5fe3))
+* spec: add order_by as an alias of rank_by ([e27e995](https://github.com/turbopuffer/turbopuffer-ruby/commit/e27e995f67d781bb35a8139889be534fa3a50ed2))
+* tpuf-engine: report percentage progress in `copy_from_namespace` ([3b726d6](https://github.com/turbopuffer/turbopuffer-ruby/commit/3b726d681e6c70099f233898218244c3ce65f264))
+
 ## [2.12.0](https://github.com/turbopuffer/turbopuffer-ruby/compare/v2.11.0...v2.12.0) (2026-12-15)
 
 
