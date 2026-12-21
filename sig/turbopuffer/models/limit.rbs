@@ -1,17 +1,30 @@
 module Turbopuffer
   module Models
-    type limit = { total: Integer, per: Turbopuffer::Limit::Per }
+    type limit =
+      { total: Integer, max_distance: Float, per: Turbopuffer::Limit::Per }
 
     class Limit < Turbopuffer::Internal::Type::BaseModel
       attr_accessor total: Integer
+
+      attr_reader max_distance: Float?
+
+      def max_distance=: (Float) -> Float
 
       attr_reader per: Turbopuffer::Limit::Per?
 
       def per=: (Turbopuffer::Limit::Per) -> Turbopuffer::Limit::Per
 
-      def initialize: (total: Integer, ?per: Turbopuffer::Limit::Per) -> void
+      def initialize: (
+        total: Integer,
+        ?max_distance: Float,
+        ?per: Turbopuffer::Limit::Per
+      ) -> void
 
-      def to_hash: -> { total: Integer, per: Turbopuffer::Limit::Per }
+      def to_hash: -> {
+        total: Integer,
+        max_distance: Float,
+        per: Turbopuffer::Limit::Per
+      }
 
       type per = { attributes: ::Array[String], limit: Integer }
 
