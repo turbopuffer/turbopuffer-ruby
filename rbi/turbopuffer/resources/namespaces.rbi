@@ -3,7 +3,8 @@
 module Turbopuffer
   module Resources
     class Namespaces
-      # Creates an instant, copy-on-write clone of a namespace.
+      # Create an instant, copy-on-write clone of a namespace. See
+      # https://turbopuffer.com/docs/branching.
       sig do
         params(
           source_namespace: String,
@@ -20,7 +21,8 @@ module Turbopuffer
       )
       end
 
-      # Copy all documents from another namespace into this one.
+      # Copy all documents from another namespace into this one. See
+      # https://turbopuffer.com/docs/write#param-copy_from_namespace.
       sig do
         params(
           source_namespace: String,
@@ -44,15 +46,17 @@ module Turbopuffer
         # namespace.
         dest_encryption: nil,
         # Body param: (Optional) An API key for the organization containing the source
-        # namespace
+        # namespace. Omit to copy from the same organization.
         source_api_key: nil,
-        # Body param: (Optional) The region of the source namespace.
+        # Body param: (Optional) The region of the source namespace, e.g. `aws-us-east-1`.
+        # Omit to copy from the same region.
         source_region: nil,
         request_options: {}
       )
       end
 
-      # Delete namespace.
+      # Delete a namespace and all of its documents. This can't be undone. See
+      # https://turbopuffer.com/docs/delete-namespace.
       sig do
         params(
           namespace: T.nilable(String),
@@ -116,7 +120,9 @@ module Turbopuffer
         group_by: nil,
         # Body param: Whether to include attributes in the response.
         include_attributes: nil,
-        # Body param: Limits the documents returned by a query.
+        # Body param: Limits the documents returned. Either a total, or an object that can
+        # also limit how many documents share the same attribute values. With a model
+        # `rerank_by`, sets how many candidates to retrieve before reranking.
         limit: nil,
         # Body param: Number of documents to skip before returning results. Supported only
         # in v2 queries with an explicit `rank_by` and `top_k` or `limit`.
@@ -125,15 +131,17 @@ module Turbopuffer
         order_by: nil,
         # Body param: How to rank the documents in the namespace.
         rank_by: nil,
-        # Body param: The number of results to return.
+        # Body param: Alias for `limit.total`. The number of results to return.
         top_k: nil,
-        # Body param: The encoding to use for vectors in the response.
+        # Body param: The encoding to use for vectors in the response. Defaults to
+        # `float`.
         vector_encoding: nil,
         request_options: {}
       )
       end
 
-      # Signal turbopuffer to prepare for low-latency requests.
+      # Signal turbopuffer to prepare for low-latency requests. See
+      # https://turbopuffer.com/docs/warm-cache.
       sig do
         params(
           namespace: T.nilable(String),
@@ -147,7 +155,7 @@ module Turbopuffer
       )
       end
 
-      # Get metadata about a namespace.
+      # Get metadata about a namespace. See https://turbopuffer.com/docs/metadata.
       sig do
         params(
           namespace: String,
@@ -161,7 +169,9 @@ module Turbopuffer
       )
       end
 
-      # Issue multiple concurrent queries filter or search documents.
+      # Run multiple queries against a namespace concurrently, such as for a hybrid
+      # search. Returns each query's results separately, or a single combined list when
+      # `rerank_by` is set. See https://turbopuffer.com/docs/query#multi-queries.
       sig do
         params(
           queries:
@@ -180,7 +190,8 @@ module Turbopuffer
         ).returns(Turbopuffer::Models::NamespaceMultiQueryResponse)
       end
       def multi_query(
-        # Body param
+        # Body param: The queries to run. Each query has the same parameters as a single
+        # query.
         queries:,
         # Path param: The name of the namespace.
         namespace: nil,
@@ -194,13 +205,15 @@ module Turbopuffer
         # Body param: How to combine the rows returned by each sub-query into a single
         # ranked list.
         rerank_by: nil,
-        # Body param: The encoding to use for vectors in the response.
+        # Body param: The encoding to use for vectors in the response. Defaults to
+        # `float`.
         vector_encoding: nil,
         request_options: {}
       )
       end
 
-      # Retrieve the current status of a copy operation.
+      # Retrieve the current status of a copy operation. See
+      # https://turbopuffer.com/docs/api-overview#asynchronous-requests.
       sig do
         params(
           token: String,
@@ -217,7 +230,8 @@ module Turbopuffer
       )
       end
 
-      # Query, filter, full-text search and vector search documents.
+      # Query, filter, full-text search and vector search documents. See
+      # https://turbopuffer.com/docs/query.
       sig do
         params(
           namespace: T.nilable(String),
@@ -268,7 +282,9 @@ module Turbopuffer
         group_by: nil,
         # Body param: Whether to include attributes in the response.
         include_attributes: nil,
-        # Body param: Limits the documents returned by a query.
+        # Body param: Limits the documents returned. Either a total, or an object that can
+        # also limit how many documents share the same attribute values. With a model
+        # `rerank_by`, sets how many candidates to retrieve before reranking.
         limit: nil,
         # Body param: Number of documents to skip before returning results. Supported only
         # in v2 queries with an explicit `rank_by` and `top_k` or `limit`.
@@ -279,15 +295,19 @@ module Turbopuffer
         rank_by: nil,
         # Body param: Rerank retrieved candidates with a model.
         rerank_by: nil,
-        # Body param: The number of results to return.
+        # Body param: Alias for `limit.total`. The number of results to return.
         top_k: nil,
-        # Body param: The encoding to use for vectors in the response.
+        # Body param: The encoding to use for vectors in the response. Defaults to
+        # `float`.
         vector_encoding: nil,
         request_options: {}
       )
       end
 
-      # Evaluate recall.
+      # Evaluate recall. Runs a sample of approximate nearest neighbor (ANN) searches
+      # alongside exhaustive searches for the same query vectors, and reports how many
+      # of the true nearest neighbors the ANN searches found. See
+      # https://turbopuffer.com/docs/recall.
       sig do
         params(
           namespace: T.nilable(String),
@@ -307,7 +327,8 @@ module Turbopuffer
         # Body param: Include ground truth data (query vectors and true nearest neighbors)
         # in the response.
         include_ground_truth: nil,
-        # Body param: The number of searches to run.
+        # Body param: The number of searches to run. Defaults to 25 when `rank_by` is
+        # omitted. When `rank_by` is set, omit `num` or set it to 1.
         num: nil,
         # Body param: The ranking function to evaluate recall for. If provided, `num` must
         # be either null or 1.
@@ -318,7 +339,7 @@ module Turbopuffer
       )
       end
 
-      # Get namespace schema.
+      # Get namespace schema. See https://turbopuffer.com/docs/schema.
       sig do
         params(
           namespace: T.nilable(String),
@@ -334,7 +355,8 @@ module Turbopuffer
 
       # Start copying all documents from another namespace into this one. Returns an
       # operation token without waiting for the copy to finish. Use the token to poll
-      # for progress and the result.
+      # for progress and the result. See
+      # https://turbopuffer.com/docs/api-overview#asynchronous-requests.
       sig do
         params(
           source_namespace: String,
@@ -358,15 +380,17 @@ module Turbopuffer
         # namespace.
         dest_encryption: nil,
         # Body param: (Optional) An API key for the organization containing the source
-        # namespace
+        # namespace. Omit to copy from the same organization.
         source_api_key: nil,
-        # Body param: (Optional) The region of the source namespace.
+        # Body param: (Optional) The region of the source namespace, e.g. `aws-us-east-1`.
+        # Omit to copy from the same region.
         source_region: nil,
         request_options: {}
       )
       end
 
-      # Update metadata configuration for a namespace.
+      # Update metadata configuration for a namespace. See
+      # https://turbopuffer.com/docs/metadata#change-metadata.
       sig do
         params(
           namespace: String,
@@ -394,7 +418,8 @@ module Turbopuffer
       )
       end
 
-      # Update namespace schema.
+      # Update namespace schema. See
+      # https://turbopuffer.com/docs/schema#change-the-schema.
       sig do
         params(
           namespace: T.nilable(String),
@@ -419,7 +444,7 @@ module Turbopuffer
       )
       end
 
-      # Create, update, or delete documents.
+      # Create, update, or delete documents. See https://turbopuffer.com/docs/write.
       sig do
         params(
           namespace: String,
@@ -471,9 +496,14 @@ module Turbopuffer
       def write(
         # Path param: The name of the namespace.
         namespace: nil,
-        # Body param: The namespace to create an instant, copy-on-write clone of.
+        # Body param: Creates an instant, copy-on-write clone of another namespace. The
+        # destination namespace must be empty. After branching, writes to either namespace
+        # don't affect the other.
         branch_from_namespace: nil,
-        # Body param: The namespace to copy documents from.
+        # Body param: Copies all documents from another namespace into this one. The
+        # destination namespace must be empty. Either the name of a namespace in the same
+        # organization and region, or a configuration object to copy from another
+        # organization or region.
         copy_from_namespace: nil,
         # Body param: If `true`, ensures the namespace is created, even if the request
         # writes no documents. Creating an empty namespace requires the `id` type to be
@@ -481,34 +511,50 @@ module Turbopuffer
         # returned if it does not exist. If omitted, a namespace is created by the first
         # request that writes documents.
         create_namespace: nil,
-        # Body param: The filter specifying which documents to delete.
+        # Body param: Deletes every document that matches this filter. Uses the same
+        # syntax as `filters` in a query. Applied before any other write operations in the
+        # same request. `delete_condition` doesn't apply to it.
         delete_by_filter: nil,
-        # Body param: Allow partial completion when filter matches too many documents.
+        # Body param: If `true`, a `delete_by_filter` that matches more than the maximum
+        # number of documents (see https://turbopuffer.com/docs/limits) deletes up to that
+        # maximum, and sets `rows_remaining` in the response if more documents may match.
+        # Repeat the request to delete the rest. If `false`, such a request fails and
+        # deletes nothing.
         delete_by_filter_allow_partial: nil,
         # Body param: A condition evaluated against the current value of each document
         # targeted by a delete write. Only documents that pass the condition are deleted.
         delete_condition: nil,
-        # Body param
+        # Body param: The IDs of documents to delete.
         deletes: nil,
-        # Body param: Disables write throttling (HTTP 429 responses) during high-volume
-        # ingestion.
+        # Body param: Disables write throttling (HTTP 429 responses) when a namespace's
+        # unindexed data exceeds its limit, such as during initial data loading or bulk
+        # updates. While over the limit, strongly consistent queries fail, so use eventual
+        # consistency instead, which searches only part of the unindexed data.
         disable_backpressure: nil,
         # Body param: A function used to calculate vector similarity.
         distance_metric: nil,
         # Body param: The encryption configuration for a namespace.
         encryption: nil,
         # Body param: Sets the attributes in `patch` on every document that matches
-        # `filters`.
+        # `filters`. Applied after `delete_by_filter` but before any other write
+        # operations in the same request.
         patch_by_filter: nil,
-        # Body param: Allow partial completion when filter matches too many documents.
+        # Body param: If `true`, a `patch_by_filter` that matches more than the maximum
+        # number of documents (see https://turbopuffer.com/docs/limits) patches up to that
+        # maximum, and sets `rows_remaining` in the response if more documents may match.
+        # Repeat the request to patch the rest. If `false`, such a request fails and
+        # patches nothing.
         patch_by_filter_allow_partial: nil,
-        # Body param: A list of documents in columnar format. Each key is a column name,
-        # mapped to an array of values for that column.
+        # Body param: Documents to patch, in a columnar format. Like `upsert_columns`, but
+        # only the specified attributes are written. Patches to IDs that don't exist are
+        # ignored. Vector attributes and embedding sources can't be patched.
         patch_columns: nil,
         # Body param: A condition evaluated against the current value of each document
         # targeted by a patch write. Only documents that pass the condition are patched.
         patch_condition: nil,
-        # Body param
+        # Body param: Documents to patch, in a row-based format. Like `upsert_rows`, but
+        # only the specified attributes are written. Patches to IDs that don't exist are
+        # ignored. Vector attributes and embedding sources can't be patched.
         patch_rows: nil,
         # Body param: If true, return the IDs of affected rows (deleted, patched,
         # upserted) in the response. For filtered and conditional writes, only IDs for
@@ -521,14 +567,18 @@ module Turbopuffer
         # beyond a single machine. Sharding can only be configured on a namespace's
         # inaugural write, and cannot be added to or changed on an existing namespace.
         sharding: nil,
-        # Body param: A list of documents in columnar format. Each key is a column name,
-        # mapped to an array of values for that column.
+        # Body param: Documents to upsert, in a columnar format. Existing documents with
+        # matching IDs are overwritten entirely. Use `patch_columns` to update only
+        # specific attributes.
         upsert_columns: nil,
         # Body param: A condition evaluated against the current value of each document
         # targeted by an upsert write. Only documents that pass the condition are
         # upserted.
         upsert_condition: nil,
-        # Body param
+        # Body param: Documents to upsert, in a row-based format. Each row has an `id` and
+        # any number of other attributes. Existing documents with matching IDs are
+        # overwritten entirely. Use `patch_rows` to update only specific attributes. If
+        # the namespace has vector attributes, every document must include all of them.
         upsert_rows: nil,
         request_options: {}
       )
@@ -537,6 +587,34 @@ module Turbopuffer
       # @api private
       sig { params(client: Turbopuffer::Client).returns(T.attached_class) }
       def self.new(client:)
+      end
+
+      # @api private
+      #
+      # A hook that runs on a method's params just before they're serialized and sent,
+      # so that hand-written code can change what's sent, e.g. to encode part of the
+      # body more compactly. Each method of this class that sends a body calls it, and
+      # sends the params it returns instead of the ones it was called with. By default,
+      # it returns them as they are.
+      #
+      # Hand-written code hooks a class's methods by prepending a module that overrides
+      # this method and calls `super`, from a file in `lib/turbopuffer/custom/`, which
+      # is loaded after the generated code, so that no generated file needs editing. The
+      # override must not mutate the params it's given, which belong to the caller, and
+      # should pass them through as they are for methods it doesn't change.
+      #
+      # This is mainly for internal use by the SDK's own hand-written code, and isn't a
+      # public contract. It may change or be removed in a future version of the
+      # generator.
+      sig do
+        params(method_name: Symbol, params: T.anything).returns(T.anything)
+      end
+      private def before_send(
+        # The name of the method being called, like `:create`.
+        method_name,
+        # The params the method was called with.
+        params
+      )
       end
     end
   end

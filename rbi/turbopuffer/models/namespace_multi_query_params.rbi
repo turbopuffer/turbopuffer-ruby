@@ -20,6 +20,7 @@ module Turbopuffer
       sig { params(namespace: String).void }
       attr_writer :namespace
 
+      # The queries to run. Each query has the same parameters as a single query.
       sig { returns(T::Array[Turbopuffer::NamespaceMultiQueryParams::Query]) }
       attr_accessor :queries
 
@@ -71,7 +72,7 @@ module Turbopuffer
       sig { params(rerank_by: T.anything).void }
       attr_writer :rerank_by
 
-      # The encoding to use for vectors in the response.
+      # The encoding to use for vectors in the response. Defaults to `float`.
       sig { returns(T.nilable(Turbopuffer::VectorEncoding::OrSymbol)) }
       attr_reader :vector_encoding
 
@@ -98,6 +99,7 @@ module Turbopuffer
         ).returns(T.attached_class)
       end
       def self.new(
+        # The queries to run. Each query has the same parameters as a single query.
         queries:,
         namespace: nil,
         # The consistency level for a query.
@@ -109,7 +111,7 @@ module Turbopuffer
         offset: nil,
         # How to combine the rows returned by each sub-query into a single ranked list.
         rerank_by: nil,
-        # The encoding to use for vectors in the response.
+        # The encoding to use for vectors in the response. Defaults to `float`.
         vector_encoding: nil,
         request_options: {}
       )
@@ -206,7 +208,9 @@ module Turbopuffer
         end
         attr_writer :include_attributes
 
-        # Limits the documents returned by a query.
+        # Limits the documents returned. Either a total, or an object that can also limit
+        # how many documents share the same attribute values. With a model `rerank_by`,
+        # sets how many candidates to retrieve before reranking.
         sig { returns(T.nilable(T.any(Integer, Turbopuffer::Limit))) }
         attr_reader :limit
 
@@ -235,7 +239,7 @@ module Turbopuffer
         sig { params(rank_by: T.anything).void }
         attr_writer :rank_by
 
-        # The number of results to return.
+        # Alias for `limit.total`. The number of results to return.
         sig { returns(T.nilable(Integer)) }
         attr_reader :top_k
 
@@ -280,7 +284,9 @@ module Turbopuffer
           group_by: nil,
           # Whether to include attributes in the response.
           include_attributes: nil,
-          # Limits the documents returned by a query.
+          # Limits the documents returned. Either a total, or an object that can also limit
+          # how many documents share the same attribute values. With a model `rerank_by`,
+          # sets how many candidates to retrieve before reranking.
           limit: nil,
           # Number of documents to skip before returning results. Supported only in v2
           # queries with an explicit `rank_by` and `top_k` or `limit`.
@@ -289,7 +295,7 @@ module Turbopuffer
           order_by: nil,
           # How to rank the documents in the namespace.
           rank_by: nil,
-          # The number of results to return.
+          # Alias for `limit.total`. The number of results to return.
           top_k: nil
         )
         end
@@ -315,7 +321,9 @@ module Turbopuffer
         def to_hash
         end
 
-        # Limits the documents returned by a query.
+        # Limits the documents returned. Either a total, or an object that can also limit
+        # how many documents share the same attribute values. With a model `rerank_by`,
+        # sets how many candidates to retrieve before reranking.
         module Limit
           extend Turbopuffer::Internal::Type::Union
 

@@ -35,7 +35,7 @@ module Turbopuffer
       #   Some parameter documentations has been truncated, see
       #   {Turbopuffer::Models::NamespaceRecallResponse} for more details.
       #
-      #   The response to a successful cache warm request.
+      #   The response to a successful recall evaluation.
       #
       #   @param avg_ann_count [Float] The average number of documents retrieved by the approximate nearest neighbor se
       #

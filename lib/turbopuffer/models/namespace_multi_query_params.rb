@@ -13,6 +13,7 @@ module Turbopuffer
       optional :namespace, String
 
       # @!attribute queries
+      #   The queries to run. Each query has the same parameters as a single query.
       #
       #   @return [Array<Turbopuffer::Models::NamespaceMultiQueryParams::Query>]
       required :queries,
@@ -44,7 +45,7 @@ module Turbopuffer
       optional :rerank_by, Turbopuffer::Internal::Type::Unknown
 
       # @!attribute vector_encoding
-      #   The encoding to use for vectors in the response.
+      #   The encoding to use for vectors in the response. Defaults to `float`.
       #
       #   @return [Symbol, Turbopuffer::Models::VectorEncoding, nil]
       optional :vector_encoding, enum: -> { Turbopuffer::VectorEncoding }
@@ -53,7 +54,7 @@ module Turbopuffer
       #   Some parameter documentations has been truncated, see
       #   {Turbopuffer::Models::NamespaceMultiQueryParams} for more details.
       #
-      #   @param queries [Array<Turbopuffer::Models::NamespaceMultiQueryParams::Query>]
+      #   @param queries [Array<Turbopuffer::Models::NamespaceMultiQueryParams::Query>] The queries to run. Each query has the same parameters as a single query.
       #
       #   @param namespace [String]
       #
@@ -66,7 +67,7 @@ module Turbopuffer
       #
       #   @param rerank_by [Object] How to combine the rows returned by each sub-query into a single ranked list.
       #
-      #   @param vector_encoding [Symbol, Turbopuffer::Models::VectorEncoding] The encoding to use for vectors in the response.
+      #   @param vector_encoding [Symbol, Turbopuffer::Models::VectorEncoding] The encoding to use for vectors in the response. Defaults to `float`.
       #
       #   @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}]
 
@@ -120,7 +121,9 @@ module Turbopuffer
         optional :include_attributes, union: -> { Turbopuffer::IncludeAttributes }
 
         # @!attribute limit
-        #   Limits the documents returned by a query.
+        #   Limits the documents returned. Either a total, or an object that can also limit
+        #   how many documents share the same attribute values. With a model `rerank_by`,
+        #   sets how many candidates to retrieve before reranking.
         #
         #   @return [Integer, Turbopuffer::Models::Limit, nil]
         optional :limit, union: -> { Turbopuffer::NamespaceMultiQueryParams::Query::Limit }
@@ -145,7 +148,7 @@ module Turbopuffer
         optional :rank_by, Turbopuffer::Internal::Type::Unknown
 
         # @!attribute top_k
-        #   The number of results to return.
+        #   Alias for `limit.total`. The number of results to return.
         #
         #   @return [Integer, nil]
         optional :top_k, Integer
@@ -170,7 +173,7 @@ module Turbopuffer
         #
         #   @param include_attributes [Boolean, Array<String>] Whether to include attributes in the response.
         #
-        #   @param limit [Integer, Turbopuffer::Models::Limit] Limits the documents returned by a query.
+        #   @param limit [Integer, Turbopuffer::Models::Limit] Limits the documents returned. Either a total, or an object that can also limit
         #
         #   @param offset [Integer] Number of documents to skip before returning results. Supported only in v2 queri
         #
@@ -178,14 +181,17 @@ module Turbopuffer
         #
         #   @param rank_by [Object] How to rank the documents in the namespace.
         #
-        #   @param top_k [Integer] The number of results to return.
+        #   @param top_k [Integer] Alias for `limit.total`. The number of results to return.
 
-        # Limits the documents returned by a query.
+        # Limits the documents returned. Either a total, or an object that can also limit
+        # how many documents share the same attribute values. With a model `rerank_by`,
+        # sets how many candidates to retrieve before reranking.
         #
         # @see Turbopuffer::Models::NamespaceMultiQueryParams::Query#limit
         module Limit
           extend Turbopuffer::Internal::Type::Union
 
+          # Limits the total number of documents returned.
           variant Integer
 
           # Limits the documents returned by a query.

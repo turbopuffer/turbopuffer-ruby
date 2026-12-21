@@ -13,13 +13,18 @@ module Turbopuffer
       optional :namespace, String
 
       # @!attribute branch_from_namespace
-      #   The namespace to create an instant, copy-on-write clone of.
+      #   Creates an instant, copy-on-write clone of another namespace. The destination
+      #   namespace must be empty. After branching, writes to either namespace don't
+      #   affect the other.
       #
       #   @return [String, Turbopuffer::Models::BranchFromNamespaceParams::BranchFromNamespaceConfig, nil]
       optional :branch_from_namespace, union: -> { Turbopuffer::BranchFromNamespaceParams }
 
       # @!attribute copy_from_namespace
-      #   The namespace to copy documents from.
+      #   Copies all documents from another namespace into this one. The destination
+      #   namespace must be empty. Either the name of a namespace in the same organization
+      #   and region, or a configuration object to copy from another organization or
+      #   region.
       #
       #   @return [String, Turbopuffer::Models::CopyFromNamespaceParams::CopyFromNamespaceConfig, nil]
       optional :copy_from_namespace, union: -> { Turbopuffer::CopyFromNamespaceParams }
@@ -35,13 +40,19 @@ module Turbopuffer
       optional :create_namespace, Turbopuffer::Internal::Type::Boolean
 
       # @!attribute delete_by_filter
-      #   The filter specifying which documents to delete.
+      #   Deletes every document that matches this filter. Uses the same syntax as
+      #   `filters` in a query. Applied before any other write operations in the same
+      #   request. `delete_condition` doesn't apply to it.
       #
       #   @return [Object, nil]
       optional :delete_by_filter, Turbopuffer::Internal::Type::Unknown
 
       # @!attribute delete_by_filter_allow_partial
-      #   Allow partial completion when filter matches too many documents.
+      #   If `true`, a `delete_by_filter` that matches more than the maximum number of
+      #   documents (see https://turbopuffer.com/docs/limits) deletes up to that maximum,
+      #   and sets `rows_remaining` in the response if more documents may match. Repeat
+      #   the request to delete the rest. If `false`, such a request fails and deletes
+      #   nothing.
       #
       #   @return [Boolean, nil]
       optional :delete_by_filter_allow_partial, Turbopuffer::Internal::Type::Boolean
@@ -54,12 +65,16 @@ module Turbopuffer
       optional :delete_condition, Turbopuffer::Internal::Type::Unknown
 
       # @!attribute deletes
+      #   The IDs of documents to delete.
       #
       #   @return [Array<String, Integer>, nil]
       optional :deletes, -> { Turbopuffer::Internal::Type::ArrayOf[union: Turbopuffer::ID] }
 
       # @!attribute disable_backpressure
-      #   Disables write throttling (HTTP 429 responses) during high-volume ingestion.
+      #   Disables write throttling (HTTP 429 responses) when a namespace's unindexed data
+      #   exceeds its limit, such as during initial data loading or bulk updates. While
+      #   over the limit, strongly consistent queries fail, so use eventual consistency
+      #   instead, which searches only part of the unindexed data.
       #
       #   @return [Boolean, nil]
       optional :disable_backpressure, Turbopuffer::Internal::Type::Boolean
@@ -77,20 +92,27 @@ module Turbopuffer
       optional :encryption, union: -> { Turbopuffer::Encryption }
 
       # @!attribute patch_by_filter
-      #   Sets the attributes in `patch` on every document that matches `filters`.
+      #   Sets the attributes in `patch` on every document that matches `filters`. Applied
+      #   after `delete_by_filter` but before any other write operations in the same
+      #   request.
       #
       #   @return [Turbopuffer::Models::NamespaceWriteParams::PatchByFilter, nil]
       optional :patch_by_filter, -> { Turbopuffer::NamespaceWriteParams::PatchByFilter }
 
       # @!attribute patch_by_filter_allow_partial
-      #   Allow partial completion when filter matches too many documents.
+      #   If `true`, a `patch_by_filter` that matches more than the maximum number of
+      #   documents (see https://turbopuffer.com/docs/limits) patches up to that maximum,
+      #   and sets `rows_remaining` in the response if more documents may match. Repeat
+      #   the request to patch the rest. If `false`, such a request fails and patches
+      #   nothing.
       #
       #   @return [Boolean, nil]
       optional :patch_by_filter_allow_partial, Turbopuffer::Internal::Type::Boolean
 
       # @!attribute patch_columns
-      #   A list of documents in columnar format. Each key is a column name, mapped to an
-      #   array of values for that column.
+      #   Documents to patch, in a columnar format. Like `upsert_columns`, but only the
+      #   specified attributes are written. Patches to IDs that don't exist are ignored.
+      #   Vector attributes and embedding sources can't be patched.
       #
       #   @return [Turbopuffer::Models::Columns, nil]
       optional :patch_columns, -> { Turbopuffer::Columns }
@@ -103,6 +125,9 @@ module Turbopuffer
       optional :patch_condition, Turbopuffer::Internal::Type::Unknown
 
       # @!attribute patch_rows
+      #   Documents to patch, in a row-based format. Like `upsert_rows`, but only the
+      #   specified attributes are written. Patches to IDs that don't exist are ignored.
+      #   Vector attributes and embedding sources can't be patched.
       #
       #   @return [Array<Turbopuffer::Models::Row>, nil]
       optional :patch_rows, -> { Turbopuffer::Internal::Type::ArrayOf[Turbopuffer::Row] }
@@ -131,8 +156,9 @@ module Turbopuffer
       optional :sharding, -> { Turbopuffer::ShardingConfig }
 
       # @!attribute upsert_columns
-      #   A list of documents in columnar format. Each key is a column name, mapped to an
-      #   array of values for that column.
+      #   Documents to upsert, in a columnar format. Existing documents with matching IDs
+      #   are overwritten entirely. Use `patch_columns` to update only specific
+      #   attributes.
       #
       #   @return [Turbopuffer::Models::Columns, nil]
       optional :upsert_columns, -> { Turbopuffer::Columns }
@@ -145,6 +171,10 @@ module Turbopuffer
       optional :upsert_condition, Turbopuffer::Internal::Type::Unknown
 
       # @!attribute upsert_rows
+      #   Documents to upsert, in a row-based format. Each row has an `id` and any number
+      #   of other attributes. Existing documents with matching IDs are overwritten
+      #   entirely. Use `patch_rows` to update only specific attributes. If the namespace
+      #   has vector attributes, every document must include all of them.
       #
       #   @return [Array<Turbopuffer::Models::Row>, nil]
       optional :upsert_rows, -> { Turbopuffer::Internal::Type::ArrayOf[Turbopuffer::Row] }
@@ -155,35 +185,35 @@ module Turbopuffer
       #
       #   @param namespace [String]
       #
-      #   @param branch_from_namespace [String, Turbopuffer::Models::BranchFromNamespaceParams::BranchFromNamespaceConfig] The namespace to create an instant, copy-on-write clone of.
+      #   @param branch_from_namespace [String, Turbopuffer::Models::BranchFromNamespaceParams::BranchFromNamespaceConfig] Creates an instant, copy-on-write clone of another namespace. The destination na
       #
-      #   @param copy_from_namespace [String, Turbopuffer::Models::CopyFromNamespaceParams::CopyFromNamespaceConfig] The namespace to copy documents from.
+      #   @param copy_from_namespace [String, Turbopuffer::Models::CopyFromNamespaceParams::CopyFromNamespaceConfig] Copies all documents from another namespace into this one. The destination names
       #
       #   @param create_namespace [Boolean] If `true`, ensures the namespace is created, even if the request writes no docum
       #
-      #   @param delete_by_filter [Object] The filter specifying which documents to delete.
+      #   @param delete_by_filter [Object] Deletes every document that matches this filter. Uses the same syntax as `filter
       #
-      #   @param delete_by_filter_allow_partial [Boolean] Allow partial completion when filter matches too many documents.
+      #   @param delete_by_filter_allow_partial [Boolean] If `true`, a `delete_by_filter` that matches more than the maximum number of doc
       #
       #   @param delete_condition [Object] A condition evaluated against the current value of each document targeted by a d
       #
-      #   @param deletes [Array<String, Integer>]
+      #   @param deletes [Array<String, Integer>] The IDs of documents to delete.
       #
-      #   @param disable_backpressure [Boolean] Disables write throttling (HTTP 429 responses) during high-volume ingestion.
+      #   @param disable_backpressure [Boolean] Disables write throttling (HTTP 429 responses) when a namespace's unindexed data
       #
       #   @param distance_metric [Symbol, Turbopuffer::Models::DistanceMetric] A function used to calculate vector similarity.
       #
       #   @param encryption [Turbopuffer::Models::Encryption::CustomerManaged, Turbopuffer::Models::Encryption::Default] The encryption configuration for a namespace.
       #
-      #   @param patch_by_filter [Turbopuffer::Models::NamespaceWriteParams::PatchByFilter] Sets the attributes in `patch` on every document that matches `filters`.
+      #   @param patch_by_filter [Turbopuffer::Models::NamespaceWriteParams::PatchByFilter] Sets the attributes in `patch` on every document that matches `filters`. Applied
       #
-      #   @param patch_by_filter_allow_partial [Boolean] Allow partial completion when filter matches too many documents.
+      #   @param patch_by_filter_allow_partial [Boolean] If `true`, a `patch_by_filter` that matches more than the maximum number of docu
       #
-      #   @param patch_columns [Turbopuffer::Models::Columns] A list of documents in columnar format. Each key is a column name, mapped to an
+      #   @param patch_columns [Turbopuffer::Models::Columns] Documents to patch, in a columnar format. Like `upsert_columns`, but only the sp
       #
       #   @param patch_condition [Object] A condition evaluated against the current value of each document targeted by a p
       #
-      #   @param patch_rows [Array<Turbopuffer::Models::Row>]
+      #   @param patch_rows [Array<Turbopuffer::Models::Row>] Documents to patch, in a row-based format. Like `upsert_rows`, but only the spec
       #
       #   @param return_affected_ids [Boolean] If true, return the IDs of affected rows (deleted, patched, upserted) in the res
       #
@@ -191,11 +221,11 @@ module Turbopuffer
       #
       #   @param sharding [Turbopuffer::Models::ShardingConfig] Configuration for namespace sharding, which partitions a namespace's documents a
       #
-      #   @param upsert_columns [Turbopuffer::Models::Columns] A list of documents in columnar format. Each key is a column name, mapped to an
+      #   @param upsert_columns [Turbopuffer::Models::Columns] Documents to upsert, in a columnar format. Existing documents with matching IDs
       #
       #   @param upsert_condition [Object] A condition evaluated against the current value of each document targeted by an
       #
-      #   @param upsert_rows [Array<Turbopuffer::Models::Row>]
+      #   @param upsert_rows [Array<Turbopuffer::Models::Row>] Documents to upsert, in a row-based format. Each row has an `id` and any number
       #
       #   @param request_options [Turbopuffer::RequestOptions, Hash{Symbol=>Object}]
 
@@ -207,16 +237,23 @@ module Turbopuffer
         required :filters, Turbopuffer::Internal::Type::Unknown
 
         # @!attribute patch
+        #   The attributes to set on each matching document, mapped to their new values.
+        #   Vector attributes and embedding sources can't be patched.
         #
         #   @return [Hash{Symbol=>Object}]
         required :patch, Turbopuffer::Internal::Type::HashOf[Turbopuffer::Internal::Type::Unknown]
 
         # @!method initialize(filters:, patch:)
-        #   Sets the attributes in `patch` on every document that matches `filters`.
+        #   Some parameter documentations has been truncated, see
+        #   {Turbopuffer::Models::NamespaceWriteParams::PatchByFilter} for more details.
+        #
+        #   Sets the attributes in `patch` on every document that matches `filters`. Applied
+        #   after `delete_by_filter` but before any other write operations in the same
+        #   request.
         #
         #   @param filters [Object] Filter by attributes. Same syntax as the query endpoint.
         #
-        #   @param patch [Hash{Symbol=>Object}]
+        #   @param patch [Hash{Symbol=>Object}] The attributes to set on each matching document, mapped to their new values. Vec
       end
     end
   end
