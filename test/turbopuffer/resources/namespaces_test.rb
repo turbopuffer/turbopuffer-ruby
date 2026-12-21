@@ -31,6 +31,40 @@ class Turbopuffer::Test::Resources::NamespacesTest < Turbopuffer::Test::Resource
     end
   end
 
+  def test_cancel_copy_from_required_params
+    skip("Mock server tests are disabled")
+
+    response = @turbopuffer.namespaces.cancel_copy_from("token", namespace: "namespace")
+
+    assert_pattern do
+      response => Turbopuffer::OperationCancellation
+    end
+
+    assert_pattern do
+      case response
+      in Turbopuffer::OperationCancellation::Accepted
+      in Turbopuffer::OperationCancellation::Finished
+      end
+    end
+  end
+
+  def test_cancel_operation_required_params
+    skip("Mock server tests are disabled")
+
+    response = @turbopuffer.namespaces.cancel_operation("token", namespace: "namespace")
+
+    assert_pattern do
+      response => Turbopuffer::OperationCancellation
+    end
+
+    assert_pattern do
+      case response
+      in Turbopuffer::OperationCancellation::Accepted
+      in Turbopuffer::OperationCancellation::Finished
+      end
+    end
+  end
+
   def test_copy_from_required_params
     skip("Mock server tests are disabled")
 

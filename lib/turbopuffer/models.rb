@@ -104,6 +104,10 @@ module Turbopuffer
 
   NamespaceBranchFromParams = Turbopuffer::Models::NamespaceBranchFromParams
 
+  NamespaceCancelCopyFromParams = Turbopuffer::Models::NamespaceCancelCopyFromParams
+
+  NamespaceCancelOperationParams = Turbopuffer::Models::NamespaceCancelOperationParams
+
   NamespaceCopyFromParams = Turbopuffer::Models::NamespaceCopyFromParams
 
   NamespaceDeleteAllParams = Turbopuffer::Models::NamespaceDeleteAllParams
@@ -137,6 +141,8 @@ module Turbopuffer
   NamespaceUpdateSchemaParams = Turbopuffer::Models::NamespaceUpdateSchemaParams
 
   NamespaceWriteParams = Turbopuffer::Models::NamespaceWriteParams
+
+  OperationCancellation = Turbopuffer::Models::OperationCancellation
 
   OperationError = Turbopuffer::Models::OperationError
 
