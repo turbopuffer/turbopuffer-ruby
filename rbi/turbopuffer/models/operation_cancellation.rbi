@@ -49,14 +49,14 @@ module Turbopuffer
             )
           end
 
-        # The operation may have succeeded, failed, or been cancelled.
+        # The operation may have succeeded, failed, or been canceled.
         sig { returns(Symbol) }
         attr_accessor :status
 
         # The operation has already finished (HTTP 200).
         sig { params(status: Symbol).returns(T.attached_class) }
         def self.new(
-          # The operation may have succeeded, failed, or been cancelled.
+          # The operation may have succeeded, failed, or been canceled.
           status: :OK
         )
         end

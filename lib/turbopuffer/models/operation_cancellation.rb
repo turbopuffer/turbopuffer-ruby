@@ -29,7 +29,7 @@ module Turbopuffer
 
       class Finished < Turbopuffer::Internal::Type::BaseModel
         # @!attribute status
-        #   The operation may have succeeded, failed, or been cancelled.
+        #   The operation may have succeeded, failed, or been canceled.
         #
         #   @return [Symbol, :OK]
         required :status, const: :OK
@@ -37,7 +37,7 @@ module Turbopuffer
         # @!method initialize(status: :OK)
         #   The operation has already finished (HTTP 200).
         #
-        #   @param status [Symbol, :OK] The operation may have succeeded, failed, or been cancelled.
+        #   @param status [Symbol, :OK] The operation may have succeeded, failed, or been canceled.
       end
 
       # @!method self.variants
